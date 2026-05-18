@@ -1,0 +1,1526 @@
+{
+  "type": "FeatureCollection",
+  "name": "pipe_network",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D1-001",
+        "dma_id": "DMA-D1",
+        "material": "AC",
+        "diameter_mm": 150,
+        "install_year": 2007,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 130,
+        "length_m": 1419.7,
+        "pipe_role": "TRUNK",
+        "is_dma_inlet": "true",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.9336,
+            4.8835999999999995
+          ],
+          [
+            114.9464,
+            4.8835999999999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D1-002",
+        "dma_id": "DMA-D1",
+        "material": "DI",
+        "diameter_mm": 100,
+        "install_year": 2022,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 110,
+        "length_m": 884.3,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.9464,
+            4.8835999999999995
+          ],
+          [
+            114.9464,
+            4.8915999999999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D1-003",
+        "dma_id": "DMA-D1",
+        "material": "PVC",
+        "diameter_mm": 200,
+        "install_year": 2006,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 110,
+        "length_m": 390.4,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.9464,
+            4.8915999999999995
+          ],
+          [
+            114.94287999999999,
+            4.8915999999999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D1-004",
+        "dma_id": "DMA-D1",
+        "material": "DI",
+        "diameter_mm": 400,
+        "install_year": 2007,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 100,
+        "length_m": 530.6,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.94287999999999,
+            4.8915999999999995
+          ],
+          [
+            114.94287999999999,
+            4.8964
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D1-005",
+        "dma_id": "DMA-D1",
+        "material": "PVC",
+        "diameter_mm": 200,
+        "install_year": 2006,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 140,
+        "length_m": 1239.2,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.93968,
+            4.8835999999999995
+          ],
+          [
+            114.93968,
+            4.8915999999999995
+          ],
+          [
+            114.94287999999999,
+            4.8915999999999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D1-006",
+        "dma_id": "DMA-D1",
+        "material": "AC",
+        "diameter_mm": 200,
+        "install_year": 1991,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 100,
+        "length_m": 1029.3,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "true",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.94287999999999,
+            4.8964
+          ],
+          [
+            114.9336,
+            4.8964
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D2-001",
+        "dma_id": "DMA-D2",
+        "material": "DI",
+        "diameter_mm": 150,
+        "install_year": 2009,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 130,
+        "length_m": 1597.2,
+        "pipe_role": "TRUNK",
+        "is_dma_inlet": "true",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.9378,
+            4.8978
+          ],
+          [
+            114.95219999999999,
+            4.8978
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D2-002",
+        "dma_id": "DMA-D2",
+        "material": "DI",
+        "diameter_mm": 250,
+        "install_year": 1990,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 130,
+        "length_m": 994.9,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.95219999999999,
+            4.8978
+          ],
+          [
+            114.95219999999999,
+            4.9068000000000005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D2-003",
+        "dma_id": "DMA-D2",
+        "material": "PVC",
+        "diameter_mm": 150,
+        "install_year": 1989,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 110,
+        "length_m": 439.2,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.95219999999999,
+            4.9068000000000005
+          ],
+          [
+            114.94824,
+            4.9068000000000005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D2-004",
+        "dma_id": "DMA-D2",
+        "material": "HDPE",
+        "diameter_mm": 400,
+        "install_year": 2020,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 130,
+        "length_m": 596.9,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.94824,
+            4.9068000000000005
+          ],
+          [
+            114.94824,
+            4.9122
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D2-005",
+        "dma_id": "DMA-D2",
+        "material": "HDPE",
+        "diameter_mm": 150,
+        "install_year": 2004,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 100,
+        "length_m": 1394.1,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.94463999999999,
+            4.8978
+          ],
+          [
+            114.94463999999999,
+            4.9068000000000005
+          ],
+          [
+            114.94824,
+            4.9068000000000005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D2-006",
+        "dma_id": "DMA-D2",
+        "material": "DI",
+        "diameter_mm": 250,
+        "install_year": 2000,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 120,
+        "length_m": 1157.9,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "true",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.94824,
+            4.9122
+          ],
+          [
+            114.9378,
+            4.9122
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D3-001",
+        "dma_id": "DMA-D3",
+        "material": "PVC",
+        "diameter_mm": 400,
+        "install_year": 1993,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 120,
+        "length_m": 1242.2,
+        "pipe_role": "TRUNK",
+        "is_dma_inlet": "true",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.9224,
+            4.8894
+          ],
+          [
+            114.9336,
+            4.8894
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D3-002",
+        "dma_id": "DMA-D3",
+        "material": "PVC",
+        "diameter_mm": 400,
+        "install_year": 2007,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 110,
+        "length_m": 773.8,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.9336,
+            4.8894
+          ],
+          [
+            114.9336,
+            4.8964
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D3-003",
+        "dma_id": "DMA-D3",
+        "material": "DI",
+        "diameter_mm": 250,
+        "install_year": 2014,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 140,
+        "length_m": 341.6,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.9336,
+            4.8964
+          ],
+          [
+            114.93052,
+            4.8964
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D3-004",
+        "dma_id": "DMA-D3",
+        "material": "DI",
+        "diameter_mm": 100,
+        "install_year": 2015,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 110,
+        "length_m": 464.3,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.93052,
+            4.8964
+          ],
+          [
+            114.93052,
+            4.900599999999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D3-005",
+        "dma_id": "DMA-D3",
+        "material": "PVC",
+        "diameter_mm": 100,
+        "install_year": 2017,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 110,
+        "length_m": 1084.3,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.92772,
+            4.8894
+          ],
+          [
+            114.92772,
+            4.8964
+          ],
+          [
+            114.93052,
+            4.8964
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D3-006",
+        "dma_id": "DMA-D3",
+        "material": "AC",
+        "diameter_mm": 300,
+        "install_year": 2020,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 130,
+        "length_m": 900.6,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "true",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.93052,
+            4.900599999999999
+          ],
+          [
+            114.9224,
+            4.900599999999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D4-001",
+        "dma_id": "DMA-D4",
+        "material": "PVC",
+        "diameter_mm": 250,
+        "install_year": 1996,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 140,
+        "length_m": 1419.6,
+        "pipe_role": "TRUNK",
+        "is_dma_inlet": "true",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.9486,
+            4.9386
+          ],
+          [
+            114.9614,
+            4.9386
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D4-002",
+        "dma_id": "DMA-D4",
+        "material": "DI",
+        "diameter_mm": 400,
+        "install_year": 2015,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 110,
+        "length_m": 884.3,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.9614,
+            4.9386
+          ],
+          [
+            114.9614,
+            4.9466
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D4-003",
+        "dma_id": "DMA-D4",
+        "material": "AC",
+        "diameter_mm": 200,
+        "install_year": 2009,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 130,
+        "length_m": 390.4,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.9614,
+            4.9466
+          ],
+          [
+            114.95787999999999,
+            4.9466
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D4-004",
+        "dma_id": "DMA-D4",
+        "material": "AC",
+        "diameter_mm": 100,
+        "install_year": 2022,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 100,
+        "length_m": 530.6,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.95787999999999,
+            4.9466
+          ],
+          [
+            114.95787999999999,
+            4.9514000000000005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D4-005",
+        "dma_id": "DMA-D4",
+        "material": "DI",
+        "diameter_mm": 100,
+        "install_year": 2003,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 110,
+        "length_m": 1239.2,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.95468,
+            4.9386
+          ],
+          [
+            114.95468,
+            4.9466
+          ],
+          [
+            114.95787999999999,
+            4.9466
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D4-006",
+        "dma_id": "DMA-D4",
+        "material": "DI",
+        "diameter_mm": 300,
+        "install_year": 2001,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 130,
+        "length_m": 1029.2,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "true",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.95787999999999,
+            4.9514000000000005
+          ],
+          [
+            114.9486,
+            4.9514000000000005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D5-001",
+        "dma_id": "DMA-D5",
+        "material": "AC",
+        "diameter_mm": 400,
+        "install_year": 2019,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 130,
+        "length_m": 1596.9,
+        "pipe_role": "TRUNK",
+        "is_dma_inlet": "true",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            115.0578,
+            5.0127999999999995
+          ],
+          [
+            115.0722,
+            5.0127999999999995
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D5-002",
+        "dma_id": "DMA-D5",
+        "material": "HDPE",
+        "diameter_mm": 400,
+        "install_year": 2011,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 130,
+        "length_m": 994.9,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            115.0722,
+            5.0127999999999995
+          ],
+          [
+            115.0722,
+            5.0218
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D5-003",
+        "dma_id": "DMA-D5",
+        "material": "HDPE",
+        "diameter_mm": 400,
+        "install_year": 2017,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 120,
+        "length_m": 439.1,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            115.0722,
+            5.0218
+          ],
+          [
+            115.06824,
+            5.0218
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D5-004",
+        "dma_id": "DMA-D5",
+        "material": "PVC",
+        "diameter_mm": 150,
+        "install_year": 2001,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 130,
+        "length_m": 596.9,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            115.06824,
+            5.0218
+          ],
+          [
+            115.06824,
+            5.0272
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D5-005",
+        "dma_id": "DMA-D5",
+        "material": "DI",
+        "diameter_mm": 150,
+        "install_year": 2006,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 110,
+        "length_m": 1394.1,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            115.06464,
+            5.0127999999999995
+          ],
+          [
+            115.06464,
+            5.0218
+          ],
+          [
+            115.06824,
+            5.0218
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D5-006",
+        "dma_id": "DMA-D5",
+        "material": "DI",
+        "diameter_mm": 100,
+        "install_year": 2006,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 110,
+        "length_m": 1157.7,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "true",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            115.06824,
+            5.0272
+          ],
+          [
+            115.0578,
+            5.0272
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D6-001",
+        "dma_id": "DMA-D6",
+        "material": "HDPE",
+        "diameter_mm": 100,
+        "install_year": 2002,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 120,
+        "length_m": 1242.4,
+        "pipe_role": "TRUNK",
+        "is_dma_inlet": "true",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.6444,
+            4.8044
+          ],
+          [
+            114.6556,
+            4.8044
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D6-002",
+        "dma_id": "DMA-D6",
+        "material": "HDPE",
+        "diameter_mm": 400,
+        "install_year": 2000,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 130,
+        "length_m": 773.8,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.6556,
+            4.8044
+          ],
+          [
+            114.6556,
+            4.8114
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D6-003",
+        "dma_id": "DMA-D6",
+        "material": "PVC",
+        "diameter_mm": 100,
+        "install_year": 1991,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 110,
+        "length_m": 341.7,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.6556,
+            4.8114
+          ],
+          [
+            114.65252000000001,
+            4.8114
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D6-004",
+        "dma_id": "DMA-D6",
+        "material": "AC",
+        "diameter_mm": 100,
+        "install_year": 2017,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 120,
+        "length_m": 464.3,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.65252000000001,
+            4.8114
+          ],
+          [
+            114.65252000000001,
+            4.815599999999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D6-005",
+        "dma_id": "DMA-D6",
+        "material": "DI",
+        "diameter_mm": 300,
+        "install_year": 1990,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 130,
+        "length_m": 1084.4,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.64972,
+            4.8044
+          ],
+          [
+            114.64972,
+            4.8114
+          ],
+          [
+            114.65252000000001,
+            4.8114
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D6-006",
+        "dma_id": "DMA-D6",
+        "material": "DI",
+        "diameter_mm": 400,
+        "install_year": 2005,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 140,
+        "length_m": 900.7,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "true",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.65252000000001,
+            4.815599999999999
+          ],
+          [
+            114.6444,
+            4.815599999999999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D7-001",
+        "dma_id": "DMA-D7",
+        "material": "PVC",
+        "diameter_mm": 100,
+        "install_year": 2005,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 130,
+        "length_m": 1420.3,
+        "pipe_role": "TRUNK",
+        "is_dma_inlet": "true",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1836,
+            4.5836
+          ],
+          [
+            114.1964,
+            4.5836
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D7-002",
+        "dma_id": "DMA-D7",
+        "material": "HDPE",
+        "diameter_mm": 300,
+        "install_year": 2019,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 110,
+        "length_m": 884.3,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1964,
+            4.5836
+          ],
+          [
+            114.1964,
+            4.5916
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D7-003",
+        "dma_id": "DMA-D7",
+        "material": "AC",
+        "diameter_mm": 250,
+        "install_year": 2008,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 110,
+        "length_m": 390.6,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.1964,
+            4.5916
+          ],
+          [
+            114.19287999999999,
+            4.5916
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D7-004",
+        "dma_id": "DMA-D7",
+        "material": "AC",
+        "diameter_mm": 100,
+        "install_year": 2008,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 130,
+        "length_m": 530.6,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.19287999999999,
+            4.5916
+          ],
+          [
+            114.19287999999999,
+            4.5964
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D7-005",
+        "dma_id": "DMA-D7",
+        "material": "PVC",
+        "diameter_mm": 250,
+        "install_year": 1990,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 110,
+        "length_m": 1239.4,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.18968,
+            4.5836
+          ],
+          [
+            114.18968,
+            4.5916
+          ],
+          [
+            114.19287999999999,
+            4.5916
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D7-006",
+        "dma_id": "DMA-D7",
+        "material": "AC",
+        "diameter_mm": 100,
+        "install_year": 2021,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 130,
+        "length_m": 1029.7,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "true",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.19287999999999,
+            4.5964
+          ],
+          [
+            114.1836,
+            4.5964
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D8-001",
+        "dma_id": "DMA-D8",
+        "material": "HDPE",
+        "diameter_mm": 100,
+        "install_year": 2013,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 120,
+        "length_m": 1597.8,
+        "pipe_role": "TRUNK",
+        "is_dma_inlet": "true",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.3228,
+            4.6078
+          ],
+          [
+            114.3372,
+            4.6078
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D8-002",
+        "dma_id": "DMA-D8",
+        "material": "AC",
+        "diameter_mm": 200,
+        "install_year": 2002,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 140,
+        "length_m": 994.9,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.3372,
+            4.6078
+          ],
+          [
+            114.3372,
+            4.6168000000000005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D8-003",
+        "dma_id": "DMA-D8",
+        "material": "PVC",
+        "diameter_mm": 400,
+        "install_year": 1994,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 100,
+        "length_m": 439.4,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.3372,
+            4.6168000000000005
+          ],
+          [
+            114.33324,
+            4.6168000000000005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D8-004",
+        "dma_id": "DMA-D8",
+        "material": "DI",
+        "diameter_mm": 200,
+        "install_year": 2008,
+        "pressure_class": "PN16",
+        "status": "LEAK_DETECTED",
+        "roughness": 130,
+        "length_m": 596.9,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "CRITICAL"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.33324,
+            4.6168000000000005
+          ],
+          [
+            114.33324,
+            4.6222
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D8-005",
+        "dma_id": "DMA-D8",
+        "material": "HDPE",
+        "diameter_mm": 150,
+        "install_year": 2004,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 130,
+        "length_m": 1394.3,
+        "pipe_role": "SERVICE",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "false",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.32964,
+            4.6078
+          ],
+          [
+            114.32964,
+            4.6168000000000005
+          ],
+          [
+            114.33324,
+            4.6168000000000005
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "pipe_id": "PIPE-D8-006",
+        "dma_id": "DMA-D8",
+        "material": "AC",
+        "diameter_mm": 100,
+        "install_year": 1997,
+        "pressure_class": "PN16",
+        "status": "ACTIVE",
+        "roughness": 110,
+        "length_m": 1158.4,
+        "pipe_role": "DISTRIBUTION",
+        "is_dma_inlet": "false",
+        "is_dma_outlet": "true",
+        "monitoring_status": "LEAK_RISK"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            114.33324,
+            4.6222
+          ],
+          [
+            114.3228,
+            4.6222
+          ]
+        ]
+      }
+    }
+  ]
+}

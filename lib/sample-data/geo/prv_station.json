@@ -1,0 +1,150 @@
+{
+  "type": "FeatureCollection",
+  "name": "prv_station",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "prv_id": "PRV-D1-01",
+        "dma_id": "DMA-D1",
+        "inlet_pressure_bar": 4.22,
+        "outlet_pressure_bar": 2.63,
+        "control_mode": "AUTO",
+        "status": "ONLINE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.94191019623756,
+          4.894450509390466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "prv_id": "PRV-D2-01",
+        "dma_id": "DMA-D2",
+        "inlet_pressure_bar": 4.44,
+        "outlet_pressure_bar": 2.71,
+        "control_mode": "AUTO",
+        "status": "ONLINE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.94402400387057,
+          4.904083929086193
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "prv_id": "PRV-D3-01",
+        "dma_id": "DMA-D3",
+        "inlet_pressure_bar": 4.12,
+        "outlet_pressure_bar": 2.74,
+        "control_mode": "AUTO",
+        "status": "ONLINE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.9319302683279,
+          4.893358475366213
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "prv_id": "PRV-D4-01",
+        "dma_id": "DMA-D4",
+        "inlet_pressure_bar": 4.36,
+        "outlet_pressure_bar": 3.23,
+        "control_mode": "AUTO",
+        "status": "ONLINE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.9583057163378,
+          4.945920978612499
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "prv_id": "PRV-D5-01",
+        "dma_id": "DMA-D5",
+        "inlet_pressure_bar": 5.03,
+        "outlet_pressure_bar": 2.74,
+        "control_mode": "AUTO",
+        "status": "ONLINE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.06577021156471,
+          5.01991746560291
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "prv_id": "PRV-D6-01",
+        "dma_id": "DMA-D6",
+        "inlet_pressure_bar": 4.99,
+        "outlet_pressure_bar": 2.96,
+        "control_mode": "AUTO",
+        "status": "ONLINE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.64995469020965,
+          4.809116450897878
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "prv_id": "PRV-D7-01",
+        "dma_id": "DMA-D7",
+        "inlet_pressure_bar": 5.31,
+        "outlet_pressure_bar": 2.63,
+        "control_mode": "AUTO",
+        "status": "ONLINE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.19259401809335,
+          4.5921871742522296
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "prv_id": "PRV-D8-01",
+        "dma_id": "DMA-D8",
+        "inlet_pressure_bar": 4.93,
+        "outlet_pressure_bar": 3.45,
+        "control_mode": "AUTO",
+        "status": "ONLINE"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.3297147686798,
+          4.616748365553754
+        ]
+      }
+    }
+  ]
+}

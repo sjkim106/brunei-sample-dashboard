@@ -1,0 +1,466 @@
+{
+  "type": "FeatureCollection",
+  "name": "leak_event",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D1-001",
+        "dma_id": "DMA-D1",
+        "severity": "HIGH",
+        "estimated_loss_m3d": 206,
+        "detection_method": "MNF",
+        "repair_status": "REPAIR_SCHEDULED",
+        "pipe_material": "AC",
+        "pipe_diameter_mm": 150,
+        "start_time": "2026-05-04T00:00:00Z",
+        "pipe_id": "PIPE-D1-003",
+        "chainage_t": 0.41
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.9449568,
+          4.8915999999999995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D2-001",
+        "dma_id": "DMA-D2",
+        "severity": "MEDIUM",
+        "estimated_loss_m3d": 43.6,
+        "detection_method": "AI anomaly",
+        "repair_status": "REPAIR_SCHEDULED",
+        "pipe_material": "AC",
+        "pipe_diameter_mm": 300,
+        "start_time": "2026-05-11T00:00:00Z",
+        "pipe_id": "PIPE-D2-003",
+        "chainage_t": 0.41
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.95057639999999,
+          4.9068000000000005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D3-001",
+        "dma_id": "DMA-D3",
+        "severity": "LOW",
+        "estimated_loss_m3d": 21.7,
+        "detection_method": "MNF",
+        "repair_status": "CLOSED",
+        "pipe_material": "AC",
+        "pipe_diameter_mm": 300,
+        "start_time": "2026-05-01T00:00:00Z",
+        "pipe_id": "PIPE-D3-003",
+        "chainage_t": 0.41
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.9323372,
+          4.8964
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D3-002",
+        "dma_id": "DMA-D3",
+        "severity": "MEDIUM",
+        "estimated_loss_m3d": 79.3,
+        "detection_method": "Acoustic",
+        "repair_status": "REPAIR_SCHEDULED",
+        "pipe_material": "PVC",
+        "pipe_diameter_mm": 200,
+        "start_time": "2026-05-07T00:00:00Z",
+        "pipe_id": "PIPE-D3-004",
+        "chainage_t": 0.52
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.93052,
+          4.898584
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D4-001",
+        "dma_id": "DMA-D4",
+        "severity": "MEDIUM",
+        "estimated_loss_m3d": 29.5,
+        "detection_method": "MNF",
+        "repair_status": "REPAIR_SCHEDULED",
+        "pipe_material": "AC",
+        "pipe_diameter_mm": 100,
+        "start_time": "2026-05-07T00:00:00Z",
+        "pipe_id": "PIPE-D4-003",
+        "chainage_t": 0.41
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.9599568,
+          4.9466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D4-002",
+        "dma_id": "DMA-D4",
+        "severity": "HIGH",
+        "estimated_loss_m3d": 214.7,
+        "detection_method": "AI anomaly",
+        "repair_status": "CLOSED",
+        "pipe_material": "AC",
+        "pipe_diameter_mm": 300,
+        "start_time": "2026-05-07T00:00:00Z",
+        "pipe_id": "PIPE-D4-004",
+        "chainage_t": 0.52
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.95787999999999,
+          4.949096
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D4-003",
+        "dma_id": "DMA-D4",
+        "severity": "MEDIUM",
+        "estimated_loss_m3d": 85.8,
+        "detection_method": "Customer report",
+        "repair_status": "OPEN",
+        "pipe_material": "AC",
+        "pipe_diameter_mm": 300,
+        "start_time": "2026-05-06T00:00:00Z",
+        "pipe_id": "PIPE-D4-005",
+        "chainage_t": 0.63
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.95468,
+          4.945655999999995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D4-004",
+        "dma_id": "DMA-D4",
+        "severity": "LOW",
+        "estimated_loss_m3d": 9.2,
+        "detection_method": "AI anomaly",
+        "repair_status": "CLOSED",
+        "pipe_material": "DI",
+        "pipe_diameter_mm": 150,
+        "start_time": "2026-05-02T00:00:00Z",
+        "pipe_id": "PIPE-D4-002",
+        "chainage_t": 0.74
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.9614,
+          4.94452
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D5-001",
+        "dma_id": "DMA-D5",
+        "severity": "MEDIUM",
+        "estimated_loss_m3d": 75.4,
+        "detection_method": "Customer report",
+        "repair_status": "REPAIR_SCHEDULED",
+        "pipe_material": "AC",
+        "pipe_diameter_mm": 200,
+        "start_time": "2026-05-10T00:00:00Z",
+        "pipe_id": "PIPE-D5-003",
+        "chainage_t": 0.41
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.0705764,
+          5.0218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D5-002",
+        "dma_id": "DMA-D5",
+        "severity": "MEDIUM",
+        "estimated_loss_m3d": 38.5,
+        "detection_method": "MNF",
+        "repair_status": "OPEN",
+        "pipe_material": "PVC",
+        "pipe_diameter_mm": 150,
+        "start_time": "2026-05-09T00:00:00Z",
+        "pipe_id": "PIPE-D5-004",
+        "chainage_t": 0.52
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.06824,
+          5.024608
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D6-001",
+        "dma_id": "DMA-D6",
+        "severity": "HIGH",
+        "estimated_loss_m3d": 237.8,
+        "detection_method": "Customer report",
+        "repair_status": "REPAIR_SCHEDULED",
+        "pipe_material": "DI",
+        "pipe_diameter_mm": 150,
+        "start_time": "2026-05-09T00:00:00Z",
+        "pipe_id": "PIPE-D6-003",
+        "chainage_t": 0.41
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.65433720000001,
+          4.8114
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D6-002",
+        "dma_id": "DMA-D6",
+        "severity": "MEDIUM",
+        "estimated_loss_m3d": 38.2,
+        "detection_method": "AI anomaly",
+        "repair_status": "REPAIR_SCHEDULED",
+        "pipe_material": "AC",
+        "pipe_diameter_mm": 100,
+        "start_time": "2026-05-01T00:00:00Z",
+        "pipe_id": "PIPE-D6-004",
+        "chainage_t": 0.52
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.65252000000001,
+          4.813584
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D6-003",
+        "dma_id": "DMA-D6",
+        "severity": "LOW",
+        "estimated_loss_m3d": 8.2,
+        "detection_method": "MNF",
+        "repair_status": "OPEN",
+        "pipe_material": "DI",
+        "pipe_diameter_mm": 300,
+        "start_time": "2026-05-02T00:00:00Z",
+        "pipe_id": "PIPE-D6-005",
+        "chainage_t": 0.63
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.64972,
+          4.810574000000005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D6-004",
+        "dma_id": "DMA-D6",
+        "severity": "HIGH",
+        "estimated_loss_m3d": 160.6,
+        "detection_method": "Customer report",
+        "repair_status": "REPAIR_SCHEDULED",
+        "pipe_material": "PVC",
+        "pipe_diameter_mm": 300,
+        "start_time": "2026-05-09T00:00:00Z",
+        "pipe_id": "PIPE-D6-002",
+        "chainage_t": 0.74
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.6556,
+          4.80958
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D7-001",
+        "dma_id": "DMA-D7",
+        "severity": "LOW",
+        "estimated_loss_m3d": 17.7,
+        "detection_method": "AI anomaly",
+        "repair_status": "OPEN",
+        "pipe_material": "DI",
+        "pipe_diameter_mm": 200,
+        "start_time": "2026-05-01T00:00:00Z",
+        "pipe_id": "PIPE-D7-003",
+        "chainage_t": 0.41
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1949568,
+          4.5916
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D7-002",
+        "dma_id": "DMA-D7",
+        "severity": "LOW",
+        "estimated_loss_m3d": 15.6,
+        "detection_method": "Acoustic",
+        "repair_status": "OPEN",
+        "pipe_material": "DI",
+        "pipe_diameter_mm": 300,
+        "start_time": "2026-05-10T00:00:00Z",
+        "pipe_id": "PIPE-D7-004",
+        "chainage_t": 0.52
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.19287999999999,
+          4.5940959999999995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D7-003",
+        "dma_id": "DMA-D7",
+        "severity": "MEDIUM",
+        "estimated_loss_m3d": 66.5,
+        "detection_method": "MNF",
+        "repair_status": "REPAIR_SCHEDULED",
+        "pipe_material": "HDPE",
+        "pipe_diameter_mm": 150,
+        "start_time": "2026-05-02T00:00:00Z",
+        "pipe_id": "PIPE-D7-005",
+        "chainage_t": 0.63
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.18968,
+          4.590655999999995
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D7-004",
+        "dma_id": "DMA-D7",
+        "severity": "MEDIUM",
+        "estimated_loss_m3d": 52.6,
+        "detection_method": "AI anomaly",
+        "repair_status": "OPEN",
+        "pipe_material": "AC",
+        "pipe_diameter_mm": 300,
+        "start_time": "2026-05-02T00:00:00Z",
+        "pipe_id": "PIPE-D7-002",
+        "chainage_t": 0.74
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.1964,
+          4.589519999999999
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D8-001",
+        "dma_id": "DMA-D8",
+        "severity": "MEDIUM",
+        "estimated_loss_m3d": 27.9,
+        "detection_method": "Customer report",
+        "repair_status": "OPEN",
+        "pipe_material": "DI",
+        "pipe_diameter_mm": 150,
+        "start_time": "2026-05-09T00:00:00Z",
+        "pipe_id": "PIPE-D8-003",
+        "chainage_t": 0.41
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.3355764,
+          4.6168000000000005
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "leak_id": "LEAK-D8-002",
+        "dma_id": "DMA-D8",
+        "severity": "MEDIUM",
+        "estimated_loss_m3d": 86.5,
+        "detection_method": "Acoustic",
+        "repair_status": "REPAIR_SCHEDULED",
+        "pipe_material": "DI",
+        "pipe_diameter_mm": 300,
+        "start_time": "2026-05-10T00:00:00Z",
+        "pipe_id": "PIPE-D8-004",
+        "chainage_t": 0.52
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.33324,
+          4.619608
+        ]
+      }
+    }
+  ]
+}

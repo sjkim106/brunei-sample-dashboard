@@ -1,0 +1,9 @@
+dma_id,dma_name,district,population,connection_count,avg_pressure_bar,inflow_mld,nrw_percent,mnf_lps,risk_level,last_update,centroid_lat,centroid_lon
+DMA-D1,Bandar Central D1,Brunei-Muara,16976,5126,4.26,3.52,25.6,8.0,LOW,2026-05-12T00:00:00Z,4.89,114.94
+DMA-D2,Gadong D2,Brunei-Muara,15435,4695,3.59,2.27,27.7,6.85,LOW,2026-05-12T00:00:00Z,4.905,114.945
+DMA-D3,Kiulap D3,Brunei-Muara,6934,1843,4.2,6.17,32.9,17.99,MEDIUM,2026-05-12T00:00:00Z,4.895,114.928
+DMA-D4,Berakas D4,Brunei-Muara,11057,2757,2.71,6.77,40.2,18.37,HIGH,2026-05-12T00:00:00Z,4.945,114.955
+DMA-D5,Muara D5,Brunei-Muara,9047,2648,4.3,2.69,31.9,7.39,MEDIUM,2026-05-12T00:00:00Z,5.02,115.065
+DMA-D6,Tutong Link D6,Tutong,12135,3190,4.39,6.33,35.9,24.59,HIGH,2026-05-12T00:00:00Z,4.81,114.65
+DMA-D7,Kuala Belait D7,Belait,12701,3873,3.32,5.75,45.0,15.83,HIGH,2026-05-12T00:00:00Z,4.59,114.19
+DMA-D8,Seria D8,Belait,9650,2471,2.8,3.42,29.5,7.63,MEDIUM,2026-05-12T00:00:00Z,4.615,114.33
