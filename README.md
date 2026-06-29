@@ -1,757 +1,542 @@
 # Smart City Integrated Control Platform
 
-Brunei Government Smart Infrastructure Monitoring Platform
+브루나이 정부 스마트 인프라 통합 관제 플랫폼 프로토타입<br>
+GIS 중심의 재난 대응·수도 누수 모니터링 운영 대시보드
 
 ---
 
-# Overview
+## 목차
 
-This project is a GIS-centric smart city operational dashboard platform focused on:
-
-1. Disaster Response Monitoring
-2. Water Infrastructure & Leakage Detection
-
-The platform is designed as a government-grade operational command dashboard for real-time situational awareness, infrastructure monitoring, and emergency response coordination.
-
-The system emphasizes:
-
-- operational clarity
-- GIS-driven workflows
-- modular dashboard architecture
-- component-driven development
-- multilingual support
-- scalable enterprise UI patterns
-
----
-
-# Core Objectives
-
-The dashboard must allow operators to understand:
-
-1. What is happening
-2. Where it is happening
-3. What is affected
-4. What actions are underway
-5. Current operational status
-
-within 3~5 seconds.
+1. [개요](#개요)
+2. [빠른 시작](#빠른-시작)
+3. [시스템 아키텍처](#시스템-아키텍처)
+4. [애플리케이션 흐름](#애플리케이션-흐름)
+5. [기술 스택](#기술-스택)
+6. [프로젝트 구조](#프로젝트-구조)
+7. [상태 관리](#상태-관리)
+8. [데이터 레이어](#데이터-레이어)
+9. [대시보드 도메인](#대시보드-도메인)
+10. [GIS 표준](#gis-표준)
+11. [다국어 (i18n)](#다국어-i18n)
+12. [패널 도움말](#패널-도움말)
+13. [압력 이상 판정](#압력-이상-판정)
+14. [개발 스크립트](#개발-스크립트)
+15. [컴포넌트 아키텍처](#컴포넌트-아키텍처)
+16. [설계 원칙](#설계-원칙)
+17. [Cursor 프롬프트 가이드](#cursor-프롬프트-가이드)
 
 ---
 
-# Design Principles
+## 개요
 
-## 1. GIS-Centric Architecture
+본 프로젝트는 **3~5초 안에** 운영자가 다음을 파악할 수 있는 정부급 관제 UI를 목표로 합니다.
 
-The GIS map is NOT a supporting widget.
+1. 무엇이 일어나고 있는가
+2. 어디에서 일어나고 있는가
+3. 무엇에 영향을 받는가
+4. 어떤 조치가 진행 중인가
+5. 현재 운영 상태는 무엇인가
 
-The GIS layer is:
+### 핵심 도메인
 
-- the operational core
-- the contextual anchor
-- the primary navigation layer
+| 도메인        | 시나리오                              | 데이터 출처                           |
+| ------------- | ------------------------------------- | ------------------------------------- |
+| **재난 대응** | 집중호우·침수·산사태·대피소·도로 통제 | `lib/mock-data.ts` (시나리오 기반)    |
+| **수도 누수** | DMA 압력 이상·AI 누수 탐지·수리 출동  | `data/` GIS 샘플 → `lib/sample-data/` |
 
-All operational data should connect back to GIS context.
+### 설계 강조점
 
-Examples:
-
-- selecting incidents highlights GIS regions
-- selecting repair teams highlights routes
-- selecting districts filters operational panels
-- panel interactions synchronize with map state
-
----
-
-## 2. Situation-Based Operational Flow
-
-Dashboard layouts must follow:
-
-Situation → Impact → Action → Status
-
-Avoid disconnected widget layouts.
-
-Each dashboard should communicate a coherent operational narrative.
+- **GIS-first**: 지도가 보조 위젯이 아니라 운영의 중심
+- **상황 → 영향 → 조치 → 상태** 흐름의 패널 구성
+- **컴포넌트 주도 개발(CDD)**: 페이지 전용 UI 최소화
+- **한/영 이중 언어** (`lib/i18n.tsx`)
+- **선택(포커스) 기반 컨텍스트**: 수도 대시보드는 경보 선택 시 연관 패널·지도 동기화
 
 ---
 
-## 3. Component-Driven Development (CDD)
+## 빠른 시작
 
-All UI must be built as reusable modular components.
+### 요구 사항
 
-Never create tightly coupled page-specific UI.
+- Node.js 18+
+- npm
 
-Prioritize:
+### 설치 및 실행
 
-- reusable logic
-- reusable layouts
-- reusable data patterns
-- scalable dashboard composition
+```bash
+npm install
+npm run dev
+```
 
----
+브라우저에서 [http://localhost:3000](http://localhost:3000) 접속.
 
-## 4. Operational Readability
+### 프로덕션 빌드
 
-The UI is NOT a marketing dashboard.
+```bash
+npm run build
+npm start
+```
 
-The UI should feel:
+### GIS 데이터 동기화 (수도 도메인)
 
-- government-grade
-- operational
-- GIS-oriented
-- infrastructure-focused
-- realistic
-- calm under pressure
+`data/*.geojson`, `data/dma_timeseries_hourly.csv` 수정 후:
 
-Avoid:
+```bash
+npm run sync:geo
+```
 
-- cyberpunk aesthetics
-- over-animation
-- dashboard clutter
-- equal-weight visual noise
-- decorative charts
+배관 자산 재생성 + 동기화:
 
----
+```bash
+npm run rebuild:pipes
+```
 
-# Platform Structure
+행정구역(GADM) 갱신:
 
-## Entry Flow
-
-### Landing Page
-
-User selects:
-
-- Disaster Response Dashboard
-- Water Leakage Dashboard
+```bash
+npm run fetch:admin
+```
 
 ---
 
-# Dashboard Architecture
+## 시스템 아키텍처
 
-All dashboards share the same layout structure.
+```mermaid
+flowchart TB
+  subgraph entry [Entry]
+    LP[LandingPage]
+  end
 
-## Unified Layout Hierarchy
+  subgraph providers [React Context Providers]
+    I18n[I18nProvider]
+    GIS[GisProvider]
+    Water[WaterOperationalProvider]
+  end
 
-### 1. Situation Summary Layer
+  subgraph dashboards [Dashboards]
+    DD[DisasterDashboard]
+    WD[WaterDashboard]
+    DDP[DisasterDetailPages]
+    WDP[WaterDetailPages]
+  end
 
-- KPI row
-- operational summary banner
-- critical status overview
+  subgraph data [Data Layer]
+    MD[lib/mock-data.ts]
+    SD[lib/sample-data/]
+    RAW[data/]
+    WR[lib/water-relations.ts]
+    PA[lib/pressure-anomaly/]
+  end
 
-### 2. GIS Operational Layer
+  subgraph gis [GIS]
+    MP[MapPanel + Leaflet]
+    WLC[WaterMapControls]
+  end
 
-- large OSM-based 2D map
-- contextual operational panel
-- GIS-linked interactions
+  LP --> DD
+  LP --> WD
+  I18n --> GIS
+  GIS --> DD
+  GIS --> WD
+  Water --> WD
+  Water --> WDP
+  DD --> DDP
+  WD --> WDP
+  WD --> MP
+  DD --> MP
+  RAW -->|sync:geo| SD
+  SD --> MD
+  MD --> WR
+  WR --> Water
+  SD --> PA
+  PA --> Water
+```
 
-### 3. Impact & Response Layer
+### 레이아웃 계층 (공통)
 
-- impact summaries
-- response workflows
-- operational coordination
+모든 대시보드는 동일한 4단 운영 레이아웃을 따릅니다.
 
-### 4. Timeline & Monitoring Layer
-
-- operational timeline
-- sensor monitoring
-- infrastructure health
-
----
-
-# Dashboard Domains
-
-## 1. Disaster Response Dashboard
-
-### Operational Scenario
-
-- rainfall warnings
-- flood risk escalation
-- emergency response deployment
-- shelter operations
-- road closure coordination
-- infrastructure impact monitoring
-
-### Key Modules
-
-- Incident Monitoring
-- Emergency Dispatch
-- Shelter Operations
-- Road Closures
-- Disaster Timeline
-- GIS Risk Zones
-
----
-
-## 2. Water Leakage Dashboard
-
-### Operational Scenario
-
-- pressure anomalies
-- AI leakage detection
-- sensor correlation
-- repair dispatch
-- rerouting operations
-- restoration tracking
-
-### Key Modules
-
-- Leakage Monitoring
-- Pressure Analysis
-- Repair Workflow
-- Sensor Network
-- Water Supply Impact
-- GIS Infrastructure Overlay
-
-### Panel Guide (누수 탐지 대시보드 — 패널별 설명)
-
-**목적:** 브루나이 수도망의 누수·압력 이상을 DMA(구역) 단위로 모니터링하고, 경보 선택 시 연관 배관·센서·수리팀을 한 화면에서 추적합니다.
-
-**레이아웃:** 상단 KPI 4칸 → 본문 3열(좌 3 / 중앙 지도 6 / 우 3). 패널 우측 확대 버튼으로 상세 페이지로 이동합니다.
-
-**선택 동작:** 초기 진입 시 **선택 없음** → 전체 네트워크 집계 KPI·리스트·차트. 경보·클러스터·지도·DMA 클릭 시 **포커스** → 해당 누수·DMA 연관 데이터만 표시. **같은 항목 재클릭** 시 선택 해제.
-
-| 영역 | 패널명 (EN) | 역할 |
-|------|-------------|------|
-| **상단** | Emergency Banner | 선택 전: 수도망 모니터링 요약. 선택 후: 해당 지역 압력 저하·추정 원인 강조. |
-| **상단 KPI** | Selected Alert / All Alerts | 경보 ID 또는 전체 경보 수·위험도. |
-| | Related Sensors / Avg NRW | 연관 센서 이상 수 또는 네트워크 평균·최대 NRW%. |
-| | Est. Water Loss | 선택 경보 추정 손실(m³/h) 또는 망 전체 손실. |
-| | Affected Connections / High-Risk DMAs | 영향 연결수 또는 고위험 DMA 개수. |
-| **좌측** | Pressure Analysis | 정상/현재 압력·저하율, **48시간 DMA 압력·유량 차트**. 경보 선택 시 해당 DMA 시계열. |
-| | District Alerts | DMA별 경보 클러스터(NRW%, 건수). 클릭 시 지도·경보 포커스. |
-| | Infrastructure Status | 정수장·저수지·가압장·유량계 등 시설 상태(운영/저하/위험). |
-| **중앙** | Pipeline Map | Leaflet GIS: DMA choropleth(NRW% 또는 위험도), 누수·센서·배관·수리팀·밸브·유량계 등 **레이어 토글**. 좌상단 맵 컨트롤로 레이어·색상 모드 전환. |
-| **우측** | Leakage Alert List | 전체 누수 경보 목록. 클릭으로 선택/해제, 연관 항목 하이라이트. |
-| | Related Alerts (Same Pipeline) | 선택 경보와 동일 배관의 다른 경보(있을 때만 표시). |
-| | Response Workflow | 선택 시: 감지→분석→수리 등 단계별 진행. 미선택 시 안내 문구. |
-| | All Repair Teams | 출동 중인 수리팀(팀명·경보 ID·ETA·상태). 선택 시 해당 경보 배정팀만. |
-| | All Sensors | 센서 ID·압력·유량·이상점수·상태. 선택 시 연관 센서만. |
-| | Network Timeline | 최근 운영 이벤트(경보·출동·복구 등) 타임라인. |
-
-**데이터 출처 (프로토타입):** `data/` 샘플 → `lib/sample-data/` (GeoJSON, `dma_timeseries_hourly.csv` 시계열, 누수·센서·배관). `npm run sync:geo`로 GeoJSON을 번들용 JSON으로 동기화.
-
-**상세 페이지 (확대):**
-
-| 페이지 | 설명 |
-|--------|------|
-| GIS Map | 전체 화면 지도 + DMA/클러스터 사이드바 + 전체 경보 테이블 |
-| Leakage Alerts | 경보 대기열·AI 분석·연관 센서·조치 체크리스트 |
-| Pressure Analysis | DMA 48h 차트·센서 매트릭스·임계치 위반 분석 |
-| Repair Workflow | 수리 작업 보드·진행률·자재·통신 로그 |
-| Supply Impact | NRW·손실·인프라 영향 KPI |
-| Sensors | 센서 목록·상세·AI 해석 |
+1. **상황 요약** — KPI, 긴급 배너, 시나리오 카드
+2. **GIS 운영** — Leaflet 2D 지도 + 레이어/클릭 동기화
+3. **영향·대응** — 클러스터, 워크플로, 출동·수리팀
+4. **타임라인·모니터링** — 이벤트 타임라인, 센서·인프라 상태
 
 ---
 
-# GIS Standards
+## 애플리케이션 흐름
 
-## Mapping Requirements
+라우팅은 Next.js App Router 단일 페이지(`app/page.tsx`)에서 **클라이언트 상태**로 처리합니다.
 
-Use:
+```
+Landing
+  ├─ Disaster Dashboard
+  │    └─ Detail (gis | incidents | response | shelter | timeline)
+  └─ Water Dashboard
+       └─ Detail (gis | alerts | pressure | repair | supply | sensors)
+```
 
-- OpenStreetMap style
-- 2D GIS only
-- realistic operational map visuals
+진입점: `components/dashboard/smart-city-dashboard.tsx`
 
-Avoid:
+| 상태 (`AppState`) | 화면                  |
+| ----------------- | --------------------- |
+| `landing`         | 도메인 선택           |
+| `disaster`        | 재난 대응 메인        |
+| `water`           | 수도 누수 메인        |
+| `disaster-detail` | 재난 패널 확대 페이지 |
+| `water-detail`    | 수도 패널 확대 페이지 |
 
-- digital twin
-- 3D visualization
-- excessive overlays
-- noisy heatmaps
-
----
-
-# Interaction Standards
-
-## GIS Synchronization
-
-All major operational objects should synchronize with GIS.
-
-Supported interactions:
-
-- hover highlight
-- click focus
-- district filtering
-- contextual updates
-- route highlighting
-- marker synchronization
+`WaterOperationalProvider`는 수도 메인·상세 페이지에만 마운트됩니다. 재난 도메인은 로컬 `useState`로 사고 선택을 관리합니다.
 
 ---
 
-# Localization
+## 기술 스택
 
-## Language Support
+| 영역       | 구현                                                                      |
+| ---------- | ------------------------------------------------------------------------- |
+| 프레임워크 | Next.js 16 (App Router)                                                   |
+| UI         | React 19, TypeScript                                                      |
+| 스타일     | Tailwind CSS 4, shadcn/ui (Radix)                                         |
+| 지도       | Leaflet + react-leaflet                                                   |
+| 차트       | Recharts                                                                  |
+| 상태       | React Context (`GisProvider`, `WaterOperationalProvider`, `I18nProvider`) |
+| 데이터     | 정적 JSON/CSV → TypeScript 모듈 (프로토타입, API 없음)                    |
 
-Required:
-
-- Korean
-- English
-
-Architecture:
-
-- i18n dictionary structure
-- reusable translation keys
-- language toggle component
-
----
-
-# BI / CI Direction
-
-## Branding Tone
-
-Inspired by:
-
-- Brunei government infrastructure systems
-- national smart city platforms
-- utility operations centers
-
-### Preferred Colors
-
-- deep navy
-- dark emerald
-- muted gold
-- restrained emergency red
+> README 초안의 Zustand, React Query, MapLibre, i18next는 **미적용**. 현재는 Context + 커스텀 i18n 딕셔너리입니다.
 
 ---
 
-# Component Architecture
+## 프로젝트 구조
 
-## Core Components
-
-### Layout
-
-- AppShell
-- DashboardLayout
-- DashboardHeader
-- SidebarNavigation
-- BreadcrumbNav
-
-### GIS
-
-- GISWorkspace
-- GISMapPanel
-- GISLayerControl
-- GISMarkerOverlay
-- GISContextPanel
-
-### Dashboard
-
-- KpiCard
-- SummaryBanner
-- SectionCard
-- StatusBadge
-- SeverityIndicator
-
-### Monitoring
-
-- IncidentTimeline
-- MonitoringTable
-- AlertPanel
-- InfrastructurePanel
-
-### Workflow
-
-- ResponseWorkflow
-- RepairWorkflow
-- DispatchTracker
-- RestorationTracker
-
-### Shared
-
-- LanguageSwitcher
-- ExpandButton
-- DetailPageLayout
-- ActionToolbar
+```
+smart-city-dashboard/
+├── app/                          # Next.js App Router
+│   ├── layout.tsx
+│   ├── page.tsx                  # SmartCityDashboard 마운트
+│   └── globals.css
+├── components/
+│   ├── dashboard/                # 운영 UI (대시보드·패널·지도)
+│   │   ├── smart-city-dashboard.tsx
+│   │   ├── disaster-dashboard.tsx
+│   │   ├── water-dashboard.tsx
+│   │   ├── map-panel.tsx
+│   │   ├── *-detail-pages.tsx
+│   │   └── ...
+│   └── ui/                       # shadcn/ui 프리미티브
+├── lib/
+│   ├── mock-data.ts              # 통합 export (재난 + 수도 re-export)
+│   ├── sample-data/              # GIS 파싱·시계열·KPI
+│   │   ├── index.ts
+│   │   ├── geo/*.json            # sync:geo 결과물
+│   │   ├── map-layers.ts
+│   │   └── timeseries.json
+│   ├── water-relations.ts        # 경보 ↔ 배관·센서·팀 연관
+│   ├── water-operational-context.tsx
+│   ├── gis-context.tsx
+│   ├── i18n.tsx
+│   ├── panel-help.ts             # 패널별 ? 도움말
+│   ├── pressure-anomaly/         # 압력 이상 판정 엔진
+│   └── water-banner-content.ts
+├── types/
+│   └── dashboard.ts              # Incident, LeakageAlert, Sensor 등
+├── data/                         # 원본 샘플 (GeoJSON, CSV)
+├── scripts/
+│   ├── sync-sample-geo.mjs
+│   ├── rebuild-pipe-assets.mjs
+│   └── fetch-admin-districts.mjs
+└── hooks/
+```
 
 ---
 
-# Panel Extension System
+## 상태 관리
 
-All major panels support:
+### `GisProvider` (`lib/gis-context.tsx`)
 
-- expand/detail navigation
-- dedicated operational detail pages
-- contextual GIS focus
-- breadcrumb navigation
+전 도메인 공통 GIS 상태.
 
-Each detail page should:
+| 필드              | 설명                                                                  |
+| ----------------- | --------------------------------------------------------------------- |
+| `selection`       | `{ type, id }` — alert, incident, district, pipeline, sensor, team 등 |
+| `hover`           | 호버 하이라이트                                                       |
+| `mapView`         | center, zoom                                                          |
+| `selectItem`      | 동일 항목 재클릭 시 **선택 해제** (토글)                              |
+| `focusOnLocation` | 지도 포커스 이동                                                      |
 
-- preserve operational context
-- support GIS synchronization
-- maintain layout consistency
+### `WaterOperationalProvider` (`lib/water-operational-context.tsx`)
 
----
+수도 도메인 운영 컨텍스트. GIS 선택과 경보 선택을 동기화합니다.
 
-# Data Structure Principles
+| 필드                                | 설명                                            |
+| ----------------------------------- | ----------------------------------------------- |
+| `selectedAlertId`                   | 현재 포커스 경보                                |
+| `related`                           | 배관, 센서, 형제 경보, 수리팀, 워크플로, 인프라 |
+| `overview`                          | 미선택 시 네트워크 전체 집계                    |
+| `pressureVerdict`                   | `lib/pressure-anomaly` 판정 결과                |
+| `toggleAlert` / `selectFromCluster` | 경보·DMA 클러스터 선택                          |
 
-Use reusable mock data structures.
+### 재난 도메인
 
-Examples:
-
-- incidents
-- districts
-- response teams
-- sensors
-- leakage alerts
-- repair work orders
-- shelters
-- road closures
-
-Avoid page-specific hardcoded data.
+`DisasterDashboard` 내부 `useState`로 `selectedIncidentId` 관리. GIS Provider와 패널 리스트 연동.
 
 ---
 
-# UI/UX Rules
+## 데이터 레이어
 
-## Hierarchy Rules
+### 파이프라인
 
-Only use:
+```
+data/*.geojson, dma_timeseries_hourly.csv
+        │  npm run sync:geo
+        ▼
+lib/sample-data/geo/*.json, timeseries.json
+        │  lib/sample-data/index.ts (파싱·좌표·KPI)
+        ▼
+lib/mock-data.ts (앱 통합 export)
+        │
+        ├── water-relations.ts (연관 엔티티)
+        └── water-operational-context.tsx
+```
 
-1. Primary operational focus
-2. Secondary operational detail
-3. Passive monitoring
+### `data/` 레이어 (수도)
 
----
+| 파일                                                          | 역할                                          |
+| ------------------------------------------------------------- | --------------------------------------------- |
+| `admin_district.geojson`                                      | GADM ADM1 행정구역 (지도 **행정구역** 레이어) |
+| `dma_boundary.geojson`                                        | DMA 메타·KPI·클러스터 (choropleth용 폴리곤)   |
+| `pipe_network.geojson`                                        | DMA 내 직교 배관 트리                         |
+| `leak_event.geojson`                                          | 누수 이벤트 (배관 chainage 스냅)              |
+| `pressure_sensor.geojson`                                     | 압력 센서 (누수 pipe_id 연동 알람)            |
+| `flow_meter.geojson`                                          | DMA 유입 유량계                               |
+| `reservoir.geojson` / `prv_station.geojson` / `valve.geojson` | 인프라·밸브                                   |
+| `dma_timeseries_hourly.csv`                                   | 7일 시간별 SCADA 스타일 유량·압력             |
 
-## Panel Rules
+자세한 스키마·좌표계: [`data/README.md`](data/README.md), [`data/raw_data.md`](data/raw_data.md)
 
-Do:
+> **주의:** 합성/데모 데이터이며 브루나이 정부 공식 운영 데이터가 아닙니다. CRS: EPSG:4326 (WGS84).
 
-- large meaningful operational sections
-- grouped related information
-- strong spacing
-- strong panel boundaries
+### `lib/mock-data.ts` (재난 + facade)
 
-Avoid:
-
-- small disconnected widgets
-- equal-sized cards
-- excessive metrics
-- duplicated data
-
----
-
-# Technical Direction
-
-## Recommended Stack
-
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- shadcn/ui
-- Zustand or Context API
-- React Query
-- MapLibre or Leaflet
-- i18next
+- **재난**: `disasterIncidents`, `responseTeams`, `shelters`, `roadClosures` 등 시나리오 하드코딩
+- **수도**: `sample-data`에서 `leakageAlerts`, `sensors`, `pipeLines`, `dmaZones`, `waterTimeline` 등 re-export
+- **수리팀**: critical/responding 경보에서 파생 생성
 
 ---
 
-# Cursor Workflow Guidelines
+## 대시보드 도메인
 
-## IMPORTANT
+### 1. 재난 대응 대시보드
 
-Cursor prompts should:
+**시나리오:** 집중호우 → 침수·산사태 → 긴급 출동·대피소·도로 통제
 
-- define operational intent
-- define interaction flow
-- define component relationships
-- define GIS context
-- define layout hierarchy
+**레이아웃:** 상단 KPI 4칸 → 본문 3열 (좌 3 / 중앙 지도 6 / 우 3)
 
-Avoid prompts that only describe visuals.
+| 영역     | 패널                                         | 역할                               |
+| -------- | -------------------------------------------- | ---------------------------------- |
+| 상단     | Emergency Banner                             | 선택 사고·기상 상황 요약           |
+| 상단 KPI | Active Incidents / Alerts / Teams / Evacuees | 운영 지표                          |
+| 좌측     | Weather & Risk                               | 기상·위험 시나리오                 |
+|          | District Alerts                              | 지역별 경보 클러스터               |
+|          | Shelter Status                               | 대피소 점유·용량                   |
+|          | Infrastructure                               | 전력·배수 등 시설 상태             |
+| 중앙     | Situation Map                                | Leaflet — 사고·팀·대피소·도로 통제 |
+| 우측     | Incident List                                | 사고 목록·선택                     |
+|          | Response Workflow                            | 대응 단계 추적                     |
+|          | Response Teams                               | 출동 팀·ETA                        |
+|          | Disaster Timeline                            | 운영 이벤트 타임라인               |
 
----
-
-# Example Good Prompt
-
-"Create a GIS-linked leakage response workflow panel that synchronizes with selected map markers and updates nearby operational context panels."
-
----
-
-# Example Bad Prompt
-
-"Make a cool futuristic dashboard card."
+**상세 페이지:** `gis` · `incidents` · `response` · `shelter` · `timeline`
 
 ---
 
-# Development Priorities
+### 2. 수도 누수 대시보드
 
-Priority order:
+**시나리오:** DMA 압력 이상 → AI 누수 탐지 → 센서 상관 → 수리 출동 → 복구 추적
 
-1. Information hierarchy
-2. Operational clarity
-3. GIS synchronization
-4. Reusable components
-5. Responsive layout
-6. Visual polish
+**레이아웃:** 상단 KPI 4칸 → 본문 3열 (좌 3 / 중앙 지도 6 / 우 3)
 
-NOT the reverse.
+**선택 동작**
 
----
+- 초기: **선택 없음** → 네트워크 전체 집계
+- 경보·클러스터·지도·DMA 클릭: **포커스** → 연관 데이터만 표시
+- **동일 항목 재클릭**: 선택 해제
 
-# Final Product Goal
+| 영역 | 패널 (EN)                                     | 역할                                          |
+| ---- | --------------------------------------------- | --------------------------------------------- |
+| 상단 | Emergency Banner                              | 미선택: 망 모니터링 / 선택: 압력·원인 강조    |
+| KPI  | Alerts / NRW·Sensors / Loss / Connections·DMA | 포커스 여부에 따라 스코프 변경                |
+| 좌측 | Pressure Analysis                             | 48h DMA 압력·유량 차트 + 이상 판정            |
+|      | District Alerts                               | DMA 클러스터 (NRW%, 건수)                     |
+|      | Infrastructure Status                         | 저수지·PRV·유량계                             |
+| 중앙 | Pipeline Map                                  | DMA choropleth, 누수·센서·배관·팀·밸브 레이어 |
+| 우측 | Leakage Alert List                            | 경보 대기열                                   |
+|      | Related Alerts                                | 동일 배관 형제 경보                           |
+|      | Response Workflow                             | 감지→분석→수리 단계                           |
+|      | Repair Teams / Sensors / Timeline             | 출동·센서·이벤트                              |
 
-The platform should feel like:
+**지도 레이어** (`lib/sample-data/map-layers.ts`): 행정구역, DMA, 배관, 누수, 센서, 유량계, 저수지, PRV, 밸브, 수리팀. Choropleth: `nrw` | `risk`.
 
-- a real national infrastructure monitoring system
-- a smart city operational command center
-- a government utility coordination platform
-- a GIS-first operational dashboard
-
-NOT:
-
-- a design showcase
-- a futuristic concept art UI
-- a marketing landing page
-
-# Cursor Prompt Engineering Reference Guide
+**상세 페이지:** `gis` · `alerts` · `pressure` · `repair` · `supply` · `sensors`
 
 ---
 
-# Core Philosophy
+## GIS 표준
 
-When generating UI with Cursor:
-
-DO NOT describe only visuals.
-
-Always describe:
-
-- operational purpose
-- user workflow
-- information hierarchy
-- interaction logic
-- GIS relationships
-- component responsibilities
+- **2D OSM 스타일** Leaflet 타일 (디지털 트윈·3D 미사용)
+- 모든 주요 운영 객체는 `GisProvider`와 동기화 (hover, click, focus)
+- 수도: GeoJSON 좌표 `[lng, lat]` → 앱 내부 `[lat, lng]` 변환 (`lib/sample-data/index.ts`)
+- 누수·센서는 `pipe_id` + `chainage_t`로 배관 위에 스냅
 
 ---
 
-# Prompt Structure Standard
+## 다국어 (i18n)
 
-Always structure prompts like this:
-
-1. Purpose
-2. User Context
-3. Information Hierarchy
-4. Component Structure
-5. GIS Interaction
-6. UX Rules
-7. Visual Constraints
-8. Technical Constraints
+- **지원:** 한국어 (`ko`), 영어 (`en`)
+- **구현:** `lib/i18n.tsx` — 중첩 딕셔너리 + `pickLocalized()` + `LanguageSwitcher`
+- 패널 도움말·배너 문구는 `panel-help.ts`, `water-banner-content.ts`에서 별도 관리
 
 ---
 
-# Preferred Prompt Pattern
+## 패널 도움말
 
-## GOOD
+각 주요 패널 우측 **?** 버튼 → `lib/panel-help.ts`의 `PANEL_HELP` 항목 표시.
 
-Create a contextual operational response panel for leakage incidents.
+| 도메인 | ID 예시                                                                   |
+| ------ | ------------------------------------------------------------------------- |
+| 수도   | `water-kpi-alerts`, `water-pipeline-map`, `water-pressure-analysis`, …    |
+| 재난   | `disaster-situation-map`, `disaster-incident-list`, `disaster-shelter`, … |
 
-Purpose:
-Allow operators to quickly assess leakage severity, affected districts, and repair progress.
-
-Information hierarchy:
-
-- critical leakage summary
-- affected district
-- assigned repair team
-- ETA
-- restoration status
-
-Interactions:
-
-- selecting incident highlights GIS marker
-- selecting district filters nearby panels
-
-Components:
-
-- SectionCard
-- StatusBadge
-- WorkflowTracker
-- GISLinkedMiniMap
-
-Constraints:
-
-- compact but readable
-- operational focus
-- avoid decorative UI
+새 패널 추가 시 `PanelHelpId` union + `PANEL_HELP` 엔트리 + `PanelHelpButton` 연결.
 
 ---
 
-# Avoid Generic Design Prompts
+## 압력 이상 판정
 
-## BAD
+`lib/pressure-anomaly/` — 경보·센서·DMA 임계값 기반 운영 판정.
 
-Create a modern dashboard card with animations.
+```
+config.ts      → DMA별 임계값 (DMA_ANOMALY_THRESHOLDS)
+evaluate.ts    → evaluatePressureVerdict(), 네트워크/경보별 평가
+types.ts       → PressureVerdict, PressureEvidence
+```
 
-Reason:
-
-- no operational meaning
-- no hierarchy
-- no interaction logic
-- no GIS context
-
----
-
-# Dashboard Composition Rules
-
-Always think in operational groups.
-
-NOT:
-random widgets
-
-BUT:
-Situation Group
-→ GIS Group
-→ Response Group
-→ Monitoring Group
+`WaterOperationalProvider`가 `pressureVerdict`를 패널·배너에 전달. `PressureAnalysisPanel`, `ScenarioStatusCard`에서 표시.
 
 ---
 
-# GIS Rules
+## 개발 스크립트
 
-GIS is the platform core.
-
-Every operational object should:
-
-- connect to GIS
-- synchronize with GIS
-- inherit GIS context
-
----
-
-# Component Design Rules
-
-Every component must define:
-
-- purpose
-- input data
-- output interaction
-- connected state
-- GIS relation
+| 스크립트       | 명령                    | 설명                         |
+| -------------- | ----------------------- | ---------------------------- |
+| 개발 서버      | `npm run dev`           | Next.js dev (port 3000)      |
+| 빌드           | `npm run build`         | 프로덕션 빌드                |
+| 린트           | `npm run lint`          | ESLint                       |
+| Geo 동기화     | `npm run sync:geo`      | `data/` → `lib/sample-data/` |
+| 배관 재생성    | `npm run rebuild:pipes` | pipe GeoJSON 재빌드 + sync   |
+| 행정구역 fetch | `npm run fetch:admin`   | GADM fetch + sync            |
 
 ---
 
-# State Design Rules
+## 컴포넌트 아키텍처
 
-Prefer centralized operational state.
+### 레이아웃·셸
 
-Examples:
+- `AppShell`, `DashboardHeader`, `LandingPage`, `DomainEntryCard`
 
-- selectedDistrict
-- selectedIncident
-- selectedSensor
-- selectedTeam
-- selectedMapLayer
+### GIS·지도
 
-Avoid isolated local-only state when context is shared.
+- `MapPanel` — Leaflet 래퍼 (재난/수도 공용)
+- `WaterMapControls`, `DmaChoroplethLegend`
+- `GisOperationalWorkspace` (확대 GIS 페이지)
 
----
+### 운영 패널
 
-# UI Complexity Rules
+- `KpiCard`, `EmergencyStatusBanner`, `SectionCard`
+- `AlertClusterPanel`, `InfrastructureStatusPanel`
+- `IncidentTimeline`, `ResponseWorkflowTracker`
+- `PressureAnalysisPanel`, `ScenarioStatusCard`
+- `StatusBadge`, `SeverityIndicator`, `PanelHelpButton`
 
-Complexity should come from:
+### 상세·내비게이션
 
-- operational depth
-- contextual relationships
-- workflow realism
+- `DisasterDetailPages`, `WaterDetailPages`
+- `PanelExpandButton`, `detail-page-components`
 
-NOT from:
+### 그룹 컴포넌트 (레이아웃 조합)
 
-- excessive visual effects
-- too many charts
-- too many colors
-- excessive cards
+- `SituationSummaryGroup`, `GisOperationalWorkspace`, `ImpactResponseGroup`, `MonitoringTimelineGroup`
 
 ---
 
-# Layout Rules
+## 설계 원칙
 
-Always establish:
+### GIS-Centric
 
-1. Primary focus
-2. Supporting operational context
-3. Passive monitoring
+지도는 운영의 중심. 패널 선택 ↔ 마커/폴리곤 하이라이트 ↔ KPI 스코프가 일관되게 연결됩니다.
 
-The user should instantly know:
+### Situation → Impact → Action → Status
 
-- where to look first
-- what is critical
-- what requires action
+위젯 나열이 아니라 **운영 서사** 단위로 패널을 묶습니다.
 
----
+### Operational Readability
 
-# Data Visualization Rules
+- 정부·유틸리티 관제실 톤 (차분, 정보 위계 명확)
+- 사이버펑크·과도한 애니메이션·장식 차트 지양
+- Primary / Secondary / Passive 3단 시각 위계
 
-Prefer:
+### Component-Driven Development
 
-- operational summaries
-- contextual tables
-- timelines
-- GIS overlays
-- workflow indicators
+페이지 전용 로직·UI 최소화. `types/dashboard.ts` 공통 타입, `mock-data` / `sample-data` 단일 출처.
 
-Avoid:
+### 데이터 시각화
 
-- decorative pie charts
-- meaningless graph spam
-- duplicated metrics
+선호: 운영 요약, 테이블, 타임라인, GIS 오버레이, 워크플로<br>
+지양: 의미 없는 파이 차트, 중복 KPI
 
 ---
 
-# Expansion Page Rules
+## Cursor 프롬프트 가이드
 
-Detail pages are:
+UI 생성 시 **비주얼만**이 아니라 다음을 명시하세요.
 
-- operational workspaces
-  NOT
-- enlarged versions of widgets
+1. 운영 목적 (Purpose)
+2. 사용자·상황 (Context)
+3. 정보 위계 (Hierarchy)
+4. 컴포넌트 구조
+5. GIS 상호작용 (선택·호버·필터)
+6. UX 제약 (정부급·차분)
+7. 기술 제약 (재사용 컴포넌트, Context 연동)
 
-Each detail page should:
+**좋은 예**
 
-- support workflow execution
-- deepen operational context
-- maintain GIS synchronization
+> GIS와 연동되는 누수 대응 워크플로 패널. 경보 선택 시 지도 마커·인접 센서 패널이 함께 갱신된다.
 
----
+**나쁜 예**
 
-# BI/CI Consistency Rules
+> 멋진 미래형 대시보드 카드를 만들어줘.
 
-Maintain:
+### 개발 우선순위
 
-- government-tech tone
-- infrastructure-grade seriousness
-- restrained visuals
-- operational calmness
+1. 정보 위계
+2. 운영 명확성
+3. GIS 동기화
+4. 재사용 컴포넌트
+5. 반응형 레이아웃
+6. 시각 폴리시
 
-Avoid:
+### 최종 제품 목표
 
-- neon overload
-- cyberpunk aesthetics
-- startup marketing visuals
-
----
-
-# Technical Prompting Rules
-
-Always mention:
-
-- reusable components
-- state relationships
-- interaction flow
-- data structure expectations
-
-Prefer:
-
-- modular architecture
-- scalable patterns
-- reusable layouts
+실제 국가 인프라 관제·스마트시티 상황실·GIS-first 운영 플랫폼처럼 느껴져야 합니다.<br>
+디자인 쇼케이스·마케팅 랜딩이 아닙니다.
 
 ---
 
-# Final Mental Model
+## BI / CI
 
-This product is:
+- 톤: 브루나이 정부 인프라·국가 스마트시티·유틸리티 관제
+- 색: deep navy, dark emerald, muted gold, restrained emergency red
 
-A GIS-first operational command platform.
+---
 
-NOT a dashboard gallery.
+## 라이선스·데이터 고지
+
+`data/` 샘플은 프로토타입용 합성 데이터입니다. 운영 배포 시 실제 SCADA/GIS/API 연동으로 교체해야 합니다.

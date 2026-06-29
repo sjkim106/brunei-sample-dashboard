@@ -36,6 +36,8 @@ const translations: Record<Language, TranslationDict> = {
       time: "시간",
       severity: "심각도",
       actions: "조치",
+      immediateActions: "즉시 조치",
+      operationalActions: "운영 조치",
       back: "돌아가기",
       backToDashboard: "대시보드로 돌아가기",
       search: "검색",
@@ -158,6 +160,7 @@ const translations: Record<Language, TranslationDict> = {
       alertId: "알림 ID",
       alertType: "알림 유형",
       pipeline: "배관",
+      affectedHouseholds: "영향 세대",
       detectedTime: "탐지 시간",
       leak: "누수",
       pressureAnomaly: "압력 이상",
@@ -170,6 +173,15 @@ const translations: Record<Language, TranslationDict> = {
         "현재 브루나이-무아라 지역에 호우 경보가 발효 중입니다. 복수 지역에서 도시 침수 위험이 상승하고 있으며, 비상 대응팀이 출동 중입니다.",
       waterBrief:
         "키앙게 지역 주요 배관에서 급격한 압력 저하가 감지되었습니다. AI 시스템이 지하 누수 가능성을 분석 중이며, 수리팀이 현장으로 이동 중입니다.",
+    },
+    settings: {
+      title: "설정",
+      subtitle: "플랫폼 환경 및 시스템 구성",
+      menu: "메뉴",
+      lnbLabel: "설정 내비게이션",
+      lnbPlaceholder: "메뉴 구성 예정",
+      contentPlaceholder: "설정 콘텐츠 영역 — 차후 구성 예정",
+      footer: "스마트 시티 통합 관제 플랫폼",
     },
   },
   en: {
@@ -193,6 +205,8 @@ const translations: Record<Language, TranslationDict> = {
       time: "Time",
       severity: "Severity",
       actions: "Actions",
+      immediateActions: "Immediate Actions",
+      operationalActions: "Operational Actions",
       back: "Back",
       backToDashboard: "Back to Dashboard",
       search: "Search",
@@ -317,6 +331,7 @@ const translations: Record<Language, TranslationDict> = {
       alertId: "Alert ID",
       alertType: "Alert Type",
       pipeline: "Pipeline",
+      affectedHouseholds: "Households",
       detectedTime: "Detected Time",
       leak: "Leak",
       pressureAnomaly: "Pressure Anomaly",
@@ -329,6 +344,15 @@ const translations: Record<Language, TranslationDict> = {
         "A heavy rain warning is currently in effect for the Brunei-Muara district. Urban flood risk is increasing in multiple areas, and emergency response teams have been dispatched.",
       waterBrief:
         "A sudden pressure drop has been detected in the main pipeline of the Kiangge area. The AI system is analyzing potential underground leakage, and repair teams are en route.",
+    },
+    settings: {
+      title: "Settings",
+      subtitle: "Platform environment and system configuration",
+      menu: "Menu",
+      lnbLabel: "Settings navigation",
+      lnbPlaceholder: "Menu coming soon",
+      contentPlaceholder: "Settings content area — coming soon",
+      footer: "Smart City Integrated Command Platform",
     },
   },
 };
@@ -347,6 +371,15 @@ export function pickLocalized(
   en?: string,
 ): string {
   return language === "ko" ? ko : (en ?? ko);
+}
+
+export function formatHouseholds(
+  language: Language,
+  count: number | undefined | null,
+): string {
+  if (count == null) return "-";
+  const formatted = count.toLocaleString();
+  return language === "ko" ? `${formatted}세대` : `${formatted} households`;
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {

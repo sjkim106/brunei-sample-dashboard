@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 import { ArrowLeft, RefreshCw, Radio } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { LanguageSwitcher } from "./language-switcher"
+import { SettingsButton } from "@/components/settings/settings-button"
 import { useI18n } from "@/lib/i18n"
 
 interface DashboardHeaderProps {
@@ -83,6 +84,7 @@ export function DashboardHeader({
       </div>
       
       <div className="flex items-center gap-2 flex-shrink-0">
+        <SettingsButton />
         <LanguageSwitcher />
         <Button 
           variant="outline" 

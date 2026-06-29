@@ -352,27 +352,36 @@ interface RelatedActionsPanelProps {
   title?: string
   actions: ActionItem[]
 }
-export function RelatedActionsPanel({ title = "즉시 조치", actions }: RelatedActionsPanelProps) {
+export function RelatedActionsPanel({ title, actions }: RelatedActionsPanelProps) {
+  const { t } = useI18n()
+  const panelTitle = title ?? t("common.immediateActions")
+
   return (
     <div className="rounded-lg border border-border bg-card/60 p-4 space-y-3">
-      <h4 className="text-sm font-medium text-foreground">{title}</h4>
+      <h4 className="text-sm font-medium text-foreground">{panelTitle}</h4>
       <div className="flex flex-col gap-2">
-        {actions.map((action, i) => (
-          <Button
-            key={i}
-            variant={action.variant ?? "outline"}
-            size="sm"
-            className={cn(
-              "w-full justify-start gap-2 text-xs",
-              action.variant === "destructive" && "border-destructive/50 text-destructive hover:bg-destructive/10",
-              (!action.variant || action.variant === "outline") && "border-border text-muted-foreground hover:text-foreground"
-            )}
-            onClick={action.onClick}
-          >
-            {action.icon}
-            {action.label}
-          </Button>
-        ))}
+        {actions.map((action, i) => {
+          const isDestructive = action.variant === "destructive"
+          return (
+            <Button
+              key={i}
+              variant={isDestructive ? "outline" : (action.variant ?? "outline")}
+              size="sm"
+              className={cn(
+                "w-full justify-start gap-2 text-xs",
+                isDestructive &&
+                  "border-destructive/50 bg-destructive/5 text-destructive hover:bg-destructive/15 hover:text-destructive [&_svg]:text-destructive",
+                !isDestructive &&
+                  (!action.variant || action.variant === "outline") &&
+                  "border-border text-muted-foreground hover:text-foreground",
+              )}
+              onClick={action.onClick}
+            >
+              {action.icon}
+              {action.label}
+            </Button>
+          )
+        })}
       </div>
     </div>
   )

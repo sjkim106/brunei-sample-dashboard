@@ -3,6 +3,7 @@
 import { AppShell } from "./app-shell"
 import { DomainEntryCard } from "./domain-entry-card"
 import { LanguageSwitcher } from "./language-switcher"
+import { SettingsButton } from "@/components/settings/settings-button"
 import { useI18n } from "@/lib/i18n"
 import { AlertTriangle, Droplets, Shield } from "lucide-react"
 import { disasterKpis, waterKpis, disasterIncidents, leakageAlerts } from "@/lib/mock-data"
@@ -45,6 +46,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
                   {language === "ko" ? "시스템 정상" : "System Online"}
                 </span>
               </div>
+              <SettingsButton />
               <LanguageSwitcher />
             </div>
           </div>

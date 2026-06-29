@@ -38,7 +38,7 @@ import {
   type WaterMapLayers,
 } from "@/lib/sample-data/map-layers"
 import type { LeakageAlert, Sensor, RepairTeam } from "@/types/dashboard"
-import { pickLocalized, useI18n } from "@/lib/i18n"
+import { formatHouseholds, pickLocalized, useI18n } from "@/lib/i18n"
 
 const MapPanel = dynamic(() => import("./map-panel").then(m => ({ default: m.MapPanel })), { ssr: false })
 
@@ -217,7 +217,7 @@ function WaterGISDetail({ onBack }: { onBack: () => void }) {
 
 // ======== 2. LEAKAGE ALERTS DETAIL ========
 function LeakageAlertsDetail({ onBack }: { onBack: () => void }) {
-  const { language } = useI18n()
+  const { language, t } = useI18n()
   const [selected, setSelected] = useState<LeakageAlert>(leakageAlerts[0])
 
   const workflowStages = [
@@ -302,8 +302,8 @@ function LeakageAlertsDetail({ onBack }: { onBack: () => void }) {
                 <p className="text-sm font-mono font-medium">{selected.estimatedLoss ?? 0} L/min</p>
               </div>
               <div className="bg-card rounded p-2">
-                <p className="text-[10px] text-muted-foreground">{language === "ko" ? "영향 세대" : "Households"}</p>
-                <p className="text-sm font-medium">{selected.affectedHouseholds?.toLocaleString() ?? "-"}세대</p>
+                <p className="text-[10px] text-muted-foreground">{t("water.affectedHouseholds")}</p>
+                <p className="text-sm font-medium">{formatHouseholds(language, selected.affectedHouseholds)}</p>
               </div>
               <div className="bg-card rounded p-2">
                 <p className="text-[10px] text-muted-foreground">{language === "ko" ? "배관 ID" : "Pipeline"}</p>
@@ -409,7 +409,14 @@ function LeakageAlertsDetail({ onBack }: { onBack: () => void }) {
             { key: "riskLevel", header: language === "ko" ? "위험도" : "Risk", width: "80px", render: (a: LeakageAlert) => <SeverityIndicator severity={a.riskLevel} /> },
             { key: "detectedTime", header: language === "ko" ? "감지 시간" : "Detected", width: "80px" },
             { key: "estimatedCause", header: language === "ko" ? "추정 원인" : "Est. Cause", render: (a: LeakageAlert) => <span className="text-xs">{language === "ko" ? a.estimatedCause : a.estimatedCauseEn || a.estimatedCause}</span> },
-            { key: "affectedHouseholds", header: language === "ko" ? "영향 세대" : "Households", width: "80px" },
+            {
+              key: "affectedHouseholds",
+              header: t("water.affectedHouseholds"),
+              width: "80px",
+              render: (a: LeakageAlert) => (
+                <span className="text-xs">{formatHouseholds(language, a.affectedHouseholds)}</span>
+              ),
+            },
             { key: "status", header: language === "ko" ? "상태" : "Status", width: "110px", render: (a: LeakageAlert) => <StatusBadge status={a.status} /> },
           ]}
           data={leakageAlerts}
