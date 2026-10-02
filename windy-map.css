@@ -1,0 +1,57 @@
+/* The portal follows its GIS host. Windy's native logo, zoom and time controls
+   stay inside the frame, clear of the custom region and layer controls. */
+.windy-gis-host{position:relative;min-width:0;min-height:360px;background:#101b2b}
+.windy-map-surface{--windy-native-bottom-inset:58px;position:absolute;z-index:10;overflow:hidden;isolation:isolate;color:#e4eef5;background:#101b2b;font-family:inherit;font-size:11px;line-height:1.5}
+.windy-map-surface[hidden]{display:none}
+.windy-map-frame{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;border:0;background:#101b2b}
+.windy-local-overlays{position:absolute;inset:0;z-index:1;pointer-events:none}
+.windy-local-overlays>:is(.ops-map-control,.dh-map-overlay){pointer-events:auto;top:60px;left:12px;max-height:calc(100% - var(--windy-native-bottom-inset) - 86px);overscroll-behavior:contain;color:#e4eef5;background:#0c1821f5;border-color:#3a505f}
+
+.windy-layer-legend{position:absolute;right:12px;bottom:calc(var(--windy-native-bottom-inset) + 12px);z-index:660;box-sizing:border-box;width:220px;max-width:calc(100% - 24px);max-height:calc(100% - var(--windy-native-bottom-inset) - 150px);overflow:auto;overscroll-behavior:contain;border:1px solid #3a505f;border-radius:7px;background:#0c1821f5;box-shadow:0 5px 20px #0006;color:#e4eef5;pointer-events:auto}
+.windy-layer-legend>summary{padding:10px 12px;font-size:12px;font-weight:700;cursor:pointer;list-style-position:inside;user-select:none}
+.windy-layer-legend[open]>summary{border-bottom:1px solid #314553}
+.windy-layer-legend summary:focus-visible,.windy-layer-legend :is(button,select,input):focus-visible{outline:2px solid #66ddc4;outline-offset:2px}
+.gis-legend-body{padding:8px 10px}
+.gis-legend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 5px}
+.gis-legend-grid>label{display:flex;align-items:center;gap:5px;min-height:27px;padding:3px 0;box-sizing:border-box;color:#ccdce6;font-size:10px;cursor:pointer}
+.gis-legend-grid>label:has(input:not(:checked)){color:#8296a5}
+.gis-legend-grid>label:hover{color:#fff}
+.windy-layer-legend input[type=checkbox]{flex:none;width:12px;height:12px;margin:0;accent-color:#4dd9bb;cursor:pointer}
+.gis-legend-key{display:inline-block;position:relative;flex:none;width:14px;height:2px;background:#c1d0df}
+.gis-legend-key.is-mukims{height:0;background:none;border-top:2px dashed #b5a2f3}
+.gis-legend-key.is-points,.gis-legend-key.is-review{width:12px;height:12px;margin:0 1px;border:1px solid #ff7b84;border-radius:50%;box-sizing:border-box;background:#c9364e}
+.gis-legend-key.is-points:after,.gis-legend-key.is-review:after{content:'!';position:absolute;inset:0;text-align:center;color:#fff;font:700 9px/10px sans-serif}
+.gis-legend-key.is-review{background:#432332;border-style:dashed}
+.gis-legend-key.is-heat{height:8px;border-radius:6px;background:linear-gradient(90deg,#6bcacb,#efd366,#ec616d)}
+.gis-reference-note{display:flex;align-items:center;gap:5px;margin:5px 0 8px;color:#9cb3c1;font-size:9px;line-height:1.5}
+.gis-density-scale{margin:5px 0 9px}
+.gis-density-scale[hidden]{display:none}
+.gis-density-scale i{display:block;height:4px;border-radius:3px;background:linear-gradient(90deg,#69ced1,#fae577,#ef6e73)}
+.gis-density-scale span{display:block;margin-top:4px;font-size:9px;color:#9cb3c1;text-align:center}
+.windy-weather-toolbar{display:grid;gap:6px;padding-top:9px;border-top:1px solid #314553;color:#e4eef5;font-size:10px;line-height:1.45}
+.windy-weather-toolbar strong{display:flex;align-items:center;justify-content:space-between;margin:0;color:#e8f4f8;font-size:10px;font-weight:650}
+.windy-weather-toolbar small{display:block;margin:0;color:#9cb3c1;font-size:9px;line-height:1.5}
+.windy-weather-toolbar label{display:flex;align-items:center;gap:6px;color:#ccdce6;font-size:10px;cursor:pointer}
+.windy-weather-toolbar select{box-sizing:border-box;flex:1;width:100%;min-width:0;min-height:29px;padding:5px 20px 5px 7px;border:1px solid #48606f;border-radius:4px;background-color:#162834;color:#eaf3f7;font:inherit;font-size:10px;color-scheme:dark;cursor:pointer}
+.windy-weather-toolbar option{background:#162834;color:#eaf3f7}
+.windy-forecast-time{font-size:9px;color:#9cb3c1}
+.windy-weather-toolbar button{min-height:25px;padding:4px 7px;border:1px solid #476674;border-radius:4px;background:#18313b;color:#a8eadc;font:inherit;font-size:9px;cursor:pointer}
+.windy-weather-toolbar button:hover{background:#22434c;border-color:#69a49f}
+.windy-weather-toolbar :is(button,select,input):disabled{opacity:.55;cursor:default}
+.windy-history-note{margin-top:8px;padding-top:7px;border-top:1px solid #564e39;color:#dfd0ae;font-size:9px;line-height:1.5}
+.windy-connection-status{position:absolute;left:12px;bottom:calc(var(--windy-native-bottom-inset) + 12px);z-index:650;box-sizing:border-box;max-width:calc(100% - 260px);margin:0;padding:6px 8px;border:1px solid #435965;border-radius:5px;background:#0b1922ed;color:#b9cedb;font-size:9px;line-height:1.45;overflow-wrap:anywhere;pointer-events:none}
+.windy-connection-status:empty,.windy-connection-status[hidden]{display:none}
+.windy-connection-status.is-error{border-color:#9c6650;color:#ffd4b5;background:#33251fed}
+@media(max-width:760px){
+ .windy-map-surface{--windy-native-bottom-inset:64px}
+ .windy-local-overlays>:is(.ops-map-control,.dh-map-overlay){left:10px}
+ .windy-layer-legend{right:10px;width:210px}
+ .windy-layer-legend>summary{padding:9px 10px}
+ .windy-connection-status{left:10px;max-width:calc(100% - 242px);padding:5px;font-size:8px}
+ .windy-local-overlays:has(.windy-layer-legend[open])>.windy-connection-status:not(.is-error){display:none}
+}
+
+.windy-map-surface.is-detail-mode{--windy-native-bottom-inset:20px}
+.gis-legend-key.is-riverSensors{width:12px;height:12px;border-radius:50%;background:#168fbd;border:1px solid #7de5f2}
+.gis-legend-key.is-riverSensors:after{content:"≈";position:absolute;inset:0;color:white;font:bold 11px/11px sans-serif;text-align:center}
+.windy-history-note[hidden]{display:none}

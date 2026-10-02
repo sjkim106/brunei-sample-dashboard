@@ -1,0 +1,138 @@
+{
+  "date": "2026-10-01",
+  "scope": "39개 무킴·대시보드 집계·상세 드릴다운·데이터 연동 메뉴",
+  "desktop": [
+    {
+      "name": "Nationwide Mukim39 loaded",
+      "passed": true
+    },
+    {
+      "name": "overview event/stats/analysis without persistent SOP or data panels",
+      "passed": true
+    },
+    {
+      "name": "disaster event/stats/analysis without persistent SOP or data panels",
+      "passed": true
+    },
+    {
+      "name": "water event/stats/analysis without persistent SOP or data panels",
+      "passed": true
+    },
+    {
+      "name": "Mukim selection scopes all overview data",
+      "passed": true
+    },
+    {
+      "name": "Mukim layer independent off",
+      "passed": true
+    },
+    {
+      "name": "Layer toggle preserves camera",
+      "passed": true
+    },
+    {
+      "name": "Overview statistic drilldown keeps Mukim",
+      "passed": true
+    },
+    {
+      "name": "Mukim polygon click and empty state",
+      "passed": true
+    },
+    {
+      "name": "Parent change resets Mukim",
+      "passed": true
+    },
+    {
+      "features": 846,
+      "name": "Water event and facility spatial scope",
+      "passed": true
+    },
+    {
+      "features": 315,
+      "name": "Water supply area AND Mukim",
+      "passed": true
+    },
+    {
+      "name": "Water scope drilldown stays identical",
+      "passed": true
+    },
+    {
+      "name": "Water empty district retains geography",
+      "passed": true
+    },
+    {
+      "name": "Event drilldown exposes SOP only in detail",
+      "passed": true
+    },
+    {
+      "name": "Data moved under observations",
+      "passed": true
+    },
+    {
+      "name": "Source detail still opens",
+      "passed": true
+    },
+    {
+      "name": "Historic KPI retains historical scope",
+      "passed": true
+    },
+    {
+      "name": "New event stores explicit Mukim",
+      "passed": true
+    },
+    {
+      "name": "No desktop overflow",
+      "passed": true
+    }
+  ],
+  "mobile": [
+    {
+      "overflow": false,
+      "route": "overview",
+      "viewport": 390,
+      "width": 379
+    },
+    {
+      "overflow": false,
+      "route": "disaster",
+      "viewport": 390,
+      "width": 379
+    },
+    {
+      "overflow": false,
+      "route": "water",
+      "viewport": 390,
+      "width": 379
+    },
+    {
+      "overflow": false,
+      "route": "data",
+      "viewport": 390,
+      "width": 379
+    },
+    {
+      "overflow": false,
+      "route": "events",
+      "viewport": 390,
+      "width": 379
+    }
+  ],
+  "errors": {
+    "success": true,
+    "data": {
+      "errors": []
+    },
+    "error": null
+  },
+  "followup": [
+    {
+      "name": "Empty regional scope has no unrelated pressure example",
+      "passed": true
+    },
+    {
+      "markers": 2,
+      "name": "Closed water event disappears from active markers and list",
+      "passed": true
+    }
+  ]
+}

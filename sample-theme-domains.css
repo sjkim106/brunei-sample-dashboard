@@ -1,0 +1,302 @@
+/* Domain screens use the same dark palette as the original sample dashboard.
+   Loaded after the shared theme; layout, data and interaction remain unchanged. */
+
+/* Water control room */
+.w2-command {
+  --w2-line: var(--line);
+  --w2-muted: var(--muted);
+  --w2-ink: var(--ink);
+  --w2-soft: var(--surface-soft);
+}
+.w2-situation-strip { background: var(--warning-soft); border-color: #65512d; border-left-color: var(--amber); }
+.w2-strip-symbol { background: #3b2e18; border-color: #65512d; color: var(--amber); }
+.w2-strip-copy .w2-inline > span:last-child,
+.w2-strip-copy > p { color: #c4b18a; }
+.w2-kpi { background: var(--surface); }
+.w2-kpi > span,
+.w2-kpi > strong small,
+.w2-kpi > p,
+.w2-panel-note,
+.w2-empty,
+.w2-demo-switch,
+.w2-verdict > p,
+.w2-pressure-numbers span,
+.w2-pressure-numbers small,
+.w2-chart-heading,
+.w2-chart-axis,
+.w2-region-head,
+.w2-region small,
+.w2-region em,
+.w2-map-filter > label,
+.w2-map-caption span,
+.w2-map-legend,
+.w2-selection-empty,
+.w2-asset-title p,
+.w2-asset-fields dt,
+.w2-asset-bottom > span,
+.w2-source-description,
+.w2-case-meta,
+.w2-case-footer > span:first-child,
+.w2-sop-heading,
+.w2-sop-heading small,
+.w2-steps small,
+.w2-team p,
+.w2-team-status,
+.w2-team-status b { color: var(--muted); }
+.w2-kpi-empty { color: var(--faint); }
+.w2-command .panel { box-shadow: 0 2px 9px #0000001a; }
+.w2-panel-head,
+.w2-panel-note,
+.w2-pressure-numbers > div + div,
+.w2-chart-heading,
+.w2-pressure-body > .w2-text-link,
+.w2-region,
+.w2-data-status > div,
+.w2-map-filter,
+.w2-map-layers,
+.w2-map-legend,
+.w2-asset-bottom,
+.w2-case { border-color: var(--line); }
+.w2-panel-head h2 .icon,
+.w2-case-title .icon { color: var(--accent); }
+.w2-panel-note,
+.w2-region-head,
+.w2-map-layers,
+.w2-map-legend { background: var(--surface-soft); }
+.w2-demo-switch input { accent-color: var(--amber); }
+.w2-verdict { border-color: var(--amber); }
+.w2-verdict > span { color: var(--amber); }
+.w2-verdict > strong,
+.w2-pressure-numbers strong,
+.w2-pressure-empty strong,
+.w2-selection-empty strong,
+.w2-asset-fields dd { color: var(--ink); }
+.w2-text-link { color: var(--accent); }
+.w2-text-link:hover { color: #68e2c0; }
+.w2-pressure-empty { border-color: var(--line-strong); color: var(--muted); background: var(--surface-soft); }
+.w2-region:hover,
+.w2-case:hover { background: var(--surface-raised); }
+.w2-region.is-selected,
+.w2-case.is-selected { background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); }
+.w2-region > .icon { color: var(--faint); }
+.w2-region-dot { background: var(--accent); }
+.w2-map-header { background: #0d2029; color: var(--ink); border-bottom: 1px solid var(--line); }
+.w2-map-header .icon { color: var(--accent); }
+.w2-map-header > div > span { color: var(--muted); }
+.w2-map-header .badge.teal { background: var(--accent-soft); color: #77e5c8; }
+.w2-layer { background: var(--surface); border-color: var(--line); color: var(--muted); }
+.w2-layer.is-on { background: var(--accent-soft); border-color: #2b6559; color: #b0e7d6; }
+.w2-layer input { accent-color: var(--accent); }
+.w2-layer > i { opacity: 1; }
+.w2-demo-layer.is-on { background: #55dafa15; border-color: #55dafa66; color: #8ce8ff; }
+.w2-demo-layer > i { border-color: #55dafa; }
+.w2-demo-layer input { accent-color: #55dafa; }
+.w2-boundary-key { display:inline-block; width:13px; border-top:2px solid #c1d0df; flex:none; }
+.w2-boundary-key.mukim { border-top:2px dashed #b5a2f3; }
+.w2-map-stage { background: var(--surface-soft); }
+.w2-map-caption { background: #0c1821f2; border-color: var(--line-strong); box-shadow: 0 3px 12px #0005; }
+.w2-map-caption strong { color: var(--ink); }
+.w2-line-key { background: #5d8cb7; }
+.w2-incident-key { border-color: #55dafa; }
+.w2-selection-note { background: var(--warning-soft); color: var(--amber); }
+.w2-sop-heading b { color: var(--accent); }
+.w2-progress { background: var(--line); }
+.w2-progress i { background: var(--accent); }
+.w2-steps > li { color: var(--muted); }
+.w2-steps > li:not(:last-child):before { background: var(--line); }
+.w2-step-num { border-color: var(--line-strong); background: var(--surface-soft); color: var(--muted); }
+.w2-steps .is-completed strong { color: #8ce3cb; }
+.w2-steps .is-completed .w2-step-num { background: var(--accent-soft); border-color: #2b6559; color: var(--accent); }
+.w2-steps .is-current strong { color: var(--ink); }
+.w2-steps .is-current .w2-step-num { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 3px #16c79a12; }
+.w2-steps .is-current small { color: #8ce3cb; }
+.w2-team-avatar { background: var(--accent-soft); color: var(--accent); }
+.w2-leak-key.pending { background: #ffbb66; }
+.w2-leak-key.repaired { background: #69e3ad; }
+
+/* District analysis */
+.va-root { --va-ink: var(--ink); --va-muted: var(--muted); --va-line: var(--line); }
+.va-root button:focus-visible,
+.va-root select:focus-visible { outline-color: var(--accent); }
+.va-intro { background: var(--surface-raised); border-color: var(--line); }
+.va-intro-copy > .icon { color: var(--accent); }
+.va-intro p,
+.va-caption,
+.va-card-caption,
+.va-gauge-meta small,
+.va-summary-foot span,
+.va-filters label,
+.va-map-meta,
+.va-map-stamp > span:last-child,
+.va-map-legend > div,
+.va-map-legend small,
+.va-map-popup p,
+.va-trend-card > p,
+.va-trend-axis,
+.va-trend-empty,
+.va-band-legend > span,
+.va-band-legend > span small,
+.va-band-legend p,
+.va-table-foot,
+.va-top-name small,
+.va-top-empty,
+.va-top-empty p,
+.va-no-result,
+.va-footer { color: var(--muted); }
+.va-mode { background: var(--surface-soft); }
+.va-mode button { color: var(--muted); }
+.va-mode button.active { background: var(--accent-soft); color: var(--accent); box-shadow: 0 0 0 1px #2b6559; }
+.va-panel { background: var(--surface); }
+.va-panel-heading,
+.va-summary-foot,
+.va-filters,
+.va-trend-card,
+.va-band-legend,
+.va-table-foot,
+.va-top-row { border-color: var(--line); }
+.va-gauge-card { background: var(--surface-soft); border-color: var(--line); }
+.va-gauge-card:hover { background: var(--surface-raised); border-color: var(--line-strong); }
+.va-gauge-card.is-selected { background: var(--accent-soft); border-color: #2b6559; box-shadow: inset 3px 0 var(--accent); }
+.va-zone-action { color: var(--accent); }
+.va-gauge-unit,
+.va-gauge-end { fill: var(--muted); }
+.va-gauge path[stroke="#edf1f5"] { stroke: var(--line); }
+.va-sparkline line { stroke: var(--line); }
+.va-sparkline circle { stroke: var(--surface); }
+.va-summary-foot strong,
+.va-map-meta b,
+.va-map-legend b,
+.va-band-legend h3,
+.va-top-name strong,
+.va-top-empty strong { color: var(--ink); }
+.va-filters,
+.va-band-legend { background: var(--surface-soft); }
+.va-filters select { background-color: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+.va-filters select:disabled { background: var(--surface-soft); color: var(--faint); }
+.va-reset { border-color: var(--line-strong); color: var(--muted); }
+.va-reset:hover { background: var(--accent-soft); color: var(--accent); }
+.va-map-meta .icon { color: var(--accent); }
+.va-demo-counter { color: var(--amber); }
+.va-map-wrap { background: var(--surface-soft); }
+.va-map-stamp { background: #0c1821f2; border-color: var(--line-strong); box-shadow: 0 3px 12px #0005; }
+.va-map-legend { background: var(--surface); }
+.va-key-zone { border-color: var(--blue); background: #173346; }
+.va-key-pipe { background: var(--blue); }
+.va-key-leak { border-color: var(--amber); background: var(--warning-soft); }
+.va-key-demo { border-color: var(--surface); box-shadow: 0 0 0 1px var(--line-strong); }
+.va-zone-label { background: #0c1821f2 !important; border-color: var(--line-strong) !important; color: var(--ink) !important; }
+.va-demo-marker { border-color: var(--surface); box-shadow: 0 2px 6px #0006; }
+.va-demo-marker b { color: #071017; }
+.va-map-popup { color: var(--ink); }
+#v2-analysis-map .leaflet-control-layers { border-color: var(--line-strong); box-shadow: 0 3px 12px #0005; }
+.va-period-chip { color: var(--accent); background: var(--accent-soft); }
+.va-trend-empty .icon,
+.va-top-empty > .icon,
+.va-top-row > .icon { color: var(--faint); }
+.va-table-wrap th { background: var(--surface-soft); }
+.va-table-link,
+.va-footer button { color: var(--accent); }
+.va-table-link:hover,
+.va-top-row:hover .va-top-name strong { color: #68e2c0; }
+.va-rank { background: var(--surface-raised); color: var(--muted); }
+.va-rank.first { background: var(--warning-soft); color: var(--amber); }
+.va-table-empty { color: var(--muted) !important; }
+
+/* River monitoring, observation history and weather */
+.river-group h3,
+.station small,
+.river-reading .value small,
+.history-stat,
+.history-stat small,
+.weather-empty,
+.weather-empty p,
+.weather-fields div,
+.forecast-placeholder { color: var(--muted); }
+.station:hover { background: var(--surface-raised); }
+.station.active { background: var(--accent-soft); border-color: #2b6559; box-shadow: inset 3px 0 var(--accent); }
+.station-status { background: var(--amber); }
+.camera-card { background: var(--surface); }
+.camera-empty { background: linear-gradient(125deg, var(--surface-soft), #14252e); color: var(--muted); }
+.camera-empty:before { border-color: var(--line); }
+.camera-empty .icon { color: var(--faint); }
+.camera-empty strong,
+.history-stat strong,
+.weather-empty h2 { color: var(--ink); }
+.weather-empty > .icon { color: var(--accent); }
+.weather-fields strong,
+.forecast-placeholder .icon,
+.forecast-placeholder strong { color: var(--faint); }
+.camera-option .index { background: var(--accent-soft); color: var(--accent); }
+.river-reading .measure-pair { color: var(--muted); }
+.river-reading .measure-pair b { color: var(--ink); }
+.period-presets .preset { background: var(--surface); border-color: var(--line-strong); color: var(--muted); }
+.period-presets .preset:hover { background: var(--surface-raised); color: var(--ink); }
+.period-presets .preset.active { background: var(--accent-soft); border-color: #2b6559; color: var(--accent); }
+/* The original map subtitle carries an inline light-theme color. */
+.map-overlay-label > span { color: var(--muted) !important; }
+
+/* Historical reports and geographic evidence */
+.v2-history-intro { background: var(--accent-soft); border-color: #2b6559; }
+.v2-history-intro svg,
+.v2-history-intro strong,
+.v2-source-link,
+.v2-gis-controls strong,
+.v2-gis-impact strong { color: var(--accent); }
+.v2-history-intro span,
+.v2-history-summary span,
+.v2-history-card > span,
+.v2-history-card small,
+.v2-history-card-meta,
+.v2-history-detail-head p,
+.v2-history-detail-head > small,
+.v2-history-summary-text,
+.v2-historical-metrics > div > span,
+.v2-historical-metrics strong small,
+.v2-historical-metrics p,
+.v2-record-actions li,
+.v2-source-title,
+.v2-location-table td small,
+.v2-history-data-banner small,
+.v2-gis-controls > div > span,
+.v2-gis-controls label,
+.v2-gis-intro > span,
+.v2-gis-detail > p,
+.v2-gis-detail dt,
+.v2-gis-detail dd > small,
+.v2-gis-impact > span { color: var(--muted); }
+.v2-history-summary { background: var(--surface); }
+.v2-history-summary > div,
+.v2-history-card,
+.v2-history-detail-head,
+.v2-history-detail-body h3,
+.v2-gis-controls,
+.v2-gis-intro,
+.v2-gis-detail { border-color: var(--line); }
+.v2-history-summary strong,
+.v2-history-detail-body h3,
+.v2-historical-metrics strong,
+.v2-gis-intro strong,
+.v2-gis-detail dd { color: var(--ink); }
+.v2-history-card:hover { background: var(--surface-raised); }
+.v2-history-card.active { background: var(--accent-soft); border-left-color: var(--accent); }
+.v2-history-detail { scrollbar-color: var(--line-strong) transparent; }
+.v2-history-detail-head,
+.v2-historical-metrics > div,
+.v2-location-table th,
+.v2-gis-controls,
+.v2-gis-intro,
+.v2-gis-detail { background: var(--surface-soft); }
+.v2-historical-metrics > div { border-color: var(--line); }
+.v2-quality-box,
+.v2-gis-conflicts { background: var(--warning-soft); border-color: #65512d; }
+.v2-quality-box > strong,
+.v2-gis-conflicts { color: var(--amber); }
+.v2-quality-box p { color: #c4b18a; }
+.v2-location-table .selected { background: var(--accent-soft); }
+.v2-history-data-banner { background: var(--accent-soft); border-color: #2b6559; }
+.v2-history-data-banner > span { color: #b0e7d6; }
+.v2-map-popup-list button { border-color: var(--line-strong); color: var(--ink); }
+.v2-map-popup-list button:hover { background: var(--accent-soft); color: var(--accent); }
+.v2-gis-controls input { accent-color: var(--accent); }
+.v2-place-tooltip { background: #0c1821f2 !important; border-color: var(--line-strong) !important; color: var(--ink) !important; box-shadow: 0 2px 8px #0005 !important; }
+.v2-observation-link .v2-linked-icon { background: var(--accent-soft); color: var(--accent); }

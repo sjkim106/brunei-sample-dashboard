@@ -1,0 +1,1232 @@
+{
+  "version": "1.0.0",
+  "reviewDate": "2026-10-01",
+  "status": "candidate_review_only",
+  "purpose": "NDMC 보고서 지명을 GIS 기반으로 세분화할 후보. 원본 사건 좌표나 피해 도형을 확정하는 데이터가 아님.",
+  "sourceDatasets": [
+    {
+      "id": "GEOP-BUILD_TUT",
+      "kind": "user_provided_building_gis",
+      "path": "원천자료/GIS/GEOP/BUILD_TUT.shp",
+      "sourceUrl": null,
+      "crs": "EPSG:5247",
+      "featureCount": 242,
+      "files": [
+        {
+          "path": "원천자료/GIS/GEOP/BUILD_TUT.shp",
+          "sha256": "c28ee724579945c2fe129b63cd930ccc301d72ed0dde24e46fbfa41849ee0c08"
+        },
+        {
+          "path": "원천자료/GIS/GEOP/BUILD_TUT.shx",
+          "sha256": "4c00e99eb3bd4b1af77731c24817e93bf53b9c10665676357c8a41bc861f9a87"
+        },
+        {
+          "path": "원천자료/GIS/GEOP/BUILD_TUT.dbf",
+          "sha256": "f674fb856fb60b60d98637fc6c005297b20a4ca8ab42fdf0dc0611357b5a8928"
+        },
+        {
+          "path": "원천자료/GIS/GEOP/BUILD_TUT.prj",
+          "sha256": "db91649fe13ed015c70e119fc5bd67a5dfb4ffe0245014bed7b2940ec9c5a41e"
+        }
+      ],
+      "note": "제공 GIS의 건물 도형·마을·Mukim 속성. 발행기관/최신성 미확인. 마을 경계가 아님."
+    },
+    {
+      "id": "GEOP-build_BM",
+      "kind": "user_provided_building_gis",
+      "path": "원천자료/GIS/GEOP/build_BM.shp",
+      "sourceUrl": null,
+      "crs": "EPSG:5247",
+      "featureCount": 535,
+      "files": [
+        {
+          "path": "원천자료/GIS/GEOP/build_BM.shp",
+          "sha256": "7d79ec294f8697341a0f8c057289b6c9e10e98240e6c39d6f76ad40950439e5b"
+        },
+        {
+          "path": "원천자료/GIS/GEOP/build_BM.shx",
+          "sha256": "560f7666f8dd175aaac7506232ee11b85d3fdea6bf9dc3ae772776869895d63d"
+        },
+        {
+          "path": "원천자료/GIS/GEOP/build_BM.dbf",
+          "sha256": "b772c797f7d1f9bd814e982c75acaf5efef3f82864ce0bad0eaac432ce920e0d"
+        },
+        {
+          "path": "원천자료/GIS/GEOP/build_BM.prj",
+          "sha256": "db91649fe13ed015c70e119fc5bd67a5dfb4ffe0245014bed7b2940ec9c5a41e"
+        }
+      ],
+      "note": "제공 GIS의 건물 도형·마을·Mukim 속성. 발행기관/최신성 미확인. 마을 경계가 아님."
+    },
+    {
+      "id": "GeoNames-BN",
+      "kind": "public_gazetteer",
+      "sourceUrl": "https://download.geonames.org/export/dump/BN.zip",
+      "sourcePath": null,
+      "crs": "WGS84",
+      "recordsUsed": [
+        "1820656",
+        "1820538"
+      ],
+      "archiveSha256": null,
+      "retrievalMethod": "보조 검증 에이전트가 web 검색·열기 실패 후 Python urllib로 공개 원본 ZIP을 메모리 읽고 BN.txt 레코드를 추출. 웹 파서만으로 검증한 것으로 표시하지 않음. 추가 네트워크 조회 없음.",
+      "providerRecordModifiedAt": "2026-03-10",
+      "note": "제공자 지명점. 정부 피해 좌표가 아니며 population 등 미입력 숫자를 통계로 사용하지 않음."
+    }
+  ],
+  "candidates": [
+    {
+      "reportedName": "Benutan",
+      "reportSourceId": "NDMC-04",
+      "reportPages": [
+        30
+      ],
+      "district": "Tutong",
+      "reportMukim": "Rambai",
+      "matchedPlaceName": "Kampung Benutan",
+      "sourceDataset": "GEOP-BUILD_TUT",
+      "sourceUrl": null,
+      "sourcePath": "원천자료/GIS/GEOP/BUILD_TUT.shp",
+      "sourceFeatureId": 17,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.71981447570764,
+          4.597884349074059
+        ]
+      },
+      "lat": 4.597884349074059,
+      "lng": 114.71981447570764,
+      "crs": "EPSG:4326",
+      "precision": "facility_reference",
+      "locationStatus": "inferred_place",
+      "geometryRole": "public_facility_reference_point",
+      "geometryIsIncidentLocation": false,
+      "geometryIsVillageBoundary": false,
+      "method": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "districtCheck": {
+        "reportValue": "Tutong",
+        "gisAttribute": "TU",
+        "attributeMatches": true,
+        "pointInDistrict": true,
+        "boundarySource": "GADM 4.1 ADM1",
+        "boundarySourceUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_BRN_1.json"
+      },
+      "mukimCheck": {
+        "reportValue": "Rambai",
+        "gisValue": "RAMBAI",
+        "matchesReport": true,
+        "status": "match",
+        "boundaryTest": "not_performed_no_mukim_boundary_loaded"
+      },
+      "corroboration": [
+        {
+          "url": "https://www.moha.gov.bn/SiteAssets/Lists/Latest%20News/AllItems/RANG%20IKLAN%20KETUA%20KAMPUNG%20FINAL.pdf",
+          "page": 3,
+          "supports": "마을 Benutan이 Mukim Rambai 소속임을 확인. 좌표 출처는 GEOP."
+        }
+      ],
+      "conflicts": [],
+      "safeUse": "지명 기반 추정 참조점으로 명시해 지역 탐색에 사용. 피해 주택·학교 피해·대피소·공사 위치 또는 재난 영향 범위로 해석하지 않음.",
+      "matchScope": "reported_place",
+      "directApplicationToHistory": false,
+      "candidateId": "PLACE-BENUTAN",
+      "locationIds": [
+        "flood-village-benutan"
+      ],
+      "name": "Benutan",
+      "eventId": "NDMC-HIST-FLOOD-20250122",
+      "confidence": "confirmed_place",
+      "confidenceReasons": [
+        "보고서의 지명과 GEOP KG_NAME 정규화 일치.",
+        "좌표가 보고서의 구 GADM 경계 안에 있고 GEOP DISTRICT 코드도 일치.",
+        "보고서 Mukim과 GEOP MUKIM_NAME도 일치."
+      ],
+      "basis": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "sourceFeatureIds": [
+        "BUILD_TUT:17"
+      ],
+      "sourceProperties": {
+        "BUILDING_N": "Masjid Kampung Benutan",
+        "BUILD__TYP": "Masjid",
+        "KG_NAME": "Kampung Benutan",
+        "MUKIM_NAME": "RAMBAI",
+        "DISTRICT": "TU"
+      },
+      "mukim": "Rambai"
+    },
+    {
+      "reportedName": "Kuala Ungar",
+      "reportSourceId": "NDMC-04",
+      "reportPages": [
+        30
+      ],
+      "district": "Tutong",
+      "reportMukim": "Rambai",
+      "matchedPlaceName": "Kampung Kuala Ungar",
+      "sourceDataset": "GeoNames-BN",
+      "sourceUrl": "https://download.geonames.org/export/dump/BN.zip",
+      "sourcePath": null,
+      "sourceFeatureId": "1820656",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.67518,
+          4.61859
+        ]
+      },
+      "lat": 4.61859,
+      "lng": 114.67518,
+      "crs": "EPSG:4326",
+      "precision": "village_reference",
+      "locationStatus": "inferred_place",
+      "geometryRole": "gazetteer_place_reference_point",
+      "geometryIsIncidentLocation": false,
+      "geometryIsVillageBoundary": false,
+      "method": "GeoNames 제공자 BN.txt의 고유 ID 1820656 지명 좌표를 참조. 공식 우편번호 자료에서 마을명·Mukim Rambai 소속을 대조. 원문 보고서의 피해 좌표를 추출한 것이 아님.",
+      "districtCheck": {
+        "reportValue": "Tutong",
+        "pointInDistrict": true,
+        "boundarySource": "GADM 4.1 ADM1",
+        "boundarySourceUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_BRN_1.json",
+        "note": "GeoNames admin1=04는 원문대로 보존. 구 판정은 GADM 공간 포함과 정부 우편번호 자료 기준."
+      },
+      "mukimCheck": {
+        "reportValue": "Rambai",
+        "gisValue": null,
+        "matchesReport": null,
+        "externalValue": "Rambai",
+        "externalSourceUrl": "https://www.skn.gov.bn/Help/Buku_Poskod_Edisi_ke2.pdf",
+        "externalPage": 37,
+        "matchesExternal": true,
+        "status": "external_name_match",
+        "boundaryTest": "not_performed_no_mukim_boundary_loaded"
+      },
+      "corroboration": [
+        {
+          "url": "https://www.skn.gov.bn/Help/Buku_Poskod_Edisi_ke2.pdf",
+          "page": 37,
+          "supports": "Mukim Rambai 목록에 Kampong Kuala Ungar, TH1549 기재. 공식 마을 좌표를 제공하는 문서는 아님."
+        }
+      ],
+      "conflicts": [
+        "Nominatim은 같은 검색어에 도로를 반환해 마을 위치로 채택하지 않음.",
+        "이 지명점은 주택55동의 위치·침수범위·정확한 마을 중심을 보증하지 않음."
+      ],
+      "safeUse": "공개 지명 원장에 기반한 추정 참조점으로만 표시. 검토 필요 등급 유지.",
+      "matchScope": "reported_place",
+      "directApplicationToHistory": false,
+      "candidateId": "PLACE-KUALA-UNGAR",
+      "locationIds": [
+        "flood-village-kuala-ungar"
+      ],
+      "name": "Kuala Ungar",
+      "eventId": "NDMC-HIST-FLOOD-20250122",
+      "confidence": "review",
+      "confidenceReasons": [
+        "좌표가 포함된 공개 지명 원장과 보고서 마을명이 일치.",
+        "공식 우편번호 자료의 Mukim Rambai 소속은 보고서와 일치.",
+        "정부가 제공한 사건 좌표가 아니며 원장 ZIP 해시 미확보·위치 정확도 현장검증 미수행."
+      ],
+      "basis": "GeoNames 제공자 BN.txt의 고유 ID 1820656 지명 좌표를 참조. 공식 우편번호 자료에서 마을명·Mukim Rambai 소속을 대조. 원문 보고서의 피해 좌표를 추출한 것이 아님.",
+      "sourceFeatureIds": [
+        "GeoNames:1820656"
+      ],
+      "sourceProperties": {
+        "geonameid": "1820656",
+        "name": "Kampung Kuala Ungar",
+        "asciiname": "Kampung Kuala Ungar",
+        "alternatenames": "Kampong Kuala Ungar,Kampung Kuala Ungar",
+        "latitude": "4.61859",
+        "longitude": "114.67518",
+        "feature_class": "P",
+        "feature_code": "PPL",
+        "country_code": "BN",
+        "admin1_code": "04",
+        "admin2_code": "",
+        "admin3_code": "",
+        "admin4_code": "",
+        "timezone": "Asia/Brunei",
+        "modification_date": "2026-03-10"
+      },
+      "mukim": "Rambai"
+    },
+    {
+      "reportedName": "Rambai",
+      "reportSourceId": "NDMC-04",
+      "reportPages": [
+        30
+      ],
+      "district": "Tutong",
+      "reportMukim": "Rambai",
+      "matchedPlaceName": "Kg. Rambai",
+      "sourceDataset": "GEOP-BUILD_TUT",
+      "sourceUrl": null,
+      "sourcePath": "원천자료/GIS/GEOP/BUILD_TUT.shp",
+      "sourceFeatureId": 89,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.65135678357679,
+          4.637870798680034
+        ]
+      },
+      "lat": 4.637870798680034,
+      "lng": 114.65135678357679,
+      "crs": "EPSG:4326",
+      "precision": "facility_reference",
+      "locationStatus": "inferred_place",
+      "geometryRole": "public_facility_reference_point",
+      "geometryIsIncidentLocation": false,
+      "geometryIsVillageBoundary": false,
+      "method": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "districtCheck": {
+        "reportValue": "Tutong",
+        "gisAttribute": "TU",
+        "attributeMatches": true,
+        "pointInDistrict": true,
+        "boundarySource": "GADM 4.1 ADM1",
+        "boundarySourceUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_BRN_1.json"
+      },
+      "mukimCheck": {
+        "reportValue": "Rambai",
+        "gisValue": "RAMBAI",
+        "matchesReport": true,
+        "status": "match",
+        "boundaryTest": "not_performed_no_mukim_boundary_loaded"
+      },
+      "corroboration": [
+        {
+          "url": "https://www.moha.gov.bn/SiteAssets/Lists/Latest%20News/AllItems/RANG%20IKLAN%20KETUA%20KAMPUNG%20FINAL.pdf",
+          "page": 3,
+          "supports": "마을 Rambai와 Mukim Rambai 대응 확인. 좌표 출처는 GEOP."
+        }
+      ],
+      "conflicts": [],
+      "safeUse": "지명 기반 추정 참조점으로 명시해 지역 탐색에 사용. 피해 주택·학교 피해·대피소·공사 위치 또는 재난 영향 범위로 해석하지 않음.",
+      "matchScope": "reported_place",
+      "directApplicationToHistory": false,
+      "candidateId": "PLACE-RAMBAI",
+      "locationIds": [
+        "flood-village-rambai"
+      ],
+      "name": "Rambai",
+      "eventId": "NDMC-HIST-FLOOD-20250122",
+      "confidence": "confirmed_place",
+      "confidenceReasons": [
+        "보고서의 지명과 GEOP KG_NAME 정규화 일치.",
+        "좌표가 보고서의 구 GADM 경계 안에 있고 GEOP DISTRICT 코드도 일치.",
+        "보고서 Mukim과 GEOP MUKIM_NAME도 일치."
+      ],
+      "basis": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "sourceFeatureIds": [
+        "BUILD_TUT:89"
+      ],
+      "sourceProperties": {
+        "BUILDING_N": "Sek. Rendah Rambai",
+        "BUILD__TYP": "Sekolah Kerajaan",
+        "KG_NAME": "Kg. Rambai",
+        "MUKIM_NAME": "RAMBAI",
+        "DISTRICT": "TU"
+      },
+      "mukim": "Rambai"
+    },
+    {
+      "reportedName": "Panchong",
+      "reportSourceId": "NDMC-04",
+      "reportPages": [
+        30
+      ],
+      "district": "Tutong",
+      "reportMukim": "Lamunin",
+      "matchedPlaceName": "Kg. Panchong",
+      "sourceDataset": "GEOP-BUILD_TUT",
+      "sourceUrl": null,
+      "sourcePath": "원천자료/GIS/GEOP/BUILD_TUT.shp",
+      "sourceFeatureId": 65,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.67793230394139,
+          4.640179647816889
+        ]
+      },
+      "lat": 4.640179647816889,
+      "lng": 114.67793230394139,
+      "crs": "EPSG:4326",
+      "precision": "facility_reference",
+      "locationStatus": "inferred_place",
+      "geometryRole": "public_facility_reference_point",
+      "geometryIsIncidentLocation": false,
+      "geometryIsVillageBoundary": false,
+      "method": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "districtCheck": {
+        "reportValue": "Tutong",
+        "gisAttribute": "TU",
+        "attributeMatches": true,
+        "pointInDistrict": true,
+        "boundarySource": "GADM 4.1 ADM1",
+        "boundarySourceUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_BRN_1.json"
+      },
+      "mukimCheck": {
+        "reportValue": "Lamunin",
+        "gisValue": "LAMUNIN",
+        "matchesReport": true,
+        "status": "match",
+        "boundaryTest": "not_performed_no_mukim_boundary_loaded"
+      },
+      "corroboration": [
+        {
+          "url": "https://www.moe.gov.bn/1870-2/",
+          "supports": "같은 이름의 초등학교가 Panchong 마을에 있음을 확인. 좌표 출처는 GEOP."
+        }
+      ],
+      "conflicts": [],
+      "safeUse": "지명 기반 추정 참조점으로 명시해 지역 탐색에 사용. 피해 주택·학교 피해·대피소·공사 위치 또는 재난 영향 범위로 해석하지 않음.",
+      "matchScope": "reported_place",
+      "directApplicationToHistory": false,
+      "candidateId": "PLACE-PANCHONG",
+      "locationIds": [
+        "flood-village-panchong"
+      ],
+      "name": "Panchong",
+      "eventId": "NDMC-HIST-FLOOD-20250122",
+      "confidence": "confirmed_place",
+      "confidenceReasons": [
+        "보고서의 지명과 GEOP KG_NAME 정규화 일치.",
+        "좌표가 보고서의 구 GADM 경계 안에 있고 GEOP DISTRICT 코드도 일치.",
+        "보고서 Mukim과 GEOP MUKIM_NAME도 일치."
+      ],
+      "basis": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "sourceFeatureIds": [
+        "BUILD_TUT:65"
+      ],
+      "sourceProperties": {
+        "BUILDING_N": "Sek. Rendah Panchong",
+        "BUILD__TYP": "Sekolah Kerajaan",
+        "KG_NAME": "Kg. Panchong",
+        "MUKIM_NAME": "LAMUNIN",
+        "DISTRICT": "TU"
+      },
+      "mukim": "Lamunin"
+    },
+    {
+      "reportedName": "Layong",
+      "reportSourceId": "NDMC-04",
+      "reportPages": [
+        30
+      ],
+      "district": "Tutong",
+      "reportMukim": "Lamunin",
+      "matchedPlaceName": "Kampung Layong",
+      "sourceDataset": "GEOP-BUILD_TUT",
+      "sourceUrl": null,
+      "sourcePath": "원천자료/GIS/GEOP/BUILD_TUT.shp",
+      "sourceFeatureId": 80,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.67738368775088,
+          4.690930779655277
+        ]
+      },
+      "lat": 4.690930779655277,
+      "lng": 114.67738368775088,
+      "crs": "EPSG:4326",
+      "precision": "facility_reference",
+      "locationStatus": "inferred_place",
+      "geometryRole": "public_facility_reference_point",
+      "geometryIsIncidentLocation": false,
+      "geometryIsVillageBoundary": false,
+      "method": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "districtCheck": {
+        "reportValue": "Tutong",
+        "gisAttribute": "TU",
+        "attributeMatches": true,
+        "pointInDistrict": true,
+        "boundarySource": "GADM 4.1 ADM1",
+        "boundarySourceUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_BRN_1.json"
+      },
+      "mukimCheck": {
+        "reportValue": "Lamunin",
+        "gisValue": "LAMUNIN",
+        "matchesReport": true,
+        "status": "match",
+        "boundaryTest": "not_performed_no_mukim_boundary_loaded"
+      },
+      "corroboration": [
+        {
+          "url": "https://www.moha.gov.bn/SiteAssets/Lists/Latest%20News/AllItems/RANG%20IKLAN%20KETUA%20KAMPUNG%20FINAL.pdf",
+          "page": 3,
+          "supports": "Layong의 Mukim은 Lamunin으로 명시. 좌표 출처는 GEOP."
+        }
+      ],
+      "conflicts": [
+        "동일 마을의 다른 학교 FID29에는 KIUDANG이 들어 있어 후보에서 제외. 선택한 사원 FID80의 LAMUNIN은 보고서와 일치."
+      ],
+      "safeUse": "지명 기반 추정 참조점으로 명시해 지역 탐색에 사용. 피해 주택·학교 피해·대피소·공사 위치 또는 재난 영향 범위로 해석하지 않음.",
+      "matchScope": "reported_place",
+      "directApplicationToHistory": false,
+      "candidateId": "PLACE-LAYONG",
+      "locationIds": [
+        "flood-village-layong"
+      ],
+      "name": "Layong",
+      "eventId": "NDMC-HIST-FLOOD-20250122",
+      "confidence": "confirmed_place",
+      "confidenceReasons": [
+        "보고서의 지명과 GEOP KG_NAME 정규화 일치.",
+        "좌표가 보고서의 구 GADM 경계 안에 있고 GEOP DISTRICT 코드도 일치.",
+        "보고서 Mukim과 GEOP MUKIM_NAME도 일치."
+      ],
+      "basis": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "sourceFeatureIds": [
+        "BUILD_TUT:80"
+      ],
+      "sourceProperties": {
+        "BUILDING_N": "Masjid Kampung Layong",
+        "BUILD__TYP": "Masjid",
+        "KG_NAME": "Kampung Layong",
+        "MUKIM_NAME": "\tLAMUNIN",
+        "DISTRICT": "TU"
+      },
+      "mukim": "Lamunin"
+    },
+    {
+      "reportedName": "Ukong",
+      "reportSourceId": "NDMC-04",
+      "reportPages": [
+        30
+      ],
+      "district": "Tutong",
+      "reportMukim": "Ukong",
+      "matchedPlaceName": "Kg. Ukong",
+      "sourceDataset": "GEOP-BUILD_TUT",
+      "sourceUrl": null,
+      "sourcePath": "원천자료/GIS/GEOP/BUILD_TUT.shp",
+      "sourceFeatureId": 30,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.64488917484054,
+          4.6674686510093535
+        ]
+      },
+      "lat": 4.6674686510093535,
+      "lng": 114.64488917484054,
+      "crs": "EPSG:4326",
+      "precision": "facility_reference",
+      "locationStatus": "inferred_place",
+      "geometryRole": "public_facility_reference_point",
+      "geometryIsIncidentLocation": false,
+      "geometryIsVillageBoundary": false,
+      "method": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "districtCheck": {
+        "reportValue": "Tutong",
+        "gisAttribute": "TU",
+        "attributeMatches": true,
+        "pointInDistrict": true,
+        "boundarySource": "GADM 4.1 ADM1",
+        "boundarySourceUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_BRN_1.json"
+      },
+      "mukimCheck": {
+        "reportValue": "Ukong",
+        "gisValue": "KIUDANG",
+        "matchesReport": false,
+        "status": "conflict",
+        "boundaryTest": "not_performed_no_mukim_boundary_loaded"
+      },
+      "corroboration": [
+        {
+          "url": "https://www.moha.gov.bn/SiteAssets/Lists/Latest%20News/AllItems/RANG%20IKLAN%20KETUA%20KAMPUNG%20FINAL.pdf",
+          "page": 3,
+          "supports": "Ukong 마을의 Mukim은 Ukong으로 명시하여 로컬 KIUDANG 속성과 충돌."
+        },
+        {
+          "url": "https://www.moe.gov.bn/1870-2/",
+          "supports": "동일 학교명의 소재 마을을 Ukong으로 확인. 좌표를 독립적으로 확인한 자료는 아님."
+        },
+        {
+          "url": "https://www.skn.gov.bn/Help/Buku_Poskod_Edisi_ke2.pdf",
+          "page": 33,
+          "supports": "Kampong Ukong은 Mukim Ukong, TF1147로 기재."
+        },
+        {
+          "url": "https://www.tutong.gov.bn/profail-mukim-ukong/",
+          "supports": "Ukong 마을과 Pemancha Saging 학교를 Mukim Ukong 내 시설로 소개."
+        }
+      ],
+      "conflicts": [
+        "보고서 Mukim Ukong와 GEOP KIUDANG가 불일치. 정부 자료는 보고서 Mukim을 지지하나 GIS 속성을 자동 수정하지 않음."
+      ],
+      "safeUse": "지명 기반 추정 참조점으로 명시해 지역 탐색에 사용. 피해 주택·학교 피해·대피소·공사 위치 또는 재난 영향 범위로 해석하지 않음.",
+      "matchScope": "reported_place",
+      "directApplicationToHistory": false,
+      "candidateId": "PLACE-UKONG",
+      "locationIds": [
+        "flood-village-ukong"
+      ],
+      "name": "Ukong",
+      "eventId": "NDMC-HIST-FLOOD-20250122",
+      "confidence": "review",
+      "confidenceReasons": [
+        "보고서의 지명과 GEOP KG_NAME 정규화 일치.",
+        "좌표가 보고서의 구 GADM 경계 안에 있고 GEOP DISTRICT 코드도 일치."
+      ],
+      "basis": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "sourceFeatureIds": [
+        "BUILD_TUT:30"
+      ],
+      "sourceProperties": {
+        "BUILDING_N": "Sek. Rendah Datu Pemancha Saging Ukong",
+        "BUILD__TYP": "Sekolah Kerajaan",
+        "KG_NAME": "Kg. Ukong",
+        "MUKIM_NAME": "KIUDANG",
+        "DISTRICT": "TU"
+      },
+      "mukim": "Ukong",
+      "alternativeReference": {
+        "sourceDataset": "GeoNames-BN",
+        "sourceUrl": "https://download.geonames.org/export/dump/BN.zip",
+        "sourceFeatureId": "1820538",
+        "name": "Kampung Ukong",
+        "lat": 4.66883,
+        "lng": 114.64254,
+        "precision": "village_reference",
+        "status": "review",
+        "note": "공개 지명점의 참고 좌표. 사건좌표도 Mukim 경계도 아님. 기본 geometry는 GEOP 학교 내부 참조점 유지.",
+        "distanceFromFacilityMeters": 301
+      }
+    },
+    {
+      "reportedName": "Penapar",
+      "reportSourceId": "NDMC-04",
+      "reportPages": [
+        30
+      ],
+      "district": "Tutong",
+      "reportMukim": "Tanjong Maya",
+      "matchedPlaceName": "Kg. Penapar",
+      "sourceDataset": "GEOP-BUILD_TUT",
+      "sourceUrl": null,
+      "sourcePath": "원천자료/GIS/GEOP/BUILD_TUT.shp",
+      "sourceFeatureId": 13,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.66979635732105,
+          4.717741343025719
+        ]
+      },
+      "lat": 4.717741343025719,
+      "lng": 114.66979635732105,
+      "crs": "EPSG:4326",
+      "precision": "facility_reference",
+      "locationStatus": "inferred_place",
+      "geometryRole": "public_facility_reference_point",
+      "geometryIsIncidentLocation": false,
+      "geometryIsVillageBoundary": false,
+      "method": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "districtCheck": {
+        "reportValue": "Tutong",
+        "gisAttribute": "TU",
+        "attributeMatches": true,
+        "pointInDistrict": true,
+        "boundarySource": "GADM 4.1 ADM1",
+        "boundarySourceUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_BRN_1.json"
+      },
+      "mukimCheck": {
+        "reportValue": "Tanjong Maya",
+        "gisValue": "TANJONG MAYA",
+        "matchesReport": true,
+        "status": "match",
+        "boundaryTest": "not_performed_no_mukim_boundary_loaded"
+      },
+      "corroboration": [
+        {
+          "url": "https://www.moe.gov.bn/1870-2/",
+          "supports": "동일 이름의 초등학교가 Penapar 마을에 있음을 확인. 좌표 출처는 GEOP."
+        }
+      ],
+      "conflicts": [],
+      "safeUse": "지명 기반 추정 참조점으로 명시해 지역 탐색에 사용. 피해 주택·학교 피해·대피소·공사 위치 또는 재난 영향 범위로 해석하지 않음.",
+      "matchScope": "reported_place",
+      "directApplicationToHistory": false,
+      "candidateId": "PLACE-PENAPAR",
+      "locationIds": [
+        "flood-village-penapar"
+      ],
+      "name": "Penapar",
+      "eventId": "NDMC-HIST-FLOOD-20250122",
+      "confidence": "confirmed_place",
+      "confidenceReasons": [
+        "보고서의 지명과 GEOP KG_NAME 정규화 일치.",
+        "좌표가 보고서의 구 GADM 경계 안에 있고 GEOP DISTRICT 코드도 일치.",
+        "보고서 Mukim과 GEOP MUKIM_NAME도 일치."
+      ],
+      "basis": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "sourceFeatureIds": [
+        "BUILD_TUT:13"
+      ],
+      "sourceProperties": {
+        "BUILDING_N": "Sek. Rendah Penapar",
+        "BUILD__TYP": "Sekolah Kerajaan",
+        "KG_NAME": "Kg. Penapar",
+        "MUKIM_NAME": "TANJONG MAYA",
+        "DISTRICT": "TU"
+      },
+      "mukim": "Tanjong Maya"
+    },
+    {
+      "reportedName": "Tanjong Maya",
+      "reportSourceId": "NDMC-04",
+      "reportPages": [
+        30
+      ],
+      "district": "Tutong",
+      "reportMukim": "Tanjong Maya",
+      "matchedPlaceName": "Kampung Tanjong Maya",
+      "sourceDataset": "GEOP-BUILD_TUT",
+      "sourceUrl": null,
+      "sourcePath": "원천자료/GIS/GEOP/BUILD_TUT.shp",
+      "sourceFeatureId": 79,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.66445777948708,
+          4.749256007776142
+        ]
+      },
+      "lat": 4.749256007776142,
+      "lng": 114.66445777948708,
+      "crs": "EPSG:4326",
+      "precision": "facility_reference",
+      "locationStatus": "inferred_place",
+      "geometryRole": "public_facility_reference_point",
+      "geometryIsIncidentLocation": false,
+      "geometryIsVillageBoundary": false,
+      "method": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "districtCheck": {
+        "reportValue": "Tutong",
+        "gisAttribute": "TU",
+        "attributeMatches": true,
+        "pointInDistrict": true,
+        "boundarySource": "GADM 4.1 ADM1",
+        "boundarySourceUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_BRN_1.json"
+      },
+      "mukimCheck": {
+        "reportValue": "Tanjong Maya",
+        "gisValue": "TANJONG MAYA",
+        "matchesReport": true,
+        "status": "match",
+        "boundaryTest": "not_performed_no_mukim_boundary_loaded"
+      },
+      "corroboration": [],
+      "conflicts": [],
+      "safeUse": "지명 기반 추정 참조점으로 명시해 지역 탐색에 사용. 피해 주택·학교 피해·대피소·공사 위치 또는 재난 영향 범위로 해석하지 않음.",
+      "matchScope": "reported_place",
+      "directApplicationToHistory": false,
+      "candidateId": "PLACE-TANJONG-MAYA",
+      "locationIds": [
+        "flood-village-tanjong-maya"
+      ],
+      "name": "Tanjong Maya",
+      "eventId": "NDMC-HIST-FLOOD-20250122",
+      "confidence": "confirmed_place",
+      "confidenceReasons": [
+        "보고서의 지명과 GEOP KG_NAME 정규화 일치.",
+        "좌표가 보고서의 구 GADM 경계 안에 있고 GEOP DISTRICT 코드도 일치.",
+        "보고서 Mukim과 GEOP MUKIM_NAME도 일치."
+      ],
+      "basis": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "sourceFeatureIds": [
+        "BUILD_TUT:79"
+      ],
+      "sourceProperties": {
+        "BUILDING_N": "Masjid Kampung Tanjong Maya",
+        "BUILD__TYP": "Masjid",
+        "KG_NAME": "Kampung Tanjong Maya",
+        "MUKIM_NAME": "TANJONG MAYA",
+        "DISTRICT": "TU"
+      },
+      "mukim": "Tanjong Maya"
+    },
+    {
+      "reportedName": "Belimbing",
+      "reportSourceId": "NDMC-03",
+      "reportPages": [
+        3
+      ],
+      "district": "Brunei-Muara",
+      "reportMukim": null,
+      "matchedPlaceName": "Kampung Belimbing",
+      "sourceDataset": "GEOP-build_BM",
+      "sourceUrl": null,
+      "sourcePath": "원천자료/GIS/GEOP/build_BM.shp",
+      "sourceFeatureId": 234,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.97962932440947,
+          4.905377038146957
+        ]
+      },
+      "lat": 4.905377038146957,
+      "lng": 114.97962932440947,
+      "crs": "EPSG:4326",
+      "precision": "facility_reference",
+      "locationStatus": "inferred_place",
+      "geometryRole": "public_facility_reference_point",
+      "geometryIsIncidentLocation": false,
+      "geometryIsVillageBoundary": false,
+      "method": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "districtCheck": {
+        "reportValue": "Brunei-Muara",
+        "gisAttribute": "BM",
+        "attributeMatches": true,
+        "pointInDistrict": true,
+        "boundarySource": "GADM 4.1 ADM1",
+        "boundarySourceUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_BRN_1.json"
+      },
+      "mukimCheck": {
+        "reportValue": null,
+        "gisValue": "KOTA BATU",
+        "matchesReport": null,
+        "status": "not_in_report",
+        "boundaryTest": "not_performed_no_mukim_boundary_loaded"
+      },
+      "corroboration": [
+        {
+          "url": "https://www.moha.gov.bn/SiteAssets/Lists/Latest%20News/AllItems/RANG%20IKLAN%20KETUA%20KAMPUNG%20FINAL.pdf",
+          "page": 1,
+          "supports": "Belimbing의 Mukim이 Kota Batu임을 확인. 좌표 출처는 GEOP."
+        },
+        {
+          "url": "https://www.skn.gov.bn/Help/Buku_Poskod_Edisi_ke2.pdf",
+          "page": 20,
+          "supports": "Belimbing이 Mukim Kota Batu 목록에 포함됨. 좌표 출처는 GEOP."
+        }
+      ],
+      "conflicts": [
+        "사원 위치를 마을 참조점으로 사용. 산사태가 발생한 개인 주택·사면 위치와는 다름."
+      ],
+      "safeUse": "지명 기반 추정 참조점으로 명시해 지역 탐색에 사용. 피해 주택·학교 피해·대피소·공사 위치 또는 재난 영향 범위로 해석하지 않음.",
+      "matchScope": "reported_place",
+      "directApplicationToHistory": false,
+      "candidateId": "PLACE-BELIMBING",
+      "locationIds": [
+        "landslide-belimbing"
+      ],
+      "name": "Belimbing",
+      "eventId": "NDMC-HIST-LANDSLIDE-BELIMBING",
+      "confidence": "confirmed_place",
+      "confidenceReasons": [
+        "보고서의 지명과 GEOP KG_NAME 정규화 일치.",
+        "좌표가 보고서의 구 GADM 경계 안에 있고 GEOP DISTRICT 코드도 일치.",
+        "Brunei 정부 자료가 해당 마을의 Mukim을 확인. 보고서에 없는 Mukim은 보조 근거로만 추가."
+      ],
+      "basis": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "sourceFeatureIds": [
+        "build_BM:234"
+      ],
+      "sourceProperties": {
+        "BUILDING_N": "Masjid Kampung Belimbing",
+        "BUILD__TYP": "Masjid",
+        "KG_NAME": "Kampung Belimbing",
+        "MUKIM_NAME": "KOTA BATU",
+        "DISTRICT": "BM"
+      },
+      "mukim": "Kota Batu"
+    },
+    {
+      "reportedName": "Rimba",
+      "reportSourceId": "NDMC-02",
+      "reportPages": [
+        7
+      ],
+      "district": "Brunei-Muara",
+      "reportMukim": null,
+      "matchedPlaceName": "Kampung Rimba",
+      "sourceDataset": "GEOP-build_BM",
+      "sourceUrl": null,
+      "sourcePath": "원천자료/GIS/GEOP/build_BM.shp",
+      "sourceFeatureId": 37,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.8992728438809,
+          4.93379676445158
+        ]
+      },
+      "lat": 4.93379676445158,
+      "lng": 114.8992728438809,
+      "crs": "EPSG:4326",
+      "precision": "facility_reference",
+      "locationStatus": "inferred_place",
+      "geometryRole": "public_facility_reference_point",
+      "geometryIsIncidentLocation": false,
+      "geometryIsVillageBoundary": false,
+      "method": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "districtCheck": {
+        "reportValue": "Brunei-Muara",
+        "gisAttribute": "BM",
+        "attributeMatches": true,
+        "pointInDistrict": true,
+        "boundarySource": "GADM 4.1 ADM1",
+        "boundarySourceUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_BRN_1.json"
+      },
+      "mukimCheck": {
+        "reportValue": null,
+        "gisValue": "GADONG A",
+        "matchesReport": null,
+        "status": "not_in_report",
+        "boundaryTest": "not_performed_no_mukim_boundary_loaded"
+      },
+      "corroboration": [
+        {
+          "url": "https://www.skn.gov.bn/Help/Buku_Poskod_Edisi_ke2.pdf",
+          "page": 16,
+          "supports": "Rimba가 Mukim Gadong A 목록에 포함됨. 좌표 출처는 GEOP."
+        }
+      ],
+      "conflicts": [
+        "Rimba 공공시설을 일반 지역 참조점으로 선택. NDMC 계획 Zon A~E 위치나 경계를 개별 식별한 것은 아님."
+      ],
+      "safeUse": "지명 기반 추정 참조점으로 명시해 지역 탐색에 사용. 피해 주택·학교 피해·대피소·공사 위치 또는 재난 영향 범위로 해석하지 않음.",
+      "matchScope": "parent_place_only",
+      "directApplicationToHistory": false,
+      "candidateId": "PLACE-RIMBA",
+      "locationIds": [
+        "plan-rimba-a",
+        "plan-rimba-b",
+        "plan-rimba-c",
+        "plan-rimba-d",
+        "plan-rimba-e"
+      ],
+      "name": "Rimba",
+      "eventId": "NDMC-PLAN-FIRE-MITIGATION-20250716",
+      "confidence": "confirmed_place",
+      "confidenceReasons": [
+        "보고서의 지명과 GEOP KG_NAME 정규화 일치.",
+        "좌표가 보고서의 구 GADM 경계 안에 있고 GEOP DISTRICT 코드도 일치.",
+        "Brunei 정부 자료가 해당 마을의 Mukim을 확인. 보고서에 없는 Mukim은 보조 근거로만 추가."
+      ],
+      "basis": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "sourceFeatureIds": [
+        "build_BM:37"
+      ],
+      "sourceProperties": {
+        "BUILDING_N": "Masjid Raja Isteri Pengiran Anak Hajah Saleha",
+        "BUILD__TYP": "Masjid",
+        "KG_NAME": "Kampung Rimba",
+        "MUKIM_NAME": "GADONG A",
+        "DISTRICT": "BM"
+      },
+      "mukim": "Gadong A"
+    },
+    {
+      "reportedName": "Katok A",
+      "reportSourceId": "NDMC-02",
+      "reportPages": [
+        24
+      ],
+      "district": "Brunei-Muara",
+      "reportMukim": null,
+      "matchedPlaceName": "STKRJ Tungku Kawasan 3",
+      "sourceDataset": "GEOP-build_BM",
+      "sourceUrl": null,
+      "sourcePath": "원천자료/GIS/GEOP/build_BM.shp",
+      "sourceFeatureId": 230,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.88396105058453,
+          4.92132752427608
+        ]
+      },
+      "lat": 4.92132752427608,
+      "lng": 114.88396105058453,
+      "crs": "EPSG:4326",
+      "precision": "facility_reference",
+      "locationStatus": "inferred_place",
+      "geometryRole": "public_facility_reference_point",
+      "geometryIsIncidentLocation": false,
+      "geometryIsVillageBoundary": false,
+      "method": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "districtCheck": {
+        "reportValue": "Brunei-Muara",
+        "gisAttribute": "BM",
+        "attributeMatches": true,
+        "pointInDistrict": true,
+        "boundarySource": "GADM 4.1 ADM1",
+        "boundarySourceUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_BRN_1.json"
+      },
+      "mukimCheck": {
+        "reportValue": null,
+        "gisValue": "GADONG A",
+        "matchesReport": null,
+        "status": "not_in_report",
+        "boundaryTest": "not_performed_no_mukim_boundary_loaded",
+        "externalValue": "Gadong A",
+        "externalSourceUrl": "https://www.skn.gov.bn/Help/Buku_Poskod_Edisi_ke2.pdf",
+        "externalPage": 16,
+        "matchesExternal": true
+      },
+      "corroboration": [
+        {
+          "url": "https://www.moe.gov.bn/1870-2/",
+          "supports": "Katok A 초등학교를 STKRJ Katok A·Tungku 지역으로 표기. GEOP의 학교명·Tungku 연관을 보완하나 도로 진입번호는 다름."
+        }
+      ],
+      "conflicts": [
+        "GEOP 시설명은 Katok A지만 KG_NAME은 STKRJ Tungku Kawasan3. 정부 학교 목록도 Tungku·Katok A 관련을 확인하나 도로 진입번호는 다르므로 동일 건물의 현황 확인 필요.",
+        "공공시설 참조점이며 완충계획 Zon별 위치·길이·면적을 좌표로 확인한 것이 아님."
+      ],
+      "safeUse": "지명 기반 추정 참조점으로 명시해 지역 탐색에 사용. 피해 주택·학교 피해·대피소·공사 위치 또는 재난 영향 범위로 해석하지 않음.",
+      "matchScope": "parent_place_only",
+      "directApplicationToHistory": false,
+      "candidateId": "PLACE-KATOK-A",
+      "locationIds": [
+        "plan-katok-a",
+        "plan-katok-b"
+      ],
+      "name": "Katok A",
+      "eventId": "NDMC-PLAN-FIRE-MITIGATION-20250716",
+      "confidence": "plausible",
+      "confidenceReasons": [
+        "GEOP 시설명 또는 행정 별칭에 기반한 후보이며 KG_NAME과 보고서 이름은 직접 일치하지 않음.",
+        "좌표가 보고서의 구 GADM 경계 안에 있고 GEOP DISTRICT 코드도 일치."
+      ],
+      "basis": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "sourceFeatureIds": [
+        "build_BM:230"
+      ],
+      "sourceProperties": {
+        "BUILDING_N": "Sek. Rendah Katok A",
+        "BUILD__TYP": "Sekolah Kerajaan",
+        "KG_NAME": "STKRJ Tungku Kawasan 3",
+        "MUKIM_NAME": "GADONG A",
+        "DISTRICT": "BM"
+      },
+      "mukim": "Gadong A"
+    },
+    {
+      "reportedName": "Katok B",
+      "reportSourceId": "NDMC-02",
+      "reportPages": [
+        24
+      ],
+      "district": "Brunei-Muara",
+      "reportMukim": null,
+      "matchedPlaceName": "STKRJ Mata-Mata Kawasan 2",
+      "sourceDataset": "GEOP-build_BM",
+      "sourceUrl": null,
+      "sourcePath": "원천자료/GIS/GEOP/build_BM.shp",
+      "sourceFeatureId": 94,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.87910276976929,
+          4.901628455730138
+        ]
+      },
+      "lat": 4.901628455730138,
+      "lng": 114.87910276976929,
+      "crs": "EPSG:4326",
+      "precision": "facility_reference",
+      "locationStatus": "inferred_place",
+      "geometryRole": "public_facility_reference_point",
+      "geometryIsIncidentLocation": false,
+      "geometryIsVillageBoundary": false,
+      "method": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "districtCheck": {
+        "reportValue": "Brunei-Muara",
+        "gisAttribute": "BM",
+        "attributeMatches": true,
+        "pointInDistrict": true,
+        "boundarySource": "GADM 4.1 ADM1",
+        "boundarySourceUrl": "https://geodata.ucdavis.edu/gadm/gadm4.1/json/gadm41_BRN_1.json"
+      },
+      "mukimCheck": {
+        "reportValue": null,
+        "gisValue": "GADONG A",
+        "matchesReport": null,
+        "status": "external_conflict",
+        "boundaryTest": "not_performed_no_mukim_boundary_loaded",
+        "externalValue": "Gadong B",
+        "externalSourceUrl": "https://www.skn.gov.bn/Help/Buku_Poskod_Edisi_ke2.pdf",
+        "externalPage": 17,
+        "matchesExternal": false
+      },
+      "corroboration": [
+        {
+          "url": "https://www.moe.gov.bn/1870-2/",
+          "supports": "Katok B 초등학교는 STKRJ Mata-Mata Kawasan 2·Jalan Nenas Sanggol·Gadong B로 표기. GEOP의 마을·도로와 연결되나 Mukim Gadong A는 충돌."
+        },
+        {
+          "url": "https://www.moha.gov.bn/SiteAssets/Lists/Latest%20News/AllItems/RANG%20IKLAN%20KETUA%20KAMPUNG%20FINAL.pdf",
+          "page": 2,
+          "supports": "Katok B의 Mukim Gadong B 소속을 확인."
+        }
+      ],
+      "conflicts": [
+        "GEOP 학교명은 Katok으로 B 생략. 학교 소재 마을 STKRJ Mata-Mata Kawasan2와 도로명은 정부 Katok B 학교 자료와 같지만 GEOP Mukim GADONG A와 정부 Gadong B는 다름. 현재 학교와 도형의 동일성 확인 필요.",
+        "공공시설 참조점이며 완충계획 Zon별 위치·길이·면적을 좌표로 확인한 것이 아님."
+      ],
+      "safeUse": "지명 기반 추정 참조점으로 명시해 지역 탐색에 사용. 피해 주택·학교 피해·대피소·공사 위치 또는 재난 영향 범위로 해석하지 않음.",
+      "matchScope": "parent_place_only",
+      "directApplicationToHistory": false,
+      "candidateId": "PLACE-KATOK-B",
+      "locationIds": [
+        "plan-katok-c",
+        "plan-katok-d"
+      ],
+      "name": "Katok B",
+      "eventId": "NDMC-PLAN-FIRE-MITIGATION-20250716",
+      "confidence": "review",
+      "confidenceReasons": [
+        "GEOP 시설명 또는 행정 별칭에 기반한 후보이며 KG_NAME과 보고서 이름은 직접 일치하지 않음.",
+        "좌표가 보고서의 구 GADM 경계 안에 있고 GEOP DISTRICT 코드도 일치."
+      ],
+      "basis": "GEOP EPSG:5247 건물 도형을 EPSG:4326으로 변환한 뒤 OGR PointOnSurface 생성. 시설 내부 포함과 GADM 구 경계 내부 포함 확인. 시설을 지명 참조점으로 선택한 분석적 추론이며 마을 중심점 측량이 아님.",
+      "sourceFeatureIds": [
+        "build_BM:94"
+      ],
+      "sourceProperties": {
+        "BUILDING_N": "Sek. Rendah Katok",
+        "BUILD__TYP": "Sekolah Kerajaan",
+        "KG_NAME": "STKRJ Mata-Mata Kawasan 2",
+        "MUKIM_NAME": "GADONG A",
+        "DISTRICT": "BM"
+      },
+      "mukim": "Gadong B"
+    }
+  ],
+  "unresolvedLocations": [
+    {
+      "locationId": "flood-road-01",
+      "name": "Jalan Penapar",
+      "district": "Tutong",
+      "reason": "동일 지명 도로의 원본 선형/경계 또는 검증된 지명점 미확보. 시설 주소에 도로명이 등장하더라도 침수 구간을 추정 생성하지 않음."
+    },
+    {
+      "locationId": "flood-road-02",
+      "name": "Jalan Pangkalan Dong",
+      "district": "Tutong",
+      "reason": "동일 지명 도로의 원본 선형/경계 또는 검증된 지명점 미확보. 시설 주소에 도로명이 등장하더라도 침수 구간을 추정 생성하지 않음."
+    },
+    {
+      "locationId": "flood-road-03",
+      "name": "Jalan Rambai",
+      "district": "Tutong",
+      "reason": "동일 지명 도로의 원본 선형/경계 또는 검증된 지명점 미확보. 시설 주소에 도로명이 등장하더라도 침수 구간을 추정 생성하지 않음."
+    },
+    {
+      "locationId": "flood-road-04",
+      "name": "Jalan Kuala Ungar",
+      "district": "Tutong",
+      "reason": "동일 지명 도로의 원본 선형/경계 또는 검증된 지명점 미확보. 시설 주소에 도로명이 등장하더라도 침수 구간을 추정 생성하지 않음."
+    },
+    {
+      "locationId": "flood-road-05",
+      "name": "Jalan Bangkuru",
+      "district": "Tutong",
+      "reason": "동일 지명 도로의 원본 선형/경계 또는 검증된 지명점 미확보. 시설 주소에 도로명이 등장하더라도 침수 구간을 추정 생성하지 않음."
+    },
+    {
+      "locationId": "flood-road-06",
+      "name": "Jalan Keranching",
+      "district": "Tutong",
+      "reason": "동일 지명 도로의 원본 선형/경계 또는 검증된 지명점 미확보. 시설 주소에 도로명이 등장하더라도 침수 구간을 추정 생성하지 않음."
+    },
+    {
+      "locationId": "flood-road-07",
+      "name": "Jalan Menuju Jambatan Benutan",
+      "district": "Tutong",
+      "reason": "동일 지명 도로의 원본 선형/경계 또는 검증된 지명점 미확보. 시설 주소에 도로명이 등장하더라도 침수 구간을 추정 생성하지 않음."
+    },
+    {
+      "locationId": "flood-road-08",
+      "name": "Simpang 3 Sulap Samat",
+      "district": "Tutong",
+      "reason": "동일 지명 도로의 원본 선형/경계 또는 검증된 지명점 미확보. 시설 주소에 도로명이 등장하더라도 침수 구간을 추정 생성하지 않음."
+    },
+    {
+      "locationId": "flood-road-09",
+      "name": "Jalan Sum Sum Panchong",
+      "district": "Tutong",
+      "reason": "동일 지명 도로의 원본 선형/경계 또는 검증된 지명점 미확보. 시설 주소에 도로명이 등장하더라도 침수 구간을 추정 생성하지 않음."
+    },
+    {
+      "locationId": "flood-road-10",
+      "name": "Jalan Kecil Layong",
+      "district": "Tutong",
+      "reason": "동일 지명 도로의 원본 선형/경계 또는 검증된 지명점 미확보. 시설 주소에 도로명이 등장하더라도 침수 구간을 추정 생성하지 않음."
+    },
+    {
+      "locationId": "flood-road-11",
+      "name": "Jalan Benutan",
+      "district": "Tutong",
+      "reason": "동일 지명 도로의 원본 선형/경계 또는 검증된 지명점 미확보. 시설 주소에 도로명이 등장하더라도 침수 구간을 추정 생성하지 않음."
+    },
+    {
+      "locationId": "plan-belait-area-1",
+      "name": "Badas",
+      "district": "Belait",
+      "reason": "이번 우선 매칭 대상 밖. 세부 지명·좌표 추가 검토 필요."
+    },
+    {
+      "locationId": "plan-belait-area-2",
+      "name": "Seria Bypass",
+      "district": "Belait",
+      "reason": "이번 우선 매칭 대상 밖. 세부 지명·좌표 추가 검토 필요."
+    },
+    {
+      "locationId": "plan-belait-area-3",
+      "name": "Rasau",
+      "district": "Belait",
+      "reason": "이번 우선 매칭 대상 밖. 세부 지명·좌표 추가 검토 필요."
+    }
+  ],
+  "confidenceDefinitions": {
+    "confirmed_place": "제공 GIS의 마을명·구가 일치하며 보고서에 Mukim이 있으면 함께 일치. 지명 연결의 근거 등급이며 사건 좌표 확인이나 원천 최신성 보증이 아님.",
+    "plausible": "시설명/행정 별칭과 보조 근거가 맞지만 도형 또는 이름의 동일성에 확인할 점이 있음.",
+    "review": "좌표 근거 미확보 또는 행정속성 충돌이 남아 자동 적용하지 않음."
+  },
+  "coverage": {
+    "localBuildingLayersScanned": 4,
+    "localBuildingFeaturesScanned": 1176,
+    "pairedCentroidLayersExcluded": 4,
+    "pairedCentroidExclusionReason": "같은 건물의 중복 표현. 원본 건물 도형에서 직접 내부 대표점 계산.",
+    "candidatePlaces": 12,
+    "candidatesWithGeometry": 12,
+    "reportLocationRowsLinked": 18,
+    "reportLocationsPreviouslyUnlocated": 32,
+    "roadGeometriesResolved": 0,
+    "mukimBoundariesUsed": 0,
+    "incidentCoordinatesConfirmed": 0,
+    "localSourcesReadOnly": true,
+    "existingHistoryChanged": false,
+    "facilityReferencePoints": 11,
+    "gazetteerReferencePoints": 1,
+    "confidenceCounts": {
+      "confirmed_place": 8,
+      "plausible": 1,
+      "review": 3
+    }
+  },
+  "rules": [
+    "좌표가 여러 계획구간에 연결돼도 구간별 동일 위치가 확정된 것이 아님. parent_place_only로 표시.",
+    "공공시설 참조점이 피해 건물 또는 공식 대피시설이라는 뜻이 아님.",
+    "구 경계 포함은 GADM 참고경계 기준. 마을·Mukim 경계 내 포함 검사는 수행하지 않음.",
+    "측정 오차나 일치확률을 임의 숫자로 만들지 않음.",
+    "도로·하천·침수범위 선형은 보유 원천에 없어 생성하지 않음."
+  ],
+  "uiContract": {
+    "join": "candidate.locationIds[] 와 원본 event.locations[].id를 연결. 원본 lat/lng 덮어쓰지 않음.",
+    "confidence": "confirmed_place | plausible | review (지명매칭 근거 등급)",
+    "precision": "facility_reference | village_reference",
+    "pointLabel": "GIS 추정 참조점 · 실제 피해 좌표 아님",
+    "scope": "parent_place_only는 계획구간별 정확 위치로 사용하지 않음."
+  }
+}

@@ -1,0 +1,54 @@
+/* Leak analysis keeps results on the dashboard and inputs in drill-downs. */
+.va-leak-analysis .va-intro{margin-bottom:10px;padding:11px 14px}
+.va-analysis-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.va-analysis-clock{display:flex;align-items:center;gap:9px;flex:none}
+.va-analysis-clock>.icon{width:19px;height:19px;color:var(--accent)}
+.va-analysis-clock>span:not(.va-interval){display:grid;gap:3px;font-size:9px;color:var(--muted)}
+.va-analysis-clock strong{color:var(--ink);font-size:11px;font-weight:600}
+.va-interval{font-size:9px;padding:4px 7px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+.va-detail-links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.va-detail-links .btn{font-size:10px;padding:6px 9px;min-height:30px}
+.va-leak-analysis .va-panel-heading{min-height:44px;padding:11px 12px;flex-wrap:wrap}
+.va-leak-analysis .va-panel-heading h2{font-size:12px}
+.va-leak-analysis .va-grid{grid-template-columns:210px minmax(0,1fr) 225px;gap:12px}
+.va-leak-analysis .va-gauge-list{padding:9px;gap:8px}
+.va-leak-analysis .va-gauge-card{padding:9px 12px}
+.va-leak-analysis .va-gauge{max-width:153px;margin:1px auto}
+.va-leak-analysis .va-gauge-value{font-size:29px}
+.va-leak-analysis .va-gauge-unit{font-size:9px}
+.va-leak-analysis .va-map-wrap{min-height:355px}
+.va-leak-analysis #v2-analysis-map{min-height:405px;height:100%}
+.va-leak-analysis .va-trend-card{padding:10px 0}
+.va-leak-analysis .va-trend-list{padding:0 12px}
+.va-leak-analysis .va-sparkline{color:var(--muted);max-height:100px}
+.va-leak-analysis .va-band-legend{padding:11px 12px}
+.va-leak-analysis .va-band-legend>span{margin-top:6px}
+.va-leak-analysis .va-top-row{padding:9px 0}
+.va-leak-analysis .va-bottom-grid{margin-top:12px;gap:12px}
+.va-leak-analysis .va-table-wrap td,.va-leak-analysis .va-table-wrap th{padding:12px}
+.va-leak-analysis .va-zone-label{background:#102432ed!important;border:1px solid #647c88!important;color:#e1edf2!important;padding:6px 10px!important;text-align:center;box-shadow:0 2px 9px #0005!important}
+.va-zone-label>strong{display:block;font-size:10px;font-weight:600}
+.va-zone-label>b{display:block;font-size:21px;line-height:1.4;font-weight:750}
+.va-leak-analysis .va-demo-marker{width:23px;height:23px;border-radius:50%;transform:none;border-width:1.5px;box-shadow:0 1px 7px #0007}
+.va-leak-analysis .va-demo-marker b{transform:none;font-size:9px}
+.va-layer-legend{position:absolute;right:10px;bottom:27px;z-index:650;width:185px;max-height:calc(100% - 115px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line-strong);border-radius:6px;background:#0c1821f5;color:var(--ink);box-shadow:0 3px 12px #0005}
+.va-layer-legend summary{padding:9px 10px;font-size:11px;font-weight:650;cursor:pointer}
+.va-layer-legend[open] summary{border-bottom:1px solid var(--line)}
+.va-layer-legend>div{padding:7px 10px}
+.va-layer-legend label{display:flex;align-items:center;gap:6px;font-size:10px;padding:5px 0;cursor:pointer}
+.va-layer-legend input{accent-color:var(--accent);width:12px;height:12px;margin:0}
+.va-layer-legend label>i{width:12px;height:3px;border-radius:2px}
+.va-layer-legend small{display:block;font-size:8px;text-align:center;word-spacing:3px;color:var(--muted)}
+.va-risk-scale{display:flex;height:4px;margin:7px 0 4px;overflow:hidden;border-radius:3px}
+.va-risk-scale>span{flex:1}
+.va-time-strip{display:flex;align-items:center;gap:10px;padding:11px 13px;font-size:10px;border-top:1px solid var(--line);color:var(--muted)}
+.va-time-strip input{flex:1;min-width:60px;accent-color:var(--accent)}
+.va-time-strip>span{white-space:nowrap;color:var(--ink);font-size:9px}
+.va-map-popup>.btn{margin-top:8px}
+@media(max-width:1350px){.va-leak-analysis .va-grid{grid-template-columns:180px minmax(0,1fr) 196px}.va-analysis-toolbar{align-items:flex-start;flex-direction:column}.va-detail-links{justify-content:flex-start}.va-leak-analysis .va-panel-heading .badge{font-size:8px}}
+@media(max-width:1024px){.va-leak-analysis .va-grid{grid-template-columns:185px minmax(0,1fr)}.va-leak-analysis .va-trends{grid-column:1/-1}.va-leak-analysis .va-map-wrap{min-height:435px}}
+@media(max-width:760px){
+ .va-analysis-toolbar{padding:10px;gap:10px}.va-analysis-clock{flex-wrap:wrap;gap:7px}.va-analysis-clock strong{font-size:10px}.va-detail-links{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}.va-detail-links .btn{font-size:10px;justify-content:center;padding:7px 5px}
+ .va-leak-analysis .va-grid{grid-template-columns:1fr}.va-leak-analysis .va-gauge-list{gap:5px;padding:6px}.va-leak-analysis .va-gauge-card{padding:7px 5px}.va-leak-analysis .va-gauge-heading strong{font-size:9px}.va-leak-analysis .va-card-caption{font-size:7px;min-height:22px}.va-leak-analysis .va-gauge-meta{gap:3px}.va-leak-analysis .va-gauge-meta small{font-size:8px}
+ .va-leak-analysis .va-map-wrap{min-height:355px}.va-leak-analysis #v2-analysis-map{height:380px;min-height:380px}.va-leak-analysis .va-trends{grid-column:auto}.va-layer-legend{width:180px}.va-time-strip{font-size:9px;padding:10px 9px;gap:7px}.va-leak-analysis .va-bottom-grid{grid-template-columns:1fr}.va-leak-analysis .va-filters label{min-width:100px}
+}

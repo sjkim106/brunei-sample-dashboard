@@ -1,0 +1,67 @@
+/* The river strips show upstream/downstream relationships; the map retains
+   the shared, geographically placed sensor markers. */
+.river-grid { grid-template-columns: 320px minmax(0,1fr) 280px; }
+.river-sensor-list { align-self: start; }
+.river-sensor-list .river-list-head { padding: 18px; }
+.river-sensor-list .river-list-head h2 { font-size: 14px; }
+.river-sensor-list .river-list-head p { margin-top: 7px; color: #acd0de; font-size: 12px; }
+.river-sensor-list .river-list-head > span { display: block; margin-top: 5px; color: #809aa9; font-size: 10px; }
+.river-route-list { padding: 10px; }
+.river-route-group { padding: 12px 10px 9px; border: 1px solid transparent; border-radius: 7px; background: #132231; }
+.river-route-group + .river-route-group { margin-top: 8px; }
+.river-route-group.is-active { border-color: #509bb0; background: #15313f; }
+.river-route-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.river-route-heading h3 { margin: 0; padding: 4px 10px; border: 1px solid #365362; border-radius: 5px; background: #1b3442; color: #cbebf3; font-size: 12px; font-weight: 650; }
+.river-route-group.is-active .river-route-heading h3 { border-color: #65bacb; background: #245769; color: #fff; }
+.river-route-heading > span { color: #8ba8b7; font-size: 10px; }
+.river-route-direction { display: flex; justify-content: space-between; margin: 10px 1px 0; color: #789bab; font-size: 9px; }
+.river-route-sensors { display: flex; position: relative; justify-content: space-around; gap: 14px; padding: 4px 13px 0; }
+.river-route-sensors::before { content: ''; position: absolute; top: 17px; left: 0; right: 0; height: 9px; border-top: 1px solid #76dceb; border-bottom: 1px solid #45aabf; border-radius: 60% 25% 45% 30%; background: #388ca5; box-shadow: 0 2px 0 #133b4d; }
+.river-route-sensor { display: flex; position: relative; flex: 1; flex-direction: column; align-items: center; min-width: 0; min-height: 92px; padding: 3px 3px 5px; border-radius: 5px; color: #c0d9e5; }
+.river-route-sensor:hover { background: #74d9ec12; }
+.river-route-sensor:focus-visible { outline: 2px solid #c5f3fa; outline-offset: 1px; }
+.river-route-node { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid #80e7f5; border-radius: 6px; background: #123c4a; color: #a3eef5; box-shadow: 0 2px 4px #0007; }
+.river-route-node svg { display: block; width: 21px; height: 21px; }
+.river-route-sensor.is-selected .river-route-node { border: 2px solid #fbe6a2; background: #244651; box-shadow: 0 0 0 2px #e3c56d45, 0 2px 4px #0007; }
+.river-route-sensor > strong { margin-top: 6px; color: #c8e5ef; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.river-route-sensor.is-selected > strong { color: #fff0b5; }
+.river-route-level { margin-top: 3px; color: #a5e7f1; font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.river-route-level small { color: #8fbbca; font-size: 10px; font-weight: 400; }
+.river-route-station-id { margin-top: 3px; color: #7f9aaa; font-size: 9px; }
+.river-route-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 17px 5px; border-top: 1px solid var(--line); color: #9eb7c5; font-size: 10px; }
+.river-route-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.river-route-legend i { width: 11px; height: 11px; border: 1px solid #80e7f5; border-radius: 3px; background: #123c4a; }
+.river-route-legend i.is-selected { border: 2px solid #fbe6a2; background: #244651; }
+.river-route-legend > small { flex-basis: 100%; font-size: 9px; color: #8da7b5; }
+.river-route-note { padding: 5px 17px 14px; color: #738d9c; font-size: 9px; line-height: 1.6; }
+.river-map-column { display: flex; min-width: 0; }
+.river-map-column > .map-panel { display: flex; flex: 1; flex-direction: column; }
+.river-map-column .map-wrap { flex: 1; height: auto; min-height: 560px; }
+.river-map-column :is(.panel-head,.map-legend) { flex-shrink: 0; }
+.river-reading h2 { font-size: 15px; }
+.river-selected-name { margin-top: 10px; color: #bcdce8; font-size: 11px; line-height: 1.7; }
+.river-selected-name > span { display: block; color: #7f9aaa; font-size: 10px; }
+.river-reading .measure-pair { gap: 10px; }
+.river-reading .measure-pair > b { text-align: right; font-size: 10px; }
+@media (max-width: 1380px) {
+  .river-grid { grid-template-columns: 300px minmax(0,1fr); }
+  .river-grid > .river-side { display: grid; grid-column: 1/-1; grid-template-columns: minmax(0,1fr) 280px; }
+  .river-side > div:first-child { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; }
+}
+@media (max-width: 760px) {
+  .river-grid { grid-template-columns: minmax(0,1fr); }
+  .river-map-column .map-wrap { min-height: 480px; }
+  .river-route-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .river-route-group + .river-route-group { margin-top: 0; }
+  .river-route-group { padding: 10px 7px 5px; }
+  .river-route-sensors { gap: 4px; padding-right: 0; padding-left: 0; }
+  .river-route-heading > span { display: none; }
+  .river-route-sensor > strong { font-size: 10px; }
+  .river-grid > .river-side { display: block; }
+  .river-side > div:first-child { display: block; }
+  .river-sensor-list .river-list-head { padding: 15px; }
+}
+@media (max-width: 390px) {
+  .river-route-list { display: block; }
+  .river-route-group + .river-route-group { margin-top: 8px; }
+}

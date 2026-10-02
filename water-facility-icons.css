@@ -1,0 +1,53 @@
+.w2-facility-icon {
+  --facility-color: #91bad1;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.w2-facility-icon--valve { --facility-color: #dbabfa; }
+.w2-facility-icon--connection { --facility-color: #91bad1; }
+.w2-facility-icon--hydrant { --facility-color: #ff927b; }
+.w2-facility-icon--reservoir { --facility-color: #9eb5ff; }
+
+.w2-facility-symbol {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--facility-color);
+  border-radius: 7px;
+  background: #172b3e;
+  color: var(--facility-color);
+  box-shadow: 0 1px 4px #07142099;
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+  pointer-events: none;
+}
+
+.w2-facility-symbol svg { display: block; }
+
+.w2-facility-icon:hover .w2-facility-symbol {
+  background: #28435c;
+  box-shadow: 0 0 0 2px #d3e8ff66, 0 2px 6px #071420a6;
+}
+
+.w2-facility-icon.is-selected .w2-facility-symbol {
+  border: 2px solid #f3c86b;
+  background: #263647;
+  box-shadow: 0 0 0 2px #f3c86b40, 0 2px 6px #071420a6;
+}
+
+.w2-facility-icon:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.w2-facility-icon:focus-visible .w2-facility-symbol {
+  background: #28435c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w2-facility-symbol { transition: none; }
+}

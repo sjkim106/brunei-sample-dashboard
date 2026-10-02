@@ -1,0 +1,103 @@
+{
+  "capturedAt": "2026-10-01",
+  "desktop": "1600x1000",
+  "checks": [
+    {
+      "heading": "통합상황관제",
+      "overflow": false,
+      "route": "overview"
+    },
+    {
+      "heading": "수도관제",
+      "overflow": false,
+      "route": "water"
+    },
+    {
+      "heading": "구역별 누수 분석",
+      "overflow": false,
+      "route": "water-analysis"
+    },
+    {
+      "heading": "수도시설·누수 이력",
+      "overflow": false,
+      "route": "water-assets"
+    },
+    {
+      "heading": "재난상황관제",
+      "overflow": false,
+      "route": "disaster"
+    },
+    {
+      "heading": "이벤트 관리",
+      "overflow": false,
+      "route": "events"
+    },
+    {
+      "heading": "2025년 1~2월 Tutong 홍수",
+      "overflow": false,
+      "route": "incident"
+    },
+    {
+      "heading": "2025년 1~2월 Tutong 홍수",
+      "overflow": false,
+      "route": "incident"
+    },
+    {
+      "heading": "2025년 1~2월 Tutong 홍수",
+      "overflow": false,
+      "route": "incident"
+    },
+    {
+      "heading": "2025년 1~2월 Tutong 홍수",
+      "overflow": false,
+      "route": "incident"
+    },
+    {
+      "heading": "대응 업무",
+      "overflow": false,
+      "route": "tasks"
+    },
+    {
+      "heading": "이벤트 이력 조회",
+      "overflow": false,
+      "route": "insights"
+    },
+    {
+      "heading": "이벤트 관리",
+      "overflow": false,
+      "route": "events"
+    },
+    {
+      "heading": "하천 관측",
+      "overflow": false,
+      "route": "river"
+    },
+    {
+      "heading": "기상 정보",
+      "overflow": false,
+      "route": "weather"
+    },
+    {
+      "heading": "예방자료",
+      "overflow": false,
+      "route": "plans"
+    },
+    {
+      "heading": "관측 이력 조회",
+      "overflow": false,
+      "route": "history"
+    }
+  ],
+  "mobile": {
+    "errors": [],
+    "viewport": 390,
+    "width": 390
+  },
+  "errors": {
+    "success": true,
+    "data": {
+      "errors": []
+    },
+    "error": null
+  }
+}

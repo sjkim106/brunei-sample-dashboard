@@ -1,0 +1,1525 @@
+{
+  "version": "1",
+  "sourceId": "NDMC-01",
+  "source": {
+    "src": "assets/ndmc-documents/NDMC-01.pdf",
+    "sha256": "b4abd240531d43f7d60fffe8ded465091800638f55d9edbb7e4d618f22823507",
+    "pagesReviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ]
+  },
+  "counts": {
+    "photos": 26,
+    "eventPhotos": 25,
+    "referencePhotos": 1,
+    "directReportLinks": 0,
+    "knownCaptureDates": 0
+  },
+  "contactSheet": "assets/disaster-photos/wind/wind-contact-sheet.png",
+  "extraction": {
+    "method": "native PDF raster image crops",
+    "maxImageSize": 1280,
+    "maxThumbnailSize": 400,
+    "upscaled": false,
+    "sourceModified": false,
+    "imageContentGenerated": false,
+    "review": "All selected crops visually checked against their page captions; 38-page collages separated into 11 photo regions."
+  },
+  "photos": [
+    {
+      "id": "NDMC-01-P09-01",
+      "sourceId": "NDMC-01",
+      "page": 9,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p09-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p09-01-thumb.png",
+      "width": 720,
+      "height": 515,
+      "captionKo": "기상 보도자료에 실린 폭풍 구름 사진",
+      "sourceCaption": "Siaran Akhbar | 30 Ogos 2024",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "2024-08-30 기상 보도자료에 실린 기상상황 참고 사진. 보도자료 날짜는 촬영일이 아니며 현장 피해 사진으로 분류하지 않음. 촬영 위치 미확인. 하단 설명·로고는 사진 영역에서 제외.",
+      "crop": {
+        "bbox": [
+          17.4,
+          5.2799,
+          378.6,
+          304.49795
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image51",
+        "width": 720,
+        "height": 676,
+        "pixelCrop": [
+          0,
+          0,
+          720,
+          515
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "bb8e8063152546a2feef30c62ee5ea44a19ed855255e67707620fce9442c85a5",
+      "thumbnailSha256": "d2ef2c35be5e8f2d40995f58e85d20d84f7d46e916d8099386d7837081f810f2"
+    },
+    {
+      "id": "NDMC-01-P27-01",
+      "sourceId": "NDMC-01",
+      "page": 27,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p27-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p27-01-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "Kiulap Mall 맞은편 건물 앞 나무 전도",
+      "sourceCaption": "Kejadian Pokok Tumbang di kawasan Bangunan berhadapan bangunan Kiulap Mall. Jam Panggilan: 1309 tengahari.",
+      "locationName": "Kiulap Mall 맞은편",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          11.4,
+          18.24,
+          471.36,
+          363.12
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image93",
+        "width": 1280,
+        "height": 960,
+        "pixelCrop": [
+          0,
+          0,
+          1280,
+          960
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "15dff589af585b372bb4932585f3eaeae7fa0a0b31418556d5aaadbec1eb7e43",
+      "thumbnailSha256": "b3a5b70650edfacee91c3966cc77c24b857abddcf2437c29570da4cf352f0376"
+    },
+    {
+      "id": "NDMC-01-P28-01",
+      "sourceId": "NDMC-01",
+      "page": 28,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p28-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p28-01-thumb.png",
+      "width": 801,
+      "height": 1069,
+      "captionKo": "Jalan Gadong 도로의 강풍 영향 현장",
+      "sourceCaption": "Kejadian Pokok Tumbang di Jalan Raya Kawasan Jalan Gadong.",
+      "locationName": "Jalan Gadong",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          15.0,
+          13.3199,
+          303.72,
+          398.2799
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image96",
+        "width": 801,
+        "height": 1069,
+        "pixelCrop": [
+          0,
+          0,
+          801,
+          1069
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "b27851cb735ec78d05da70500129c56736cfad5e4052fb174fa118204b46cbb7",
+      "thumbnailSha256": "41107086cdf6d9b43f741d6cf0c23289213f873254d480ecef72b79443de16a9"
+    },
+    {
+      "id": "NDMC-01-P29-01",
+      "sourceId": "NDMC-01",
+      "page": 29,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p29-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p29-01-thumb.png",
+      "width": 1280,
+      "height": 600,
+      "captionKo": "Kampong Wasan 도로의 나무 전도 현장",
+      "sourceCaption": "Kejadian Pokok Tumbang di Jalan Raya Kawasan Kg Wasan.",
+      "locationName": "Kampong Wasan",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          40.32,
+          102.1199,
+          679.68,
+          401.7599
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image99",
+        "width": 1536,
+        "height": 720,
+        "pixelCrop": [
+          0,
+          0,
+          1536,
+          720
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "087815c288025a98392f9bb027571f2908d91c9198bb140609752fb2564bdca6",
+      "thumbnailSha256": "38f34d30818e85f74975c35f6d1737a04b41d0b8efb7d7d582ec90106e988691"
+    },
+    {
+      "id": "NDMC-01-P30-01",
+      "sourceId": "NDMC-01",
+      "page": 30,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p30-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p30-01-thumb.png",
+      "width": 352,
+      "height": 586,
+      "captionKo": "Kampong Menglait 공동주택 유리창 피해 관련 사진",
+      "sourceCaption": "Kejadian Jendela Kaca Pecah di Bangunan Flat Kg Menglait.",
+      "locationName": "Kampong Menglait",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          15.48,
+          8.76,
+          246.96,
+          394.2
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image102",
+        "width": 352,
+        "height": 586,
+        "pixelCrop": [
+          0,
+          0,
+          352,
+          586
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "0161ca2e29cdca7dd4ca90dd5a465066cdf8b3db88e6104923ea43ebcc9a8f87",
+      "thumbnailSha256": "1f49351c52c2e8d9b90d687cf95fd885c876bff4f35c7fa667e451f274befd00"
+    },
+    {
+      "id": "NDMC-01-P31-01",
+      "sourceId": "NDMC-01",
+      "page": 31,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p31-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p31-01-thumb.png",
+      "width": 1280,
+      "height": 368,
+      "captionKo": "Kg Ayer 지붕 피해·방수포 설치 관련 현장",
+      "sourceCaption": "Kejadian Atap Terbang di Kg Ayer. Pihak Bomba telah dan sedang mengambil tindakan untuk menutup kawasan terjejas dengan canvas. Sebuah jeti di Kg Pandai Besi telahpun roboh.",
+      "locationName": "Kampong Ayer",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 해당 페이지는 여러 수상 주택과 부두 피해를 함께 설명하므로 개별 사진의 주택·소유자·피해 신고를 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          11.4,
+          7.68,
+          414.6,
+          166.45
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image107",
+        "width": 1536,
+        "height": 441,
+        "pixelCrop": [
+          0,
+          0,
+          1536,
+          441
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "e1008c69610aad57a82ff9a0a7589a7f7d13dda62aef6b23c096303e0e17f91a",
+      "thumbnailSha256": "2f0810966380ff0535af7d2732573ab4dc3bb097caafcd2bf523354990532b02"
+    },
+    {
+      "id": "NDMC-01-P31-02",
+      "sourceId": "NDMC-01",
+      "page": 31,
+      "index": 2,
+      "src": "assets/disaster-photos/wind/wind-p31-02.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p31-02-thumb.png",
+      "width": 594,
+      "height": 662,
+      "captionKo": "Kg Ayer 수상 주택 주변 강풍 피해 관련 현장",
+      "sourceCaption": "Kejadian Atap Terbang di Kg Ayer. Pihak Bomba telah dan sedang mengambil tindakan untuk menutup kawasan terjejas dengan canvas. Sebuah jeti di Kg Pandai Besi telahpun roboh.",
+      "locationName": "Kampong Ayer",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 해당 페이지는 여러 수상 주택과 부두 피해를 함께 설명하므로 개별 사진의 주택·소유자·피해 신고를 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          11.4,
+          166.56662,
+          225.6,
+          404.99994
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image106",
+        "width": 594,
+        "height": 701,
+        "pixelCrop": [
+          0,
+          39,
+          594,
+          701
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "b8ba0b613692c10a3e84801e3007600d3c20010e8d5806624707c21d4665bb97",
+      "thumbnailSha256": "c9c1d40a7c1c7581e94cdbb350e76065ad9f7b332fc944acffde9c3987b0e659"
+    },
+    {
+      "id": "NDMC-01-P31-03",
+      "sourceId": "NDMC-01",
+      "page": 31,
+      "index": 3,
+      "src": "assets/disaster-photos/wind/wind-p31-03.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p31-03-thumb.png",
+      "width": 540,
+      "height": 682,
+      "captionKo": "Kg Ayer 수상 구조물 주변 강풍 피해 관련 현장",
+      "sourceCaption": "Kejadian Atap Terbang di Kg Ayer. Pihak Bomba telah dan sedang mengambil tindakan untuk menutup kawasan terjejas dengan canvas. Sebuah jeti di Kg Pandai Besi telahpun roboh.",
+      "locationName": "Kampong Ayer",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 해당 페이지는 여러 수상 주택과 부두 피해를 함께 설명하므로 개별 사진의 주택·소유자·피해 신고를 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          225.6,
+          166.50778,
+          414.6,
+          404.99997
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image105",
+        "width": 540,
+        "height": 722,
+        "pixelCrop": [
+          0,
+          40,
+          540,
+          722
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "175036a2d3ef74a02d03eb4d65f2760e09da9ce803ff2bbabaae4a6b594cdb9c",
+      "thumbnailSha256": "55361923c8b7aaebee791be7487ddc98745aeb18a407570785c26799399e986c"
+    },
+    {
+      "id": "NDMC-01-P34-01",
+      "sourceId": "NDMC-01",
+      "page": 34,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p34-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p34-01-thumb.png",
+      "width": 720,
+      "height": 1260,
+      "captionKo": "Kampong Tanjong Maya 주택 지붕 피해 관련 현장",
+      "sourceCaption": "Kejadian Atap terbang Rumah di Kampong Tanjong Maya. Rumah Berdekatan Kawasan Sekolah Menengah Tanjong Maya.",
+      "locationName": "Kampong Tanjong Maya",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          26.16,
+          6.1199,
+          253.92,
+          404.79177
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image115",
+        "width": 720,
+        "height": 1280,
+        "pixelCrop": [
+          0,
+          0,
+          720,
+          1260
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "b9767eedc64009f902cb8843b8e6ed31db3a7896229b810fc98e083d9a06460a",
+      "thumbnailSha256": "c184f69fbb2712603fffad614886f9a6e4fe09397d9378b23224fd82c34cb219"
+    },
+    {
+      "id": "NDMC-01-P35-01",
+      "sourceId": "NDMC-01",
+      "page": 35,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p35-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p35-01-thumb.png",
+      "width": 807,
+      "height": 580,
+      "captionKo": "Penanjong·Tanah Burok 도로를 가로막은 나무",
+      "sourceCaption": "Kejadian Pokok Tumbang di Jalan Raya Kg Tanah Burok, Penanjong, Tutong. Jam Panggilan: 1252 tengahari.",
+      "locationName": "Penanjong · Jalan Tanah Burok",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          0.0,
+          0.0,
+          290.64,
+          209.16
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image119",
+        "width": 807,
+        "height": 580,
+        "pixelCrop": [
+          0,
+          0,
+          807,
+          580
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "a8f39847f06701023eb86f0a5bacee4d73a36ed7050c49e2691a35a59f422d68",
+      "thumbnailSha256": "6ce1ae6f5d504b18f578f50b48955094d36f41fe5db0d8ef826217ccef987526"
+    },
+    {
+      "id": "NDMC-01-P35-02",
+      "sourceId": "NDMC-01",
+      "page": 35,
+      "index": 2,
+      "src": "assets/disaster-photos/wind/wind-p35-02.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p35-02-thumb.png",
+      "width": 807,
+      "height": 543,
+      "captionKo": "Penanjong·Tanah Burok 도로 옆 나무 전도 현장",
+      "sourceCaption": "Kejadian Pokok Tumbang di Jalan Raya Kg Tanah Burok, Penanjong, Tutong. Jam Panggilan: 1252 tengahari.",
+      "locationName": "Penanjong · Jalan Tanah Burok",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          0.0,
+          209.16387,
+          290.64,
+          404.6906
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image118",
+        "width": 807,
+        "height": 581,
+        "pixelCrop": [
+          0,
+          37,
+          807,
+          580
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "631cf340155cd6aacada56c6a14c1b8998836026c9b12addfae0f7e8b2c41be6",
+      "thumbnailSha256": "3489b9ec2a114b01261b58e061aa1935caefe671cbd1128ddfbda534a6dfab54"
+    },
+    {
+      "id": "NDMC-01-P35-03",
+      "sourceId": "NDMC-01",
+      "page": 35,
+      "index": 3,
+      "src": "assets/disaster-photos/wind/wind-p35-03.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p35-03-thumb.png",
+      "width": 1280,
+      "height": 573,
+      "captionKo": "Penanjong·Tanah Burok 도로의 나무와 잔해",
+      "sourceCaption": "Kejadian Pokok Tumbang di Jalan Raya Kg Tanah Burok, Penanjong, Tutong. Jam Panggilan: 1252 tengahari.",
+      "locationName": "Penanjong · Jalan Tanah Burok",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          290.64,
+          215.15773,
+          714.12,
+          404.75542
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image120",
+        "width": 1536,
+        "height": 692,
+        "pixelCrop": [
+          0,
+          0,
+          1536,
+          688
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "6abebdfe3c0977f265ea62f9122e156d086ffef8fa57279cf358f423e2ab051c",
+      "thumbnailSha256": "5579b4cb90960e73c4d5cded159da49506f3bc9b795796f7c6930db8573413a7"
+    },
+    {
+      "id": "NDMC-01-P36-01",
+      "sourceId": "NDMC-01",
+      "page": 36,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p36-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p36-01-thumb.png",
+      "width": 352,
+      "height": 341,
+      "captionKo": "Kampong Lamunin 마을회관 음식점 천막 붕괴 관련 현장",
+      "sourceCaption": "Kejadian Kem Roboh Gerai Makanan Balai Raya Kg Lamunin, Tutong.",
+      "locationName": "Kampong Lamunin",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          14.88,
+          26.16,
+          418.92,
+          367.32
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image123",
+        "width": 352,
+        "height": 341,
+        "pixelCrop": [
+          0,
+          0,
+          352,
+          341
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "4735461a0e8e46a5ca73f91875fed21b860801bb8bfae635330ac5d22fac93e0",
+      "thumbnailSha256": "4735461a0e8e46a5ca73f91875fed21b860801bb8bfae635330ac5d22fac93e0"
+    },
+    {
+      "id": "NDMC-01-P37-01",
+      "sourceId": "NDMC-01",
+      "page": 37,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p37-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p37-01-thumb.png",
+      "width": 1280,
+      "height": 576,
+      "captionKo": "Kampong Padnunok 도로 정리 후 현장",
+      "sourceCaption": "Kejadian Pokok Tumbang di Jalan Raya Kawasan Kg. Padnunok. Panggilan jam 1310 petang. Jalan raya telah dapat dilalui setelah dibersihkan oleh anggota Bomba dan dipantau oleh anggota Polis.",
+      "locationName": "Kampong Padnunok",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          10.32,
+          140.158,
+          495.24,
+          387.528
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image126",
+        "width": 1536,
+        "height": 691,
+        "pixelCrop": [
+          0,
+          0,
+          1536,
+          691
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "098d61f7940da11ba6d423bf09a30b24917fc0d02c76f5fe379fc87580af1e82",
+      "thumbnailSha256": "ac866a08d88ff09d5a1dd0480f755d31ea1e7ba431fe2d3f281bcf43136a59c4"
+    },
+    {
+      "id": "NDMC-01-P38-01",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p38-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-01-thumb.png",
+      "width": 572,
+      "height": 377,
+      "captionKo": "Bukit Udal 주택 외부의 떨어진 지붕판",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          17.76318,
+          111.96482,
+          223.79682,
+          247.79849
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          16,
+          16,
+          588,
+          393
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "5ee3c318c25171e655d9f626cd9500a87a7b9769d3c8ad9c9509cb0629f562c0",
+      "thumbnailSha256": "d1ea31677b88f3b87d36246c8cc456873666c2941868d1b76423341d28779805"
+    },
+    {
+      "id": "NDMC-01-P38-02",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 2,
+      "src": "assets/disaster-photos/wind/wind-p38-02.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-02-thumb.png",
+      "width": 185,
+      "height": 184,
+      "captionKo": "Bukit Udal 주택 내부에서 본 지붕 손상",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          17.76318,
+          251.40151,
+          84.39993,
+          317.69698
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          16,
+          403,
+          201,
+          587
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "3942578e75eb888c5a693d43078f0dd6507c2cbe413f1ae098cb1b5fd6c9a7a3",
+      "thumbnailSha256": "3942578e75eb888c5a693d43078f0dd6507c2cbe413f1ae098cb1b5fd6c9a7a3"
+    },
+    {
+      "id": "NDMC-01-P38-03",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 3,
+      "src": "assets/disaster-photos/wind/wind-p38-03.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-03-thumb.png",
+      "width": 184,
+      "height": 184,
+      "captionKo": "Bukit Udal 주택 지붕 피해 외부 모습",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          87.64172,
+          251.40151,
+          153.91828,
+          317.69698
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          210,
+          403,
+          394,
+          587
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "db12c24022d030c531593159a2f9c82029abcfa59986dfb77a02a3f20b117138",
+      "thumbnailSha256": "db12c24022d030c531593159a2f9c82029abcfa59986dfb77a02a3f20b117138"
+    },
+    {
+      "id": "NDMC-01-P38-04",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 4,
+      "src": "assets/disaster-photos/wind/wind-p38-04.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-04-thumb.png",
+      "width": 184,
+      "height": 184,
+      "captionKo": "Bukit Udal 주택 지붕과 벽체 주변",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          157.52026,
+          251.40151,
+          223.79682,
+          317.69698
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          404,
+          403,
+          588,
+          587
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "98906f48ea28fbb9eba13f6035eade827911dabeb8dad010626d26a1f517ae2e",
+      "thumbnailSha256": "98906f48ea28fbb9eba13f6035eade827911dabeb8dad010626d26a1f517ae2e"
+    },
+    {
+      "id": "NDMC-01-P38-05",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 5,
+      "src": "assets/disaster-photos/wind/wind-p38-05.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-05-thumb.png",
+      "width": 185,
+      "height": 183,
+      "captionKo": "Bukit Udal 주택 내부 바닥의 잔해",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          17.76318,
+          321.3,
+          84.39993,
+          387.23518
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          16,
+          597,
+          201,
+          780
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "68c435147833779b5072f3755323b3a2a3e8a85cc6aabcff03041bb3c986e42a",
+      "thumbnailSha256": "68c435147833779b5072f3755323b3a2a3e8a85cc6aabcff03041bb3c986e42a"
+    },
+    {
+      "id": "NDMC-01-P38-06",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 6,
+      "src": "assets/disaster-photos/wind/wind-p38-06.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-06-thumb.png",
+      "width": 184,
+      "height": 183,
+      "captionKo": "Bukit Udal 주택 내부 지붕 개구부",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          87.64172,
+          321.3,
+          153.91828,
+          387.23518
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          210,
+          597,
+          394,
+          780
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "a7be55098d39356b9c79fb613da5f8c57901cf396c88630ace5af3a3388fe9d2",
+      "thumbnailSha256": "a7be55098d39356b9c79fb613da5f8c57901cf396c88630ace5af3a3388fe9d2"
+    },
+    {
+      "id": "NDMC-01-P38-07",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 7,
+      "src": "assets/disaster-photos/wind/wind-p38-07.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-07-thumb.png",
+      "width": 184,
+      "height": 183,
+      "captionKo": "Bukit Udal 주택 천장과 지붕 피해",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          157.52026,
+          321.3,
+          223.79682,
+          387.23518
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          404,
+          597,
+          588,
+          780
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "47a8afea8c7b9e79f1b8f3eda4ff39b391d3dc47094011d1d82da6f615afbb57",
+      "thumbnailSha256": "47a8afea8c7b9e79f1b8f3eda4ff39b391d3dc47094011d1d82da6f615afbb57"
+    },
+    {
+      "id": "NDMC-01-P38-08",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 8,
+      "src": "assets/disaster-photos/wind/wind-p38-08.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-08-thumb.png",
+      "width": 572,
+      "height": 184,
+      "captionKo": "Bukit Udal 지붕 위 방수포 설치 작업",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          247.32318,
+          111.96241,
+          453.35682,
+          178.23012
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image130",
+        "width": 604,
+        "height": 797,
+        "pixelCrop": [
+          16,
+          16,
+          588,
+          200
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "885068953ce890e49911fd973e434b258618e4a6a65ef7d4a1f58e07c74d8a14",
+      "thumbnailSha256": "3936cb81580bb6e8f437a2dbb3a775d94f66a44a12092d9d89ce1ecc029d6ae7"
+    },
+    {
+      "id": "NDMC-01-P38-09",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 9,
+      "src": "assets/disaster-photos/wind/wind-p38-09.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-09-thumb.png",
+      "width": 572,
+      "height": 183,
+      "captionKo": "Bukit Udal 방수포를 펼치는 대응 작업",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          247.32318,
+          181.83163,
+          453.35682,
+          247.73919
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image130",
+        "width": 604,
+        "height": 797,
+        "pixelCrop": [
+          16,
+          210,
+          588,
+          393
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "71dccf9bfef2306dd56b10597265775aae3c8e708edc692ca3bfe893b1b9cc6a",
+      "thumbnailSha256": "5bd3db13e241e73cac94fbacd0bf90950a2d1ae179970018808842deb727dfe7"
+    },
+    {
+      "id": "NDMC-01-P38-10",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 10,
+      "src": "assets/disaster-photos/wind/wind-p38-10.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-10-thumb.png",
+      "width": 572,
+      "height": 184,
+      "captionKo": "Bukit Udal 지붕 피해 대응 작업 전경",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          247.32318,
+          251.34069,
+          453.35682,
+          317.6084
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image130",
+        "width": 604,
+        "height": 797,
+        "pixelCrop": [
+          16,
+          403,
+          588,
+          587
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "c9613d3361719b2cfb6ac19564da47546ad31cbb2e7099e8e87c49d11a5a7b61",
+      "thumbnailSha256": "70ac215277718b1dc6aafbc3dcbd74a4ae4cb9eec636a44e6767a868e4a156a6"
+    },
+    {
+      "id": "NDMC-01-P38-11",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 11,
+      "src": "assets/disaster-photos/wind/wind-p38-11.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-11-thumb.png",
+      "width": 572,
+      "height": 184,
+      "captionKo": "Bukit Udal 주택 측면 방수포 설치 현장",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          247.32318,
+          321.20991,
+          453.35682,
+          387.47762
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image130",
+        "width": 604,
+        "height": 797,
+        "pixelCrop": [
+          16,
+          597,
+          588,
+          781
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "6723449fe0e3988c737bcdcfb6ba4404e52e638db313045dad9da471cb761eaa",
+      "thumbnailSha256": "b83827ea27d95278fd3e29e77ff167ede2b19f5995f7c3ada0814f4e492eec59"
+    },
+    {
+      "id": "NDMC-01-P43-01",
+      "sourceId": "NDMC-01",
+      "page": 43,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p43-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p43-01-thumb.png",
+      "width": 575,
+      "height": 798,
+      "captionKo": "Kampong Semabat 도로변 나무 전도 현장",
+      "sourceCaption": "Kejadian Pokok Tumbang Di Jalan Raya Kawasan Kg Semabat, Daerah Temburong.",
+      "locationName": "Kampong Semabat",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          430.32,
+          20.6399,
+          700.32,
+          395.15993
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image143",
+        "width": 575,
+        "height": 798,
+        "pixelCrop": [
+          0,
+          0,
+          575,
+          798
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "676239a11178d80c300216cd03c8246e55897d15b584667eb4dcd5045e6bc7cf",
+      "thumbnailSha256": "c4e59a2aed559337e7c5cb557a5c61598b1fedf587ad873f1448093c194bf298"
+    }
+  ],
+  "excluded": [
+    {
+      "page": 1,
+      "sourceImage": "Image6",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 1,
+      "sourceImage": "Image13",
+      "reason": "표지 배경 하늘 사진. 해당 강풍 현장 사진이라는 근거 없음."
+    },
+    {
+      "page": 2,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 4,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 5,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 6,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 6,
+      "sourceImage": "Image37",
+      "reason": "강우 예보 그래프로 사진이 아님."
+    },
+    {
+      "page": 7,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 7,
+      "sourceImage": "Image40",
+      "reason": "기상 경보 지도·공지로 현장 사진이 아님."
+    },
+    {
+      "page": 8,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 8,
+      "sourceImage": "Image45",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 8,
+      "sourceImage": "Image47",
+      "reason": "기상 경보 지도·공지로 현장 사진이 아님."
+    },
+    {
+      "page": 9,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 9,
+      "sourceImage": "Image50",
+      "reason": "보도자료·전력 공급 공지 화면으로 현장 사진이 아님."
+    },
+    {
+      "page": 10,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 10,
+      "sourceImage": "Image54",
+      "reason": "지역 지도 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 11,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 11,
+      "sourceImage": "Image57",
+      "reason": "지역 지도 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 12,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 13,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 14,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 15,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 16,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 17,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 18,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 19,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 20,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 21,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 22,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 23,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 24,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 25,
+      "sourceImage": "Image86",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 26,
+      "sourceImage": "Image86",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 26,
+      "sourceImage": "Image90",
+      "reason": "지역 지도 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 27,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 28,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 29,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 30,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 31,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 32,
+      "sourceImage": "Image86",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 33,
+      "sourceImage": "Image86",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 33,
+      "sourceImage": "Image112",
+      "reason": "지역 지도 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 34,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 35,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 36,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 37,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 38,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 39,
+      "sourceImage": "Image86",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 40,
+      "sourceImage": "Image86",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 40,
+      "sourceImage": "Image135",
+      "reason": "지역 지도 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 41,
+      "sourceImage": "Image86",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 42,
+      "sourceImage": "Image86",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 42,
+      "sourceImage": "Image140",
+      "reason": "지역 지도 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 43,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 44,
+      "sourceImage": "Image17",
+      "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+    },
+    {
+      "page": 44,
+      "sourceImage": "Image146",
+      "reason": "보도자료·전력 공급 공지 화면으로 현장 사진이 아님."
+    }
+  ]
+}

@@ -1,0 +1,6295 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "builder": "tools/build_disaster_photos.py",
+    "inputs": [
+      {
+        "file": "assets/disaster-history.json",
+        "sha256": "11abbe7e79de664e5276ee6d8ce745e472609f90063920dcab75588a28fdbbed"
+      },
+      {
+        "file": "assets/disaster-photos-wind.json",
+        "sha256": "652bcf6a046d6977078eb68836412235079aa0fa0054ee252c443e5ce5607c0c"
+      },
+      {
+        "file": "assets/disaster-photos-landslide.json",
+        "sha256": "4b19ec9de4455df6d9145eeef7aca444e7392a1eace89e0a3cb1d3d7542b636d"
+      },
+      {
+        "file": "assets/disaster-photos-flood.json",
+        "sha256": "ffa4cc2ab3c900e20f543415a7f0d513fd273cb83f0acebd1b313db420642297"
+      }
+    ],
+    "sources": [
+      {
+        "id": "NDMC-01",
+        "title": "2024년 8월 30일 강풍 상황보고",
+        "src": "assets/ndmc-documents/NDMC-01.pdf",
+        "sha256": "b4abd240531d43f7d60fffe8ded465091800638f55d9edbb7e4d618f22823507",
+        "pages": 44,
+        "photos": 26,
+        "manifest": "assets/disaster-photos-wind.json"
+      },
+      {
+        "id": "NDMC-03",
+        "title": "Belimbing 산사태 장기 사례 회의자료",
+        "src": "assets/ndmc-documents/NDMC-03.pdf",
+        "sha256": "f7ff3457fc4a88fc172da2d0a137d0b72a4a8ba1d8745fa6245192c3845cceca",
+        "pages": 30,
+        "photos": 50,
+        "manifest": "assets/disaster-photos-landslide.json"
+      },
+      {
+        "id": "NDMC-04",
+        "title": "2025년 1~2월 Tutong 홍수 상황보고",
+        "src": "assets/ndmc-documents/NDMC-04.pdf",
+        "sha256": "c599b5b9632f05fe67ff0ad031787212ff551227cf63523ce07ee423e9e1c278",
+        "pages": 33,
+        "photos": 35,
+        "manifest": "assets/disaster-photos-flood.json"
+      }
+    ],
+    "counts": {
+      "photos": 111,
+      "bySource": {
+        "NDMC-01": 26,
+        "NDMC-03": 50,
+        "NDMC-04": 35
+      },
+      "byContext": {
+        "reference": 14,
+        "event": 92,
+        "group": 5
+      },
+      "eventsWithDirectPhotos": 6,
+      "directReportLinks": 0
+    },
+    "coverage": {
+      "NDMC-01": "강풍 현장 사진과 기상 참고 사진. 개별 신고번호 직접 연결 근거 없음.",
+      "NDMC-03": "4회 발생·복구 사진과 장기 사례 참고·후속 회의 사진.",
+      "NDMC-04": "2025년 홍수 현장·대응 사진과 다른 연도·장소 참고 사진을 구분.",
+      "CFE-2022": "연혁 전사 구간 29~31쪽은 텍스트이며, 11개 발생 이력에 직접 연결할 사진 없음.",
+      "NDMC-02": "산불 예방계획 자료는 발생 이력 사진 추출 대상에서 제외."
+    },
+    "limitations": [
+      "사진 수는 재난 발생·신고·피해 수량이 아님.",
+      "발생일·문서 작성일을 촬영일로 채우지 않음. 확인되지 않은 촬영일·장소는 null.",
+      "원본 PDF의 사진 픽셀만 추출·자르기·축소. 생성·복원·좌표 추론 없음.",
+      "문서의 관련 사진 연결은 정확한 피해 좌표나 개별 신고의 사진임을 뜻하지 않음.",
+      "서로 다른 연도 사진, 날짜 충돌, 회차 불명 사진은 참고 관계로 보존."
+    ],
+    "validation": {
+      "passed": true,
+      "sourceHashesChecked": true,
+      "imageHashesChecked": true,
+      "orphanLinks": 0
+    }
+  },
+  "photos": [
+    {
+      "id": "NDMC-01-P09-01",
+      "sourceId": "NDMC-01",
+      "page": 9,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p09-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p09-01-thumb.png",
+      "width": 720,
+      "height": 515,
+      "captionKo": "기상 보도자료에 실린 폭풍 구름 사진",
+      "sourceCaption": "Siaran Akhbar | 30 Ogos 2024",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "2024-08-30 기상 보도자료에 실린 기상상황 참고 사진. 보도자료 날짜는 촬영일이 아니며 현장 피해 사진으로 분류하지 않음. 촬영 위치 미확인. 하단 설명·로고는 사진 영역에서 제외.",
+      "crop": {
+        "bbox": [
+          17.4,
+          5.2799,
+          378.6,
+          304.49795
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image51",
+        "width": 720,
+        "height": 676,
+        "pixelCrop": [
+          0,
+          0,
+          720,
+          515
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "bb8e8063152546a2feef30c62ee5ea44a19ed855255e67707620fce9442c85a5",
+      "thumbnailSha256": "d2ef2c35be5e8f2d40995f58e85d20d84f7d46e916d8099386d7837081f810f2",
+      "sourcePages": [
+        9
+      ]
+    },
+    {
+      "id": "NDMC-01-P27-01",
+      "sourceId": "NDMC-01",
+      "page": 27,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p27-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p27-01-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "Kiulap Mall 맞은편 건물 앞 나무 전도",
+      "sourceCaption": "Kejadian Pokok Tumbang di kawasan Bangunan berhadapan bangunan Kiulap Mall. Jam Panggilan: 1309 tengahari.",
+      "locationName": "Kiulap Mall 맞은편",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          11.4,
+          18.24,
+          471.36,
+          363.12
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image93",
+        "width": 1280,
+        "height": 960,
+        "pixelCrop": [
+          0,
+          0,
+          1280,
+          960
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "15dff589af585b372bb4932585f3eaeae7fa0a0b31418556d5aaadbec1eb7e43",
+      "thumbnailSha256": "b3a5b70650edfacee91c3966cc77c24b857abddcf2437c29570da4cf352f0376",
+      "sourcePages": [
+        27
+      ]
+    },
+    {
+      "id": "NDMC-01-P28-01",
+      "sourceId": "NDMC-01",
+      "page": 28,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p28-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p28-01-thumb.png",
+      "width": 801,
+      "height": 1069,
+      "captionKo": "Jalan Gadong 도로의 강풍 영향 현장",
+      "sourceCaption": "Kejadian Pokok Tumbang di Jalan Raya Kawasan Jalan Gadong.",
+      "locationName": "Jalan Gadong",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          15.0,
+          13.3199,
+          303.72,
+          398.2799
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image96",
+        "width": 801,
+        "height": 1069,
+        "pixelCrop": [
+          0,
+          0,
+          801,
+          1069
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "b27851cb735ec78d05da70500129c56736cfad5e4052fb174fa118204b46cbb7",
+      "thumbnailSha256": "41107086cdf6d9b43f741d6cf0c23289213f873254d480ecef72b79443de16a9",
+      "sourcePages": [
+        28
+      ]
+    },
+    {
+      "id": "NDMC-01-P29-01",
+      "sourceId": "NDMC-01",
+      "page": 29,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p29-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p29-01-thumb.png",
+      "width": 1280,
+      "height": 600,
+      "captionKo": "Kampong Wasan 도로의 나무 전도 현장",
+      "sourceCaption": "Kejadian Pokok Tumbang di Jalan Raya Kawasan Kg Wasan.",
+      "locationName": "Kampong Wasan",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          40.32,
+          102.1199,
+          679.68,
+          401.7599
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image99",
+        "width": 1536,
+        "height": 720,
+        "pixelCrop": [
+          0,
+          0,
+          1536,
+          720
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "087815c288025a98392f9bb027571f2908d91c9198bb140609752fb2564bdca6",
+      "thumbnailSha256": "38f34d30818e85f74975c35f6d1737a04b41d0b8efb7d7d582ec90106e988691",
+      "sourcePages": [
+        29
+      ]
+    },
+    {
+      "id": "NDMC-01-P30-01",
+      "sourceId": "NDMC-01",
+      "page": 30,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p30-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p30-01-thumb.png",
+      "width": 352,
+      "height": 586,
+      "captionKo": "Kampong Menglait 공동주택 유리창 피해 관련 사진",
+      "sourceCaption": "Kejadian Jendela Kaca Pecah di Bangunan Flat Kg Menglait.",
+      "locationName": "Kampong Menglait",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          15.48,
+          8.76,
+          246.96,
+          394.2
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image102",
+        "width": 352,
+        "height": 586,
+        "pixelCrop": [
+          0,
+          0,
+          352,
+          586
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "0161ca2e29cdca7dd4ca90dd5a465066cdf8b3db88e6104923ea43ebcc9a8f87",
+      "thumbnailSha256": "1f49351c52c2e8d9b90d687cf95fd885c876bff4f35c7fa667e451f274befd00",
+      "sourcePages": [
+        30
+      ]
+    },
+    {
+      "id": "NDMC-01-P31-01",
+      "sourceId": "NDMC-01",
+      "page": 31,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p31-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p31-01-thumb.png",
+      "width": 1280,
+      "height": 368,
+      "captionKo": "Kg Ayer 지붕 피해·방수포 설치 관련 현장",
+      "sourceCaption": "Kejadian Atap Terbang di Kg Ayer. Pihak Bomba telah dan sedang mengambil tindakan untuk menutup kawasan terjejas dengan canvas. Sebuah jeti di Kg Pandai Besi telahpun roboh.",
+      "locationName": "Kampong Ayer",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 해당 페이지는 여러 수상 주택과 부두 피해를 함께 설명하므로 개별 사진의 주택·소유자·피해 신고를 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          11.4,
+          7.68,
+          414.6,
+          166.45
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image107",
+        "width": 1536,
+        "height": 441,
+        "pixelCrop": [
+          0,
+          0,
+          1536,
+          441
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "e1008c69610aad57a82ff9a0a7589a7f7d13dda62aef6b23c096303e0e17f91a",
+      "thumbnailSha256": "2f0810966380ff0535af7d2732573ab4dc3bb097caafcd2bf523354990532b02",
+      "sourcePages": [
+        31
+      ]
+    },
+    {
+      "id": "NDMC-01-P31-02",
+      "sourceId": "NDMC-01",
+      "page": 31,
+      "index": 2,
+      "src": "assets/disaster-photos/wind/wind-p31-02.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p31-02-thumb.png",
+      "width": 594,
+      "height": 662,
+      "captionKo": "Kg Ayer 수상 주택 주변 강풍 피해 관련 현장",
+      "sourceCaption": "Kejadian Atap Terbang di Kg Ayer. Pihak Bomba telah dan sedang mengambil tindakan untuk menutup kawasan terjejas dengan canvas. Sebuah jeti di Kg Pandai Besi telahpun roboh.",
+      "locationName": "Kampong Ayer",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 해당 페이지는 여러 수상 주택과 부두 피해를 함께 설명하므로 개별 사진의 주택·소유자·피해 신고를 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          11.4,
+          166.56662,
+          225.6,
+          404.99994
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image106",
+        "width": 594,
+        "height": 701,
+        "pixelCrop": [
+          0,
+          39,
+          594,
+          701
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "b8ba0b613692c10a3e84801e3007600d3c20010e8d5806624707c21d4665bb97",
+      "thumbnailSha256": "c9c1d40a7c1c7581e94cdbb350e76065ad9f7b332fc944acffde9c3987b0e659",
+      "sourcePages": [
+        31
+      ]
+    },
+    {
+      "id": "NDMC-01-P31-03",
+      "sourceId": "NDMC-01",
+      "page": 31,
+      "index": 3,
+      "src": "assets/disaster-photos/wind/wind-p31-03.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p31-03-thumb.png",
+      "width": 540,
+      "height": 682,
+      "captionKo": "Kg Ayer 수상 구조물 주변 강풍 피해 관련 현장",
+      "sourceCaption": "Kejadian Atap Terbang di Kg Ayer. Pihak Bomba telah dan sedang mengambil tindakan untuk menutup kawasan terjejas dengan canvas. Sebuah jeti di Kg Pandai Besi telahpun roboh.",
+      "locationName": "Kampong Ayer",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 해당 페이지는 여러 수상 주택과 부두 피해를 함께 설명하므로 개별 사진의 주택·소유자·피해 신고를 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          225.6,
+          166.50778,
+          414.6,
+          404.99997
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image105",
+        "width": 540,
+        "height": 722,
+        "pixelCrop": [
+          0,
+          40,
+          540,
+          722
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "175036a2d3ef74a02d03eb4d65f2760e09da9ce803ff2bbabaae4a6b594cdb9c",
+      "thumbnailSha256": "55361923c8b7aaebee791be7487ddc98745aeb18a407570785c26799399e986c",
+      "sourcePages": [
+        31
+      ]
+    },
+    {
+      "id": "NDMC-01-P34-01",
+      "sourceId": "NDMC-01",
+      "page": 34,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p34-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p34-01-thumb.png",
+      "width": 720,
+      "height": 1260,
+      "captionKo": "Kampong Tanjong Maya 주택 지붕 피해 관련 현장",
+      "sourceCaption": "Kejadian Atap terbang Rumah di Kampong Tanjong Maya. Rumah Berdekatan Kawasan Sekolah Menengah Tanjong Maya.",
+      "locationName": "Kampong Tanjong Maya",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          26.16,
+          6.1199,
+          253.92,
+          404.79177
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image115",
+        "width": 720,
+        "height": 1280,
+        "pixelCrop": [
+          0,
+          0,
+          720,
+          1260
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "b9767eedc64009f902cb8843b8e6ed31db3a7896229b810fc98e083d9a06460a",
+      "thumbnailSha256": "c184f69fbb2712603fffad614886f9a6e4fe09397d9378b23224fd82c34cb219",
+      "sourcePages": [
+        34
+      ]
+    },
+    {
+      "id": "NDMC-01-P35-01",
+      "sourceId": "NDMC-01",
+      "page": 35,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p35-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p35-01-thumb.png",
+      "width": 807,
+      "height": 580,
+      "captionKo": "Penanjong·Tanah Burok 도로를 가로막은 나무",
+      "sourceCaption": "Kejadian Pokok Tumbang di Jalan Raya Kg Tanah Burok, Penanjong, Tutong. Jam Panggilan: 1252 tengahari.",
+      "locationName": "Penanjong · Jalan Tanah Burok",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          0.0,
+          0.0,
+          290.64,
+          209.16
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image119",
+        "width": 807,
+        "height": 580,
+        "pixelCrop": [
+          0,
+          0,
+          807,
+          580
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "a8f39847f06701023eb86f0a5bacee4d73a36ed7050c49e2691a35a59f422d68",
+      "thumbnailSha256": "6ce1ae6f5d504b18f578f50b48955094d36f41fe5db0d8ef826217ccef987526",
+      "sourcePages": [
+        35
+      ]
+    },
+    {
+      "id": "NDMC-01-P35-02",
+      "sourceId": "NDMC-01",
+      "page": 35,
+      "index": 2,
+      "src": "assets/disaster-photos/wind/wind-p35-02.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p35-02-thumb.png",
+      "width": 807,
+      "height": 543,
+      "captionKo": "Penanjong·Tanah Burok 도로 옆 나무 전도 현장",
+      "sourceCaption": "Kejadian Pokok Tumbang di Jalan Raya Kg Tanah Burok, Penanjong, Tutong. Jam Panggilan: 1252 tengahari.",
+      "locationName": "Penanjong · Jalan Tanah Burok",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          0.0,
+          209.16387,
+          290.64,
+          404.6906
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image118",
+        "width": 807,
+        "height": 581,
+        "pixelCrop": [
+          0,
+          37,
+          807,
+          580
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "631cf340155cd6aacada56c6a14c1b8998836026c9b12addfae0f7e8b2c41be6",
+      "thumbnailSha256": "3489b9ec2a114b01261b58e061aa1935caefe671cbd1128ddfbda534a6dfab54",
+      "sourcePages": [
+        35
+      ]
+    },
+    {
+      "id": "NDMC-01-P35-03",
+      "sourceId": "NDMC-01",
+      "page": 35,
+      "index": 3,
+      "src": "assets/disaster-photos/wind/wind-p35-03.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p35-03-thumb.png",
+      "width": 1280,
+      "height": 573,
+      "captionKo": "Penanjong·Tanah Burok 도로의 나무와 잔해",
+      "sourceCaption": "Kejadian Pokok Tumbang di Jalan Raya Kg Tanah Burok, Penanjong, Tutong. Jam Panggilan: 1252 tengahari.",
+      "locationName": "Penanjong · Jalan Tanah Burok",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          290.64,
+          215.15773,
+          714.12,
+          404.75542
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image120",
+        "width": 1536,
+        "height": 692,
+        "pixelCrop": [
+          0,
+          0,
+          1536,
+          688
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "6abebdfe3c0977f265ea62f9122e156d086ffef8fa57279cf358f423e2ab051c",
+      "thumbnailSha256": "5579b4cb90960e73c4d5cded159da49506f3bc9b795796f7c6930db8573413a7",
+      "sourcePages": [
+        35
+      ]
+    },
+    {
+      "id": "NDMC-01-P36-01",
+      "sourceId": "NDMC-01",
+      "page": 36,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p36-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p36-01-thumb.png",
+      "width": 352,
+      "height": 341,
+      "captionKo": "Kampong Lamunin 마을회관 음식점 천막 붕괴 관련 현장",
+      "sourceCaption": "Kejadian Kem Roboh Gerai Makanan Balai Raya Kg Lamunin, Tutong.",
+      "locationName": "Kampong Lamunin",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          14.88,
+          26.16,
+          418.92,
+          367.32
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image123",
+        "width": 352,
+        "height": 341,
+        "pixelCrop": [
+          0,
+          0,
+          352,
+          341
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "4735461a0e8e46a5ca73f91875fed21b860801bb8bfae635330ac5d22fac93e0",
+      "thumbnailSha256": "4735461a0e8e46a5ca73f91875fed21b860801bb8bfae635330ac5d22fac93e0",
+      "sourcePages": [
+        36
+      ]
+    },
+    {
+      "id": "NDMC-01-P37-01",
+      "sourceId": "NDMC-01",
+      "page": 37,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p37-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p37-01-thumb.png",
+      "width": 1280,
+      "height": 576,
+      "captionKo": "Kampong Padnunok 도로 정리 후 현장",
+      "sourceCaption": "Kejadian Pokok Tumbang di Jalan Raya Kawasan Kg. Padnunok. Panggilan jam 1310 petang. Jalan raya telah dapat dilalui setelah dibersihkan oleh anggota Bomba dan dipantau oleh anggota Polis.",
+      "locationName": "Kampong Padnunok",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          10.32,
+          140.158,
+          495.24,
+          387.528
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image126",
+        "width": 1536,
+        "height": 691,
+        "pixelCrop": [
+          0,
+          0,
+          1536,
+          691
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "098d61f7940da11ba6d423bf09a30b24917fc0d02c76f5fe379fc87580af1e82",
+      "thumbnailSha256": "ac866a08d88ff09d5a1dd0480f755d31ea1e7ba431fe2d3f281bcf43136a59c4",
+      "sourcePages": [
+        37
+      ]
+    },
+    {
+      "id": "NDMC-01-P38-01",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p38-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-01-thumb.png",
+      "width": 572,
+      "height": 377,
+      "captionKo": "Bukit Udal 주택 외부의 떨어진 지붕판",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          17.76318,
+          111.96482,
+          223.79682,
+          247.79849
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          16,
+          16,
+          588,
+          393
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "5ee3c318c25171e655d9f626cd9500a87a7b9769d3c8ad9c9509cb0629f562c0",
+      "thumbnailSha256": "d1ea31677b88f3b87d36246c8cc456873666c2941868d1b76423341d28779805",
+      "sourcePages": [
+        38
+      ]
+    },
+    {
+      "id": "NDMC-01-P38-02",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 2,
+      "src": "assets/disaster-photos/wind/wind-p38-02.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-02-thumb.png",
+      "width": 185,
+      "height": 184,
+      "captionKo": "Bukit Udal 주택 내부에서 본 지붕 손상",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          17.76318,
+          251.40151,
+          84.39993,
+          317.69698
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          16,
+          403,
+          201,
+          587
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "3942578e75eb888c5a693d43078f0dd6507c2cbe413f1ae098cb1b5fd6c9a7a3",
+      "thumbnailSha256": "3942578e75eb888c5a693d43078f0dd6507c2cbe413f1ae098cb1b5fd6c9a7a3",
+      "sourcePages": [
+        38
+      ]
+    },
+    {
+      "id": "NDMC-01-P38-03",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 3,
+      "src": "assets/disaster-photos/wind/wind-p38-03.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-03-thumb.png",
+      "width": 184,
+      "height": 184,
+      "captionKo": "Bukit Udal 주택 지붕 피해 외부 모습",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          87.64172,
+          251.40151,
+          153.91828,
+          317.69698
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          210,
+          403,
+          394,
+          587
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "db12c24022d030c531593159a2f9c82029abcfa59986dfb77a02a3f20b117138",
+      "thumbnailSha256": "db12c24022d030c531593159a2f9c82029abcfa59986dfb77a02a3f20b117138",
+      "sourcePages": [
+        38
+      ]
+    },
+    {
+      "id": "NDMC-01-P38-04",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 4,
+      "src": "assets/disaster-photos/wind/wind-p38-04.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-04-thumb.png",
+      "width": 184,
+      "height": 184,
+      "captionKo": "Bukit Udal 주택 지붕과 벽체 주변",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          157.52026,
+          251.40151,
+          223.79682,
+          317.69698
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          404,
+          403,
+          588,
+          587
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "98906f48ea28fbb9eba13f6035eade827911dabeb8dad010626d26a1f517ae2e",
+      "thumbnailSha256": "98906f48ea28fbb9eba13f6035eade827911dabeb8dad010626d26a1f517ae2e",
+      "sourcePages": [
+        38
+      ]
+    },
+    {
+      "id": "NDMC-01-P38-05",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 5,
+      "src": "assets/disaster-photos/wind/wind-p38-05.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-05-thumb.png",
+      "width": 185,
+      "height": 183,
+      "captionKo": "Bukit Udal 주택 내부 바닥의 잔해",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          17.76318,
+          321.3,
+          84.39993,
+          387.23518
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          16,
+          597,
+          201,
+          780
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "68c435147833779b5072f3755323b3a2a3e8a85cc6aabcff03041bb3c986e42a",
+      "thumbnailSha256": "68c435147833779b5072f3755323b3a2a3e8a85cc6aabcff03041bb3c986e42a",
+      "sourcePages": [
+        38
+      ]
+    },
+    {
+      "id": "NDMC-01-P38-06",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 6,
+      "src": "assets/disaster-photos/wind/wind-p38-06.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-06-thumb.png",
+      "width": 184,
+      "height": 183,
+      "captionKo": "Bukit Udal 주택 내부 지붕 개구부",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          87.64172,
+          321.3,
+          153.91828,
+          387.23518
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          210,
+          597,
+          394,
+          780
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "a7be55098d39356b9c79fb613da5f8c57901cf396c88630ace5af3a3388fe9d2",
+      "thumbnailSha256": "a7be55098d39356b9c79fb613da5f8c57901cf396c88630ace5af3a3388fe9d2",
+      "sourcePages": [
+        38
+      ]
+    },
+    {
+      "id": "NDMC-01-P38-07",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 7,
+      "src": "assets/disaster-photos/wind/wind-p38-07.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-07-thumb.png",
+      "width": 184,
+      "height": 183,
+      "captionKo": "Bukit Udal 주택 천장과 지붕 피해",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          157.52026,
+          321.3,
+          223.79682,
+          387.23518
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image129",
+        "width": 604,
+        "height": 796,
+        "pixelCrop": [
+          404,
+          597,
+          588,
+          780
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "47a8afea8c7b9e79f1b8f3eda4ff39b391d3dc47094011d1d82da6f615afbb57",
+      "thumbnailSha256": "47a8afea8c7b9e79f1b8f3eda4ff39b391d3dc47094011d1d82da6f615afbb57",
+      "sourcePages": [
+        38
+      ]
+    },
+    {
+      "id": "NDMC-01-P38-08",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 8,
+      "src": "assets/disaster-photos/wind/wind-p38-08.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-08-thumb.png",
+      "width": 572,
+      "height": 184,
+      "captionKo": "Bukit Udal 지붕 위 방수포 설치 작업",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          247.32318,
+          111.96241,
+          453.35682,
+          178.23012
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image130",
+        "width": 604,
+        "height": 797,
+        "pixelCrop": [
+          16,
+          16,
+          588,
+          200
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "885068953ce890e49911fd973e434b258618e4a6a65ef7d4a1f58e07c74d8a14",
+      "thumbnailSha256": "3936cb81580bb6e8f437a2dbb3a775d94f66a44a12092d9d89ce1ecc029d6ae7",
+      "sourcePages": [
+        38
+      ]
+    },
+    {
+      "id": "NDMC-01-P38-09",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 9,
+      "src": "assets/disaster-photos/wind/wind-p38-09.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-09-thumb.png",
+      "width": 572,
+      "height": 183,
+      "captionKo": "Bukit Udal 방수포를 펼치는 대응 작업",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          247.32318,
+          181.83163,
+          453.35682,
+          247.73919
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image130",
+        "width": 604,
+        "height": 797,
+        "pixelCrop": [
+          16,
+          210,
+          588,
+          393
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "71dccf9bfef2306dd56b10597265775aae3c8e708edc692ca3bfe893b1b9cc6a",
+      "thumbnailSha256": "5bd3db13e241e73cac94fbacd0bf90950a2d1ae179970018808842deb727dfe7",
+      "sourcePages": [
+        38
+      ]
+    },
+    {
+      "id": "NDMC-01-P38-10",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 10,
+      "src": "assets/disaster-photos/wind/wind-p38-10.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-10-thumb.png",
+      "width": 572,
+      "height": 184,
+      "captionKo": "Bukit Udal 지붕 피해 대응 작업 전경",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          247.32318,
+          251.34069,
+          453.35682,
+          317.6084
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image130",
+        "width": 604,
+        "height": 797,
+        "pixelCrop": [
+          16,
+          403,
+          588,
+          587
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "c9613d3361719b2cfb6ac19564da47546ad31cbb2e7099e8e87c49d11a5a7b61",
+      "thumbnailSha256": "70ac215277718b1dc6aafbc3dcbd74a4ae4cb9eec636a44e6767a868e4a156a6",
+      "sourcePages": [
+        38
+      ]
+    },
+    {
+      "id": "NDMC-01-P38-11",
+      "sourceId": "NDMC-01",
+      "page": 38,
+      "index": 11,
+      "src": "assets/disaster-photos/wind/wind-p38-11.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p38-11-thumb.png",
+      "width": 572,
+      "height": 184,
+      "captionKo": "Bukit Udal 주택 측면 방수포 설치 현장",
+      "sourceCaption": "Kejadian Atap Terbang, Kg. Bukit Udal. Terjejas atap terbang bahagian dapur. Pemasangan Kanvas oleh pihak Bomba dan Penyelamat.",
+      "locationName": "Kampong Bukit Udal",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음. 원문 콜라주에서 개별 사진 구역만 분리했으며 사진 밖의 주민명·상세주소는 제외.",
+      "crop": {
+        "bbox": [
+          247.32318,
+          321.20991,
+          453.35682,
+          387.47762
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image130",
+        "width": 604,
+        "height": 797,
+        "pixelCrop": [
+          16,
+          597,
+          588,
+          781
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "6723449fe0e3988c737bcdcfb6ba4404e52e638db313045dad9da471cb761eaa",
+      "thumbnailSha256": "b83827ea27d95278fd3e29e77ff167ede2b19f5995f7c3ada0814f4e492eec59",
+      "sourcePages": [
+        38
+      ]
+    },
+    {
+      "id": "NDMC-01-P43-01",
+      "sourceId": "NDMC-01",
+      "page": 43,
+      "index": 1,
+      "src": "assets/disaster-photos/wind/wind-p43-01.png",
+      "thumbnailSrc": "assets/disaster-photos/wind/wind-p43-01-thumb.png",
+      "width": 575,
+      "height": 798,
+      "captionKo": "Kampong Semabat 도로변 나무 전도 현장",
+      "sourceCaption": "Kejadian Pokok Tumbang Di Jalan Raya Kawasan Kg Semabat, Daerah Temburong.",
+      "locationName": "Kampong Semabat",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-WIND-20240830"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 사진 페이지의 캡션으로 강풍 상위 이력에 연결. 개별 신고번호 직접 표기가 없어 특정 신고에 연결하지 않음. 촬영일은 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          430.32,
+          20.6399,
+          700.32,
+          395.15993
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "sourceImage": {
+        "name": "Image143",
+        "width": 575,
+        "height": 798,
+        "pixelCrop": [
+          0,
+          0,
+          575,
+          798
+        ]
+      },
+      "extractionMethod": "native_pdf_image_crop",
+      "sha256": "676239a11178d80c300216cd03c8246e55897d15b584667eb4dcd5045e6bc7cf",
+      "thumbnailSha256": "c4e59a2aed559337e7c5cb557a5c61598b1fedf587ad873f1448093c194bf298",
+      "sourcePages": [
+        43
+      ]
+    },
+    {
+      "id": "NDMC-03-P08-01",
+      "sourceId": "NDMC-03",
+      "page": 8,
+      "index": 1,
+      "sourcePages": [
+        8
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P08-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P08-01-thumb.png",
+      "width": 544,
+      "height": 444,
+      "captionKo": "첫 산사태 발생 당시 현장",
+      "sourceCaption": "Ogos 2020 - Kejadian Pertama Tanah Susur dilaporkan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "발생 월을 명시한 사진 구간. 촬영 일자는 없음. 원문 문맥 날짜 2020-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          36.1929,
+          67.2906,
+          231.9843,
+          227.2718
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 108,
+        "rasterPixelBox": [
+          0,
+          0,
+          544,
+          444
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "9e60b0742eb31a7b7e36d78092db49b2bae3bb62a658c83aea22d2f0c4d5faf8",
+      "thumbnailSha256": "1a5651c9cc74e59a9cd7a097b3fd19926861d11e63a8bf8c36a551da1f03080c"
+    },
+    {
+      "id": "NDMC-03-P08-02",
+      "sourceId": "NDMC-03",
+      "page": 8,
+      "index": 2,
+      "sourcePages": [
+        8
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P08-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P08-02-thumb.png",
+      "width": 593,
+      "height": 382,
+      "captionKo": "첫 산사태 발생 당시 현장",
+      "sourceCaption": "Ogos 2020 - Kejadian Pertama Tanah Susur dilaporkan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "발생 월을 명시한 사진 구간. 촬영 일자는 없음. 원문 문맥 날짜 2020-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          238.297,
+          78.5141,
+          451.6156,
+          216.0611
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 107,
+        "rasterPixelBox": [
+          0,
+          0,
+          593,
+          382
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "3535ef86c9770ee640ab9ef2652804701f215ea5859ea16f3ad915370205d879",
+      "thumbnailSha256": "2dffd39bc7d0d1290fea7d627ef023691ed532afecaa7aeef3af95d5a936aa8b"
+    },
+    {
+      "id": "NDMC-03-P08-03",
+      "sourceId": "NDMC-03",
+      "page": 8,
+      "index": 3,
+      "sourcePages": [
+        8
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P08-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P08-03-thumb.png",
+      "width": 510,
+      "height": 382,
+      "captionKo": "첫 산사태 관련 현장·정리 작업",
+      "sourceCaption": "Ogos 2020 - Kejadian Pertama Tanah Susur dilaporkan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "발생 월을 명시한 사진 구간. 촬영 일자는 없음. 원문 문맥 날짜 2020-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          461.2124,
+          78.5141,
+          644.6084,
+          216.0611
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 109,
+        "rasterPixelBox": [
+          0,
+          0,
+          510,
+          382
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "069acc905810ce6a04601226ff04997ff08829ae20cee68a2a7e723c52961899",
+      "thumbnailSha256": "9ac78d1fb8424d22c9ead6ee12b42c952aea0c3aba39336fd72472d5d42a9fff"
+    },
+    {
+      "id": "NDMC-03-P09-01",
+      "sourceId": "NDMC-03",
+      "page": 9,
+      "index": 1,
+      "sourcePages": [
+        9
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P09-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P09-01-thumb.png",
+      "width": 574,
+      "height": 431,
+      "captionKo": "2020년 9월 산사태 잔해 정리",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada September 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-09",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "같은 사진의 반복 수록은 sourcePages에 보존. 작업 월은 캡션 근거. 원문 문맥 날짜 2020-09는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          8.1576,
+          69.6509,
+          214.62,
+          224.4977
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 121,
+        "rasterPixelBox": [
+          0,
+          0,
+          574,
+          431
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "36c605c5880e1a4618785fd34aab5b655f154a536917e08b99663d975b3679ca",
+      "thumbnailSha256": "eade35b24a322dda37a4dd798a334067effc4cef1143a4b9986e03a41491ccfe"
+    },
+    {
+      "id": "NDMC-03-P09-02",
+      "sourceId": "NDMC-03",
+      "page": 9,
+      "index": 2,
+      "sourcePages": [
+        9
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P09-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P09-02-thumb.png",
+      "width": 592,
+      "height": 431,
+      "captionKo": "2020년 9월 산사태 잔해 정리",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada September 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-09",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "같은 사진의 반복 수록은 sourcePages에 보존. 작업 월은 캡션 근거. 원문 문맥 날짜 2020-09는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          8.6181,
+          237.6516,
+          221.7081,
+          392.498
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 122,
+        "rasterPixelBox": [
+          0,
+          0,
+          592,
+          431
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "85003b2bc6983f87c97f2899606e7f461b27b1702621961d241c43aee5497926",
+      "thumbnailSha256": "810feb6e475a1728b8157c793ad978cac5651f14095a2f40036f55c4da9dbe16"
+    },
+    {
+      "id": "NDMC-03-P09-03",
+      "sourceId": "NDMC-03",
+      "page": 9,
+      "index": 3,
+      "sourcePages": [
+        8,
+        9
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P09-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P09-03-thumb.png",
+      "width": 592,
+      "height": 431,
+      "captionKo": "2020년 9월 산사태 잔해 정리",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada September 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-09",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "같은 사진의 반복 수록은 sourcePages에 보존. 작업 월은 캡션 근거. 원문 문맥 날짜 2020-09는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          230.62,
+          68.33,
+          443.7,
+          223.17
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 110,
+        "rasterPixelBox": [
+          0,
+          0,
+          592,
+          431
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "537f06c26b6cf4b49bcc4c800c73a5b49ef10cf82e80164b36879c9b6ad2b47a",
+      "thumbnailSha256": "98963147f66887fdb2aafb47de4c62110e8fef63e9faed57c7829e33f371b99d"
+    },
+    {
+      "id": "NDMC-03-P09-04",
+      "sourceId": "NDMC-03",
+      "page": 9,
+      "index": 4,
+      "sourcePages": [
+        9
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P09-04.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P09-04-thumb.png",
+      "width": 633,
+      "height": 430,
+      "captionKo": "2020년 9월 산사태 잔해 정리",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada September 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-09",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "같은 사진의 반복 수록은 sourcePages에 보존. 작업 월은 캡션 근거. 원문 문맥 날짜 2020-09는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          460.5005,
+          68.3279,
+          688.7547,
+          223.1747
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 123,
+        "rasterPixelBox": [
+          0,
+          0,
+          633,
+          430
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "e775898db18feec6bdec1d509b6913cdf7a43256a5913d54fdd1e0133bee7b0b",
+      "thumbnailSha256": "1216fc96a921e33fddba3b9b347dd154c5436a1bec538f39892e98a60d4e1531"
+    },
+    {
+      "id": "NDMC-03-P09-05",
+      "sourceId": "NDMC-03",
+      "page": 9,
+      "index": 5,
+      "sourcePages": [
+        8,
+        9
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P09-05.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P09-05-thumb.png",
+      "width": 633,
+      "height": 431,
+      "captionKo": "2020년 9월 산사태 잔해 정리",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada September 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-09",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "같은 사진의 반복 수록은 sourcePages에 보존. 작업 월은 캡션 근거. 원문 문맥 날짜 2020-09는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          218.9821,
+          237.6516,
+          447.2383,
+          392.7953
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 111,
+        "rasterPixelBox": [
+          0,
+          0,
+          633,
+          431
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "4efce7784971feb19260e39dfec52deeb2bc528cbc497860c3d79d954be27486",
+      "thumbnailSha256": "66676bdd808ff00f09823deb77016a93688de99ff33c6e6af023b6bfc9ba73cd"
+    },
+    {
+      "id": "NDMC-03-P10-01",
+      "sourceId": "NDMC-03",
+      "page": 10,
+      "index": 1,
+      "sourcePages": [
+        10
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P10-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P10-01-thumb.png",
+      "width": 565,
+      "height": 424,
+      "captionKo": "2020년 10월 후속 정리 현장",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada Oktober 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-10",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2020-10는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          12.9905,
+          15.5376,
+          216.0849,
+          167.8584
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 137,
+        "rasterPixelBox": [
+          0,
+          0,
+          565,
+          424
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "8739d2e049f94bd5eec8c004f549e4cc6b936b04fec86046dc0d19bd7d5d55b9",
+      "thumbnailSha256": "9dc458129c77e85f4aeb08ad22c23fd578c16a42e3293e38cc6e1ddd6021ec11"
+    },
+    {
+      "id": "NDMC-03-P10-02",
+      "sourceId": "NDMC-03",
+      "page": 10,
+      "index": 2,
+      "sourcePages": [
+        10
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P10-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P10-02-thumb.png",
+      "width": 565,
+      "height": 424,
+      "captionKo": "2020년 10월 후속 정리 현장",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada Oktober 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-10",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2020-10는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          243.8916,
+          15.5376,
+          446.986,
+          167.8584
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 133,
+        "rasterPixelBox": [
+          0,
+          0,
+          565,
+          424
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "b870261ba6d9780904200fd83acf4cb3f8652aa14bd64918528954977d15cd5e",
+      "thumbnailSha256": "538504e24431ab147af117d83d78ba930054af528362383328b0c488ad4f1798"
+    },
+    {
+      "id": "NDMC-03-P10-03",
+      "sourceId": "NDMC-03",
+      "page": 10,
+      "index": 3,
+      "sourcePages": [
+        10
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P10-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P10-03-thumb.png",
+      "width": 565,
+      "height": 424,
+      "captionKo": "2020년 10월 후속 정리 현장",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada Oktober 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-10",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2020-10는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          476.1085,
+          15.5376,
+          679.2029,
+          167.8584
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 134,
+        "rasterPixelBox": [
+          0,
+          0,
+          565,
+          424
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "d7fd1984ea64f9adf87b846121960c199b9144b6cbe03aed883909303971be9b",
+      "thumbnailSha256": "bf3d1d534428f1adeaf54cf29591ac5aeb3c173a1aab201812e51e1f3a05dada"
+    },
+    {
+      "id": "NDMC-03-P10-04",
+      "sourceId": "NDMC-03",
+      "page": 10,
+      "index": 4,
+      "sourcePages": [
+        10
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P10-04.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P10-04-thumb.png",
+      "width": 598,
+      "height": 448,
+      "captionKo": "2020년 10월 후속 정리 현장",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada Oktober 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-10",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2020-10는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          108.5943,
+          189.2549,
+          323.5755,
+          350.4909
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 136,
+        "rasterPixelBox": [
+          0,
+          0,
+          598,
+          448
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "bcb425f920f9672bc44198660c1af007ea036e4100657542297ffe8ea60d5274",
+      "thumbnailSha256": "9d4e238209a3737c0aa1de0439d10066f6b6df70cc60363049f7f1dad7d2b298"
+    },
+    {
+      "id": "NDMC-03-P10-05",
+      "sourceId": "NDMC-03",
+      "page": 10,
+      "index": 5,
+      "sourcePages": [
+        10
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P10-05.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P10-05-thumb.png",
+      "width": 598,
+      "height": 448,
+      "captionKo": "2020년 10월 후속 정리 현장",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada Oktober 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-10",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2020-10는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          362.6744,
+          189.2549,
+          577.6556,
+          350.4909
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 135,
+        "rasterPixelBox": [
+          0,
+          0,
+          598,
+          448
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "460b0fe1ac4278ee7557ee0f6d3c86091106c2185ec7cb45b1ef1729190aaeac",
+      "thumbnailSha256": "f70a82fca96fa7db1bef53a1c99d8d96976ed5eb239215f7b2cd01c5f5ff7251"
+    },
+    {
+      "id": "NDMC-03-P11-01",
+      "sourceId": "NDMC-03",
+      "page": 11,
+      "index": 1,
+      "sourcePages": [
+        11
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P11-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P11-01-thumb.png",
+      "width": 564,
+      "height": 423,
+      "captionKo": "2021년 1월 옹벽 설치 후 현장",
+      "sourceCaption": "Kerja-kerja pemasangan dinding penahan konkrit. Gambar diambil pada Januari 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2021-01",
+      "datePrecision": "month",
+      "captionDate": "2021-01",
+      "captionDatePrecision": "month",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "하나의 합성 배열로 수록된 원본 네 사진을 각각 분리. 새 이미지를 합성하지 않음.",
+      "crop": {
+        "bbox": [
+          46.86,
+          71.09,
+          253.7,
+          226.1
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 147,
+        "rasterPixelBox": [
+          0,
+          0,
+          564,
+          423
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "4bd699b1c99906d44cfe1558ae4a259c1be6378f01065a6060e4dc464b4c6257",
+      "thumbnailSha256": "7eddb231193b8e9592345b5f6985a820b9ee466ace6fee369007ea5754b8c242"
+    },
+    {
+      "id": "NDMC-03-P11-02",
+      "sourceId": "NDMC-03",
+      "page": 11,
+      "index": 2,
+      "sourcePages": [
+        11
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P11-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P11-02-thumb.png",
+      "width": 560,
+      "height": 423,
+      "captionKo": "2021년 1월 옹벽 설치 후 현장",
+      "sourceCaption": "Kerja-kerja pemasangan dinding penahan konkrit. Gambar diambil pada Januari 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2021-01",
+      "datePrecision": "month",
+      "captionDate": "2021-01",
+      "captionDatePrecision": "month",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "하나의 합성 배열로 수록된 원본 네 사진을 각각 분리. 새 이미지를 합성하지 않음.",
+      "crop": {
+        "bbox": [
+          271.2,
+          71.09,
+          476.56,
+          226.1
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 147,
+        "rasterPixelBox": [
+          612,
+          0,
+          1172,
+          423
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "f4c0fee14497e022bd8b1821341a2f94cb802af417d0b61228ff3dae2ba7d1f8",
+      "thumbnailSha256": "fe6c6a230f1194f39803a034885837e8fcb5d8bb4d31cfb55443d554bbdf64c7"
+    },
+    {
+      "id": "NDMC-03-P11-03",
+      "sourceId": "NDMC-03",
+      "page": 11,
+      "index": 3,
+      "sourcePages": [
+        11
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P11-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P11-03-thumb.png",
+      "width": 564,
+      "height": 421,
+      "captionKo": "2021년 1월 옹벽 설치 후 현장",
+      "sourceCaption": "Kerja-kerja pemasangan dinding penahan konkrit. Gambar diambil pada Januari 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2021-01",
+      "datePrecision": "month",
+      "captionDate": "2021-01",
+      "captionDatePrecision": "month",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "하나의 합성 배열로 수록된 원본 네 사진을 각각 분리. 새 이미지를 합성하지 않음.",
+      "crop": {
+        "bbox": [
+          46.86,
+          243.6,
+          253.7,
+          398.13
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 147,
+        "rasterPixelBox": [
+          0,
+          471,
+          564,
+          892
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "bf3fba74de1392f57f093313e445394256a0b11993b628daf5ca92cf4015d145",
+      "thumbnailSha256": "580f215a7efd8f92a0a455f7f5b97a40c80d996a3c33500f2f563395f78fbb62"
+    },
+    {
+      "id": "NDMC-03-P11-04",
+      "sourceId": "NDMC-03",
+      "page": 11,
+      "index": 4,
+      "sourcePages": [
+        11
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P11-04.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P11-04-thumb.png",
+      "width": 560,
+      "height": 421,
+      "captionKo": "2021년 1월 옹벽 설치 후 현장",
+      "sourceCaption": "Kerja-kerja pemasangan dinding penahan konkrit. Gambar diambil pada Januari 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2021-01",
+      "datePrecision": "month",
+      "captionDate": "2021-01",
+      "captionDatePrecision": "month",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "하나의 합성 배열로 수록된 원본 네 사진을 각각 분리. 새 이미지를 합성하지 않음.",
+      "crop": {
+        "bbox": [
+          271.2,
+          243.6,
+          476.56,
+          398.13
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 147,
+        "rasterPixelBox": [
+          612,
+          471,
+          1172,
+          892
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "31a5d0618080318a6787ee3b1b8e53e54dd098ac4b5ec068998d10c9a4017ed1",
+      "thumbnailSha256": "861cd9448987f501274e5e32bd94af62916eba2f16df76a392c3404e2cf869ac"
+    },
+    {
+      "id": "NDMC-03-P12-01",
+      "sourceId": "NDMC-03",
+      "page": 12,
+      "index": 1,
+      "sourcePages": [
+        12
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P12-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P12-01-thumb.png",
+      "width": 602,
+      "height": 451,
+      "captionKo": "2021년 8월 두 번째 산사태 현장",
+      "sourceCaption": "Keadaan tapak pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2021-08",
+      "datePrecision": "month",
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "폭우 중 이틀간 지반 이동이 있었다는 해당 페이지 설명에 연결.",
+      "crop": {
+        "bbox": [
+          18.4332,
+          66.4199,
+          235.0561,
+          228.887
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 155,
+        "rasterPixelBox": [
+          0,
+          0,
+          602,
+          451
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "39ba60c9a961c346f3334e640d439063e458a11172b105f6b2fdfc67deccac78",
+      "thumbnailSha256": "e74b37e93de6562eade843ef57932a9bb96ff9da27676c6a12ff8f24199ddb15"
+    },
+    {
+      "id": "NDMC-03-P12-02",
+      "sourceId": "NDMC-03",
+      "page": 12,
+      "index": 2,
+      "sourcePages": [
+        12
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P12-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P12-02-thumb.png",
+      "width": 602,
+      "height": 451,
+      "captionKo": "2021년 8월 두 번째 산사태 현장",
+      "sourceCaption": "Keadaan tapak pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2021-08",
+      "datePrecision": "month",
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "폭우 중 이틀간 지반 이동이 있었다는 해당 페이지 설명에 연결.",
+      "crop": {
+        "bbox": [
+          244.0325,
+          66.8136,
+          460.6554,
+          229.2807
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 157,
+        "rasterPixelBox": [
+          0,
+          0,
+          602,
+          451
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "4493fa95e08f185212c77dc73535048f83fabb3d773bfba7e54af842c511b82e",
+      "thumbnailSha256": "eeaded3d5191157cf713742537120171b0e032f40d67130464ba59b52b96bbaa"
+    },
+    {
+      "id": "NDMC-03-P12-03",
+      "sourceId": "NDMC-03",
+      "page": 12,
+      "index": 3,
+      "sourcePages": [
+        12
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P12-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P12-03-thumb.png",
+      "width": 602,
+      "height": 451,
+      "captionKo": "2021년 8월 두 번째 산사태 현장",
+      "sourceCaption": "Keadaan tapak pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "폭우 중 이틀간 지반 이동이 있었다는 해당 페이지 설명에 연결. 원문 문맥 날짜 2021-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          17.2905,
+          238.4198,
+          233.9134,
+          400.8869
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 156,
+        "rasterPixelBox": [
+          0,
+          0,
+          602,
+          451
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "ccfe8b76f04a402d64ae5e23b6d112f819e5c7166d29df8fa1b8731a5df1eebd",
+      "thumbnailSha256": "50dba1caf3d97e2d16b68b1c4e6987a9f03a37be124ffd99aa72df5aa911a4d9"
+    },
+    {
+      "id": "NDMC-03-P12-04",
+      "sourceId": "NDMC-03",
+      "page": 12,
+      "index": 4,
+      "sourcePages": [
+        12
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P12-04.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P12-04-thumb.png",
+      "width": 545,
+      "height": 451,
+      "captionKo": "2021년 8월 두 번째 산사태 현장",
+      "sourceCaption": "Keadaan tapak pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "폭우 중 이틀간 지반 이동이 있었다는 해당 페이지 설명에 연결. 원문 문맥 날짜 2021-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          244.45,
+          238.42,
+          461.06,
+          400.88
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 159,
+        "rasterPixelBox": [
+          0,
+          136,
+          545,
+          587
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "b8aef55b7e493633aed4401494dc98f29dced4da41ce3ef2f0ff99d35859de6e",
+      "thumbnailSha256": "634360a4a26b0c029879c20679538342b66aaa6b3341787165c539e2fc74090f"
+    },
+    {
+      "id": "NDMC-03-P12-05",
+      "sourceId": "NDMC-03",
+      "page": 12,
+      "index": 5,
+      "sourcePages": [
+        12
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P12-05.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P12-05-thumb.png",
+      "width": 602,
+      "height": 451,
+      "captionKo": "2021년 8월 두 번째 산사태 현장",
+      "sourceCaption": "Keadaan tapak pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "폭우 중 이틀간 지반 이동이 있었다는 해당 페이지 설명에 연결. 원문 문맥 날짜 2021-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          471.2826,
+          237.3465,
+          687.9055,
+          399.8136
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 158,
+        "rasterPixelBox": [
+          0,
+          0,
+          602,
+          451
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "9275d5a6c65b42a9df9be06c643b69aeeac29cfb77d6e1cdff5b687ca3aacf52",
+      "thumbnailSha256": "6a4eadb1fdc220072931f0eec6732112178ef03a35466126fc03a28ba18d260e"
+    },
+    {
+      "id": "NDMC-03-P13-01",
+      "sourceId": "NDMC-03",
+      "page": 13,
+      "index": 1,
+      "sourcePages": [
+        13
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P13-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P13-01-thumb.png",
+      "width": 730,
+      "height": 411,
+      "captionKo": "2021년 8월 잔해 제거 작업",
+      "sourceCaption": "Kerja-kerja pembersihan sedang dilaksanakan pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2021-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          11.3492,
+          73.5849,
+          273.9907,
+          221.3208
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 169,
+        "rasterPixelBox": [
+          0,
+          0,
+          730,
+          411
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "fcea45413b149118c2f8f7d93547f2cc9386eba68441cacf5625eb7248760786",
+      "thumbnailSha256": "8b18267a0e489c66472a9c86f55dde5982e0b04344de8c9ed36829360ac93371"
+    },
+    {
+      "id": "NDMC-03-P13-02",
+      "sourceId": "NDMC-03",
+      "page": 13,
+      "index": 2,
+      "sourcePages": [
+        13
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P13-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P13-02-thumb.png",
+      "width": 623,
+      "height": 411,
+      "captionKo": "2021년 8월 잔해 제거 작업",
+      "sourceCaption": "Kerja-kerja pembersihan sedang dilaksanakan pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2021-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          280.87,
+          73.59,
+          505.0,
+          221.31
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 170,
+        "rasterPixelBox": [
+          0,
+          0,
+          623,
+          411
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "104fa80399c2687fef31e188d3fe488cf6df01abf7c3da617c5d4cb29ffab59c",
+      "thumbnailSha256": "ca358c7f2f877fd4e3e44238791d99e55bdc61fb51a861714c41160f8c4f77e0"
+    },
+    {
+      "id": "NDMC-03-P14-01",
+      "sourceId": "NDMC-03",
+      "page": 14,
+      "index": 1,
+      "sourcePages": [
+        13,
+        14
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P14-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P14-01-thumb.png",
+      "width": 1280,
+      "height": 720,
+      "captionKo": "두 번째 산사태 이후 콘크리트 블록 옹벽",
+      "sourceCaption": "Pemasangan dinding penahan batu (concrete block)",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "13쪽의 2차 발생 후 공사 구간에 연결된 동일 사진. 개별 촬영일 미기재.",
+      "crop": {
+        "bbox": [
+          21.132,
+          105.1778,
+          360.0,
+          295.791
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 172,
+        "rasterPixelBox": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "c24fd1eff2e43e3b7d2f71fa68d70c81ccde5e2fdf24b31df8dbae6bfdaaf223",
+      "thumbnailSha256": "cafdb74fdac7312a294373dd27ff8906506d817e7ebc50c74f950b5348029b34"
+    },
+    {
+      "id": "NDMC-03-P14-02",
+      "sourceId": "NDMC-03",
+      "page": 14,
+      "index": 2,
+      "sourcePages": [
+        13,
+        14
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P14-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P14-02-thumb.png",
+      "width": 1280,
+      "height": 719,
+      "captionKo": "두 번째 산사태 이후 콘크리트 블록 옹벽",
+      "sourceCaption": "Pemasangan dinding penahan batu (concrete block)",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "13쪽의 2차 발생 후 공사 구간에 연결된 동일 사진. 개별 촬영일 미기재.",
+      "crop": {
+        "bbox": [
+          371.6225,
+          105.1778,
+          710.9619,
+          295.7911
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 171,
+        "rasterPixelBox": [
+          0,
+          0,
+          1280,
+          719
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "c7ef5df9601822b59a120d1a25b530c6c8d34f88d80d2ebef13b89bbb6743dea",
+      "thumbnailSha256": "53d08ed9cec917eb074a95c387dade45e089a8fc1e607d8775771c1e10d1ea4c"
+    },
+    {
+      "id": "NDMC-03-P15-01",
+      "sourceId": "NDMC-03",
+      "page": 15,
+      "index": 1,
+      "sourcePages": [
+        15
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P15-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P15-01-thumb.png",
+      "width": 540,
+      "height": 405,
+      "captionKo": "2022년 12월 27일 세 번째 산사태",
+      "sourceCaption": "Gambar kejadian tanah susur pada 27/12/2022",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2022-12-27",
+      "datePrecision": "day",
+      "captionDate": "2022-12-27",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-20221227"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          6.7917,
+          74.9062,
+          360.0001,
+          339.8125
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 186,
+        "rasterPixelBox": [
+          0,
+          0,
+          540,
+          405
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "07677cc14ffb746c37bc5ddc25deafa1aa2772b72f45d1679d841c14d0369fda",
+      "thumbnailSha256": "c75758dafae763272edb10d93e853b5ad1e580f13f1e7f8f1400e66de8b94add"
+    },
+    {
+      "id": "NDMC-03-P15-02",
+      "sourceId": "NDMC-03",
+      "page": 15,
+      "index": 2,
+      "sourcePages": [
+        15
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P15-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P15-02-thumb.png",
+      "width": 540,
+      "height": 405,
+      "captionKo": "2022년 12월 27일 세 번째 산사태",
+      "sourceCaption": "Gambar kejadian tanah susur pada 27/12/2022",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2022-12-27",
+      "datePrecision": "day",
+      "captionDate": "2022-12-27",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-20221227"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          366.7914,
+          74.9055,
+          710.5413,
+          339.813
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 187,
+        "rasterPixelBox": [
+          0,
+          0,
+          540,
+          405
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "4b7ed8f45e804b11ca6886bcd0e9e8c72be017d71fd6c9737cd11fdef04a3898",
+      "thumbnailSha256": "e20cb693b40b7711a2a86afc95da6fa27a8be6d60806e434569e9b3c9437b476"
+    },
+    {
+      "id": "NDMC-03-P16-01",
+      "sourceId": "NDMC-03",
+      "page": 16,
+      "index": 1,
+      "sourcePages": [
+        16
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P16-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P16-01-thumb.png",
+      "width": 704,
+      "height": 396,
+      "captionKo": "세 번째 산사태 이후 토사 제거 작업",
+      "sourceCaption": "Kerja-kerja pembuangan serpihan tanah sedang dilaksanakan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-20221227"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "완료일 2023-04-26을 설명하는 구간의 작업 중 사진. 개별 촬영일은 미기재.",
+      "crop": {
+        "bbox": [
+          7.3996,
+          66.1673,
+          231.8359,
+          237.2742
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 195,
+        "rasterPixelBox": [
+          0,
+          0,
+          704,
+          396
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "0f2c7e4ffa0c300fff29c3f7e2589aaf84675072b48aaa57007dc4af957386f0",
+      "thumbnailSha256": "8f4c0dd43a7d19547091cdfb6be66eb1c3d46cc4f76e4b800592225326703182"
+    },
+    {
+      "id": "NDMC-03-P16-02",
+      "sourceId": "NDMC-03",
+      "page": 16,
+      "index": 2,
+      "sourcePages": [
+        16
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P16-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P16-02-thumb.png",
+      "width": 674,
+      "height": 306,
+      "captionKo": "세 번째 산사태 이후 토사 제거 작업",
+      "sourceCaption": "Kerja-kerja pembuangan serpihan tanah sedang dilaksanakan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-20221227"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "완료일 2023-04-26을 설명하는 구간의 작업 중 사진. 개별 촬영일은 미기재.",
+      "crop": {
+        "bbox": [
+          236.18,
+          66.17,
+          539.59,
+          237.27
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 196,
+        "rasterPixelBox": [
+          0,
+          112,
+          674,
+          418
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "09e43c0454036cb4bc79a3c6ad3dc60d58df7e82fe76a933aa51fc1c00ec850c",
+      "thumbnailSha256": "ab5c13e1460b7b4b553b8d2103fb53f500d95ed97799381257652d9fefb040f0"
+    },
+    {
+      "id": "NDMC-03-P17-01",
+      "sourceId": "NDMC-03",
+      "page": 17,
+      "index": 1,
+      "sourcePages": [
+        16,
+        17
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P17-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P17-01-thumb.png",
+      "width": 1024,
+      "height": 768,
+      "captionKo": "2023년 4월 토사 제거 후 현장",
+      "sourceCaption": "Selepas kerja-kerja pembuangan serpihan tanah dilaksanakan pada April 2023",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2023-04",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-20221227"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2023-04는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          57.9,
+          8.0625,
+          662.0999,
+          347.1309
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 197,
+        "rasterPixelBox": [
+          0,
+          0,
+          1024,
+          768
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "f6023db48d6721b15b313adef5747735aae8ea2f8d3598cf1ebcc819b9ecde31",
+      "thumbnailSha256": "b4cde5219c4f34a16e67af45aa94eb7ae84528d3921be3e571cf0eb24710bc97"
+    },
+    {
+      "id": "NDMC-03-P18-01",
+      "sourceId": "NDMC-03",
+      "page": 18,
+      "index": 1,
+      "sourcePages": [
+        18
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P18-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P18-01-thumb.png",
+      "width": 638,
+      "height": 479,
+      "captionKo": "토사 정리 후 사면과 블록 옹벽",
+      "sourceCaption": "Keadaan cerun setelah kerja-kerja pembersihan siap dilaksanakan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [],
+      "reportIds": [],
+      "groupIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING"
+      ],
+      "context": "group",
+      "relationshipNote": "원문에 촬영일과 발생 회차가 명시되지 않아 같은 장소의 참고 사진으로만 연결. PDF의 주택번호 주석은 추출하지 않음.",
+      "crop": {
+        "bbox": [
+          12.4844,
+          28.7119,
+          367.8257,
+          294.4542
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 213,
+        "rasterPixelBox": [
+          0,
+          0,
+          638,
+          479
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "82d0752c7a2c7fee58d40a16dc38a48f97503ee1022fa176ca931e548e8268c8",
+      "thumbnailSha256": "499075b2bb86479a101cca4773a6b3423a41f50da1d5497886b0f17f0446e287"
+    },
+    {
+      "id": "NDMC-03-P18-02",
+      "sourceId": "NDMC-03",
+      "page": 18,
+      "index": 2,
+      "sourcePages": [
+        18
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P18-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P18-02-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "토사 정리 후 사면과 블록 옹벽",
+      "sourceCaption": "Keadaan cerun setelah kerja-kerja pembersihan siap dilaksanakan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [],
+      "reportIds": [],
+      "groupIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING"
+      ],
+      "context": "group",
+      "relationshipNote": "원문에 촬영일과 발생 회차가 명시되지 않아 같은 장소의 참고 사진으로만 연결. PDF의 주택번호 주석은 추출하지 않음.",
+      "crop": {
+        "bbox": [
+          374.9058,
+          28.7114,
+          712.4835,
+          294.4528
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 212,
+        "rasterPixelBox": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "b19a1159b0fbe26b33fa9007cac3f813d3429e57e2b4f39731f92203edf5530c",
+      "thumbnailSha256": "55b8431fd860d0e3efc3b305696b2799f89f84fe15db800d1b2db0822155b320"
+    },
+    {
+      "id": "NDMC-03-P19-01",
+      "sourceId": "NDMC-03",
+      "page": 19,
+      "index": 1,
+      "sourcePages": [
+        19
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P19-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P19-01-thumb.png",
+      "width": 533,
+      "height": 400,
+      "captionKo": "정리 후 주거지 주변 상태",
+      "sourceCaption": "Keadaan kawasan rumah selepas kerja-kerja pembersihan dan pembuangan tanah",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [],
+      "reportIds": [],
+      "groupIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING"
+      ],
+      "context": "group",
+      "relationshipNote": "촬영일·발생 회차 미기재. PDF의 주택번호와 경계 설명은 사진 래스터에 합성하지 않음.",
+      "crop": {
+        "bbox": [
+          67.0017,
+          8.0625,
+          614.4244,
+          339.2043
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 221,
+        "rasterPixelBox": [
+          0,
+          0,
+          533,
+          400
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "8d5127413a6f42d9e9a03bec95ca50ff1b4e1e37cbb9c6cf15844b9785ff5d6c",
+      "thumbnailSha256": "6ad738c7182c6958fd4420b67a1f3849d1f79f1efa75ef5d61ef14694f5c5bb2"
+    },
+    {
+      "id": "NDMC-03-P20-01",
+      "sourceId": "NDMC-03",
+      "page": 20,
+      "index": 1,
+      "sourcePages": [
+        20,
+        21
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P20-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P20-01-thumb.png",
+      "width": 1258,
+      "height": 943,
+      "captionKo": "네 번째 산사태의 토사·옹벽 영향",
+      "sourceCaption": "Julai 2024 - Tanah Susur ke-4 terjadi; Sistem blok konkrit terjejas oleh serpihan tanah susur",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "4차 발생은 2024년 7월. 페이지에 8월 20일 상태 설명이 있으나 각 사진 촬영일은 특정하지 않음. 일부 사진은 21쪽에도 재압축되어 반복 수록.",
+      "crop": {
+        "bbox": [
+          54.8949,
+          64.4922,
+          273.0643,
+          228.1201
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 228,
+        "rasterPixelBox": [
+          0,
+          0,
+          1258,
+          943
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "2be4314d8589195e5cbf1e216549af5b41a033c31b801c5cdab07aa93997485d",
+      "thumbnailSha256": "97618dfee3fc5ee8fd7f8ae73006fe632fff7295cc08192073f15bc3cf001aae"
+    },
+    {
+      "id": "NDMC-03-P20-02",
+      "sourceId": "NDMC-03",
+      "page": 20,
+      "index": 2,
+      "sourcePages": [
+        20,
+        21
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P20-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P20-02-thumb.png",
+      "width": 1258,
+      "height": 943,
+      "captionKo": "네 번째 산사태의 토사·옹벽 영향",
+      "sourceCaption": "Julai 2024 - Tanah Susur ke-4 terjadi; Sistem blok konkrit terjejas oleh serpihan tanah susur",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "4차 발생은 2024년 7월. 페이지에 8월 20일 상태 설명이 있으나 각 사진 촬영일은 특정하지 않음. 일부 사진은 21쪽에도 재압축되어 반복 수록.",
+      "crop": {
+        "bbox": [
+          283.2787,
+          64.4922,
+          501.4482,
+          228.1186
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 229,
+        "rasterPixelBox": [
+          0,
+          0,
+          1258,
+          943
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "3c869cfa33793c1f86cf29d8d436088ea4b8aae49eb974a05cbfeae4c17ae5d8",
+      "thumbnailSha256": "2583004e72818a49b92630ccf24a9d3cd168e19ec01a27b17aa9a4b51dcba75f"
+    },
+    {
+      "id": "NDMC-03-P20-03",
+      "sourceId": "NDMC-03",
+      "page": 20,
+      "index": 3,
+      "sourcePages": [
+        20
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P20-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P20-03-thumb.png",
+      "width": 1258,
+      "height": 943,
+      "captionKo": "네 번째 산사태의 토사·옹벽 영향",
+      "sourceCaption": "Julai 2024 - Tanah Susur ke-4 terjadi; Sistem blok konkrit terjejas oleh serpihan tanah susur",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "4차 발생은 2024년 7월. 페이지에 8월 20일 상태 설명이 있으나 각 사진 촬영일은 특정하지 않음. 일부 사진은 21쪽에도 재압축되어 반복 수록.",
+      "crop": {
+        "bbox": [
+          54.895,
+          234.7009,
+          273.0663,
+          398.3289
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 227,
+        "rasterPixelBox": [
+          0,
+          0,
+          1258,
+          943
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "7cea7eb500443b58e5cb6aaf07a4359bbd85c19cdc4ef08fc4a3aca4fd879ffd",
+      "thumbnailSha256": "1e2a9fad4e1300ff0009bdbe0da301296d5fd7a5a419e862df24032f9a370365"
+    },
+    {
+      "id": "NDMC-03-P20-04",
+      "sourceId": "NDMC-03",
+      "page": 20,
+      "index": 4,
+      "sourcePages": [
+        20
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P20-04.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P20-04-thumb.png",
+      "width": 1258,
+      "height": 943,
+      "captionKo": "네 번째 산사태의 토사·옹벽 영향",
+      "sourceCaption": "Julai 2024 - Tanah Susur ke-4 terjadi; Sistem blok konkrit terjejas oleh serpihan tanah susur",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "4차 발생은 2024년 7월. 페이지에 8월 20일 상태 설명이 있으나 각 사진 촬영일은 특정하지 않음. 일부 사진은 21쪽에도 재압축되어 반복 수록.",
+      "crop": {
+        "bbox": [
+          283.2787,
+          234.7024,
+          501.4482,
+          398.3289
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 230,
+        "rasterPixelBox": [
+          0,
+          0,
+          1258,
+          943
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "131d9e6acbf604b68b4523dedfc7a2af788175408316675a2c8040366aac8158",
+      "thumbnailSha256": "4c67bcf63cea03bd1b2b52a32ca9eab95f577a5fe809d7a7eb975b51fe2c80f4"
+    },
+    {
+      "id": "NDMC-03-P21-01",
+      "sourceId": "NDMC-03",
+      "page": 21,
+      "index": 1,
+      "sourcePages": [
+        21
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P21-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P21-01-thumb.png",
+      "width": 721,
+      "height": 1280,
+      "captionKo": "2024년 10월 정리 후 현장",
+      "sourceCaption": "Keadaan tanah susur setelah pembuangan serpihan tanah siap dilaksanakan pada 15.10.24",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "10월 15일은 정리 완료일. 사진 촬영일은 미기재.",
+      "crop": {
+        "bbox": [
+          263.8441,
+          72.2927,
+          440.1509,
+          385.2922
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 241,
+        "rasterPixelBox": [
+          0,
+          0,
+          721,
+          1280
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "446d325eedb3c1d4dbf56745591a2a7a20cf7c87ec84e4b67edf1072acadeb62",
+      "thumbnailSha256": "8af537bc4cbc3330d14066b3c80452a1a2e0bbc54d1c2459c7ac7769dfe18559"
+    },
+    {
+      "id": "NDMC-03-P21-02",
+      "sourceId": "NDMC-03",
+      "page": 21,
+      "index": 2,
+      "sourcePages": [
+        21
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P21-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P21-02-thumb.png",
+      "width": 890,
+      "height": 635,
+      "captionKo": "2024년 12월 5일 현장 상태",
+      "sourceCaption": "Keadaan tapak pada 05.12.24",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2024-12-05",
+      "datePrecision": "day",
+      "captionDate": "2024-12-05",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          492.7455,
+          72.2927,
+          706.0755,
+          224.5001
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 242,
+        "rasterPixelBox": [
+          0,
+          0,
+          890,
+          635
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "0edac9b8e42ae248de778090870c57cf6cdbe682513c76fdd976327832a77469",
+      "thumbnailSha256": "692874a425703cd3d1eb9e0cc665bdf7b47090b83eb359a0bf6fd1f78cfe9e86"
+    },
+    {
+      "id": "NDMC-03-P21-03",
+      "sourceId": "NDMC-03",
+      "page": 21,
+      "index": 3,
+      "sourcePages": [
+        21
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P21-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P21-03-thumb.png",
+      "width": 903,
+      "height": 678,
+      "captionKo": "2024년 12월 5일 현장 상태",
+      "sourceCaption": "Keadaan tapak pada 05.12.24",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2024-12-05",
+      "datePrecision": "day",
+      "captionDate": "2024-12-05",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          492.7455,
+          236.5985,
+          706.0755,
+          396.7732
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 243,
+        "rasterPixelBox": [
+          0,
+          0,
+          903,
+          678
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "d635d42453724bea20b7dae1d2802ab2cd7204deec6a22378bbf8d26f429d4bc",
+      "thumbnailSha256": "c0cbf97fb6c272e08cd04e9cdad70da9803776e893e460db1ee8c8318fa1d8d7"
+    },
+    {
+      "id": "NDMC-03-P22-01",
+      "sourceId": "NDMC-03",
+      "page": 22,
+      "index": 1,
+      "sourcePages": [
+        22
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P22-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P22-01-thumb.png",
+      "width": 1066,
+      "height": 1280,
+      "captionKo": "2024년 12월 5일 합동 점검 현장",
+      "sourceCaption": "Gambar tinjauan pada 5 Disember 2024 bersama JDBM, BKTKS, NDMC & ABCi",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2024-12-05",
+      "datePrecision": "day",
+      "captionDate": "2024-12-05",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "사진을 가리키는 PDF 도형·화살표는 합성하지 않고 사진 자체를 추출.",
+      "crop": {
+        "bbox": [
+          101.16,
+          62.34,
+          360.93,
+          374.26
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 254,
+        "rasterPixelBox": [
+          0,
+          249,
+          1875,
+          2500
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "8921e2a61ee5664c9f16b99b793f0cbe7cd7a367526aa0b6053dfa86c19b327c",
+      "thumbnailSha256": "7950092dcc4b85731f5964779358c6ac30c711991f8ae1875abb228750479044"
+    },
+    {
+      "id": "NDMC-03-P22-02",
+      "sourceId": "NDMC-03",
+      "page": 22,
+      "index": 2,
+      "sourcePages": [
+        22
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P22-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P22-02-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "2024년 12월 5일 합동 점검 현장",
+      "sourceCaption": "Gambar tinjauan pada 5 Disember 2024 bersama JDBM, BKTKS, NDMC & ABCi",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2024-12-05",
+      "datePrecision": "day",
+      "captionDate": "2024-12-05",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "사진을 가리키는 PDF 도형·화살표는 합성하지 않고 사진 자체를 추출.",
+      "crop": {
+        "bbox": [
+          368.2225,
+          102.7499,
+          634.2226,
+          302.25
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 255,
+        "rasterPixelBox": [
+          0,
+          0,
+          2500,
+          1875
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "7c2370b679371d53cd5bb0afac0ed56cac80bb51f2399335da6fa9d28a481644",
+      "thumbnailSha256": "51d5af26acaf0b9e680bd2e8090384fca03b8fd0ee35810a7246842908abb0e3"
+    },
+    {
+      "id": "NDMC-03-P23-01",
+      "sourceId": "NDMC-03",
+      "page": 23,
+      "index": 1,
+      "sourcePages": [
+        23
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P23-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P23-01-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "후속 점검 구간의 주거지·옹벽",
+      "sourceCaption": "Konkrit Blok",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "12월 5일 점검 사진이 수록된 페이지의 현장 사진. 이 사진에는 촬영일이 개별 표기되지 않음. 주택번호 주석 제외.",
+      "crop": {
+        "bbox": [
+          15.8465,
+          62.3425,
+          405.3759,
+          354.4901
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 264,
+        "rasterPixelBox": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "2e9cf38efd5d52f953032270bc83f019f02c9e4eb6503f5fa762fdd2142f960a",
+      "thumbnailSha256": "9145a78b31cf0e6cecf37f12300298ee6b5cb8e31c512cd94a63200eebe4bb4a"
+    },
+    {
+      "id": "NDMC-03-P23-02",
+      "sourceId": "NDMC-03",
+      "page": 23,
+      "index": 2,
+      "sourcePages": [
+        23
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P23-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P23-02-thumb.png",
+      "width": 800,
+      "height": 564,
+      "captionKo": "2024년 12월 5일 정리된 사면",
+      "sourceCaption": "Gambar pada 5hb Disember 2024 yang mana kawasan terjejas tanah susur telah dibersihkan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2024-12-05",
+      "datePrecision": "day",
+      "captionDate": "2024-12-05",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 페이지에 보이는 사진 창 영역만 추출. 페이지 밖 이미지 영역은 포함하지 않음.",
+      "crop": {
+        "bbox": [
+          426.77,
+          103.5,
+          700.0,
+          296.25
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 265,
+        "rasterPixelBox": [
+          0,
+          419,
+          800,
+          983
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "aaa9f0d39f8ee418eddfe3f5e6e1c8608aa8af6f18b77d9f1fd0c0c221d1ba6c",
+      "thumbnailSha256": "b60e97368a3a52ddbb5ed222091715925ba90ffdb5c299ebb034383f3ef70df2"
+    },
+    {
+      "id": "NDMC-03-P24-01",
+      "sourceId": "NDMC-03",
+      "page": 24,
+      "index": 1,
+      "sourcePages": [
+        24
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P24-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P24-01-thumb.png",
+      "width": 1280,
+      "height": 459,
+      "captionKo": "2025년 1월 9일 현장 전경",
+      "sourceCaption": "Keadaan tapak pada 09 Januari 2025",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2025-01-09",
+      "datePrecision": "day",
+      "captionDate": "2025-01-09",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          10.7569,
+          58.8755,
+          709.243,
+          309.4574
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 274,
+        "rasterPixelBox": [
+          0,
+          0,
+          1600,
+          574
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "0bab43bab2348307bdcdae274d81c747209c9a26eb36a06f2104ac68c069c1e1",
+      "thumbnailSha256": "d736d2347f9aff10d6676fd01a88a7dad04b3ad04ed1c782ebed8e13e8bd4ff1"
+    },
+    {
+      "id": "NDMC-03-P25-01",
+      "sourceId": "NDMC-03",
+      "page": 25,
+      "index": 1,
+      "sourcePages": [
+        25
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P25-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P25-01-thumb.png",
+      "width": 1280,
+      "height": 677,
+      "captionKo": "2025년 1월 9일 사면·주거지 상태",
+      "sourceCaption": "Keadaan tapak pada 09 Januari 2025",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2025-01-09",
+      "datePrecision": "day",
+      "captionDate": "2025-01-09",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          5.789,
+          69.2829,
+          401.6038,
+          302.0943
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 282,
+        "rasterPixelBox": [
+          0,
+          0,
+          1600,
+          846
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "99e42bf6f3b5f124b43e5fdb239928f187f3b0480023caeb5a6d7bacf30e4767",
+      "thumbnailSha256": "6483b0d8c267939f586560ba8d203ebd75ac9f1fb1bf0f3eb2c4b10091289026"
+    },
+    {
+      "id": "NDMC-03-P25-02",
+      "sourceId": "NDMC-03",
+      "page": 25,
+      "index": 2,
+      "sourcePages": [
+        25
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P25-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P25-02-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "2025년 1월 9일 사면·주거지 상태",
+      "sourceCaption": "Keadaan tapak pada 09 Januari 2025",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2025-01-09",
+      "datePrecision": "day",
+      "captionDate": "2025-01-09",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          409.5848,
+          69.2829,
+          719.9999,
+          302.0943
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 281,
+        "rasterPixelBox": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "19a86bc44703f21178ccd0aa4d7be24c575e96bdb041d217a2b045e9c80462a1",
+      "thumbnailSha256": "68877a09f8a111490a3601278461e4f3cd0616da9227767a288f0a523526048f"
+    },
+    {
+      "id": "NDMC-03-P26-01",
+      "sourceId": "NDMC-03",
+      "page": 26,
+      "index": 1,
+      "sourcePages": [
+        26
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P26-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P26-01-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "2025년 5월 17일 관계기관 후속 회의",
+      "sourceCaption": "Perbincangan Kes Tanah Susur Kg Belimbing pada 17 Mei 2025",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2025-05-17",
+      "captionDatePrecision": "day",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [],
+      "reportIds": [],
+      "groupIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING"
+      ],
+      "context": "group",
+      "relationshipNote": "같은 장기 사례의 회의 기록. 현장 피해 사진이나 새 발생으로 분류하지 않음. 원문 문맥 날짜 2025-05-17는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          372.2303,
+          19.0157,
+          673.756,
+          208.3426
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 290,
+        "rasterPixelBox": [
+          0,
+          0,
+          2048,
+          1536
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "d5ba90e7af115ca67b79baebd35e5c1ed585ed7f6d49901fddb9d8f8e7f7d9a3",
+      "thumbnailSha256": "84b81d4978e47b7aaa88ffa1699ecdb841e40e37e5273342ca29c3ca75e97639"
+    },
+    {
+      "id": "NDMC-03-P26-02",
+      "sourceId": "NDMC-03",
+      "page": 26,
+      "index": 2,
+      "sourcePages": [
+        26
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P26-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P26-02-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "2025년 5월 17일 관계기관 후속 회의",
+      "sourceCaption": "Perbincangan Kes Tanah Susur Kg Belimbing pada 17 Mei 2025",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2025-05-17",
+      "captionDatePrecision": "day",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [],
+      "reportIds": [],
+      "groupIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING"
+      ],
+      "context": "group",
+      "relationshipNote": "같은 장기 사례의 회의 기록. 현장 피해 사진이나 새 발생으로 분류하지 않음. 원문 문맥 날짜 2025-05-17는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          372.2303,
+          208.3425,
+          673.7568,
+          397.6693
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 291,
+        "rasterPixelBox": [
+          0,
+          0,
+          2048,
+          1536
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "b20dd17b0124e786f663a8223970b9c75a3791349e3a9b2c52b210b0ee494f91",
+      "thumbnailSha256": "a51561094172278400707cd5e7c897f134dc41db2c72e73ca2bedcd67d8f0973"
+    },
+    {
+      "id": "NDMC04-P01-01",
+      "sourceId": "NDMC-04",
+      "page": 1,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p01-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p01-01-thumb.png",
+      "width": 954,
+      "height": 636,
+      "captionKo": "범람한 하천과 도로 주변 항공 참고 사진",
+      "sourceCaption": "LAPORAN SITUASI BANJIR DAERAH TUTONG",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "2025년 Tutong 홍수 보고서 표지 사진. 사진별 촬영일·지점과 해당 발생의 직접 연결은 미확인.",
+      "crop": {
+        "bbox": [
+          11.16,
+          135.84,
+          354.96,
+          365.04
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image15.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          954,
+          636
+        ],
+        "sourceImageSize": [
+          954,
+          636
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "b27ee1f8f3074837f103d092809d725c81283f02220871941912ec70669a0969",
+      "thumbnailSha256": "4eff7fa6f81d4fdb74bbac81f92cd79690943e29d175c20c9edcbc7abdfc2502",
+      "sourcePages": [
+        1
+      ]
+    },
+    {
+      "id": "NDMC04-P01-02",
+      "sourceId": "NDMC-04",
+      "page": 1,
+      "index": 2,
+      "src": "assets/disaster-photos/flood/ndmc04-p01-02.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p01-02-thumb.png",
+      "width": 954,
+      "height": 636,
+      "captionKo": "침수된 도로 주변 항공 참고 사진",
+      "sourceCaption": "LAPORAN SITUASI BANJIR DAERAH TUTONG",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "2025년 Tutong 홍수 보고서 표지 사진. 사진별 촬영일·지점과 해당 발생의 직접 연결은 미확인.",
+      "crop": {
+        "bbox": [
+          365.04,
+          135.84,
+          708.84,
+          365.04
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image14.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          954,
+          636
+        ],
+        "sourceImageSize": [
+          954,
+          636
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "1bca0bc8f375f5739217c3511c660a0f406de69845e80fe459dd2425cb1e97b1",
+      "thumbnailSha256": "aaf02c35210367b7d5381388f76dc5630d175849fe1e80e872702693b10bc5e7",
+      "sourcePages": [
+        1
+      ]
+    },
+    {
+      "id": "NDMC04-P05-01",
+      "sourceId": "NDMC-04",
+      "page": 5,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p05-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p05-01-thumb.png",
+      "width": 432,
+      "height": 294,
+      "captionKo": "건물 앞 야간 침수 · 집중호우 영향 참고",
+      "sourceCaption": "IMPAK KEJADIAN TURUNAN HUJAN TINGGI 22 DAN 28 JANUARI 2025",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "여러 구의 집중호우 영향을 설명하는 페이지의 참고 사진. 사진별 구·지점·촬영일은 명시되지 않아 Tutong의 특정 피해 현장으로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          478.8,
+          105.24,
+          634.56,
+          211.44
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image36.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          432,
+          294
+        ],
+        "sourceImageSize": [
+          432,
+          294
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "2dbae45d446245470c23e150a4c5f4f3b05f1fb50b053f400641ef22defb2e68",
+      "thumbnailSha256": "879be507bf19012a4560d017faca25fd9da0ea0061928c1e09e0b41f81b3f545",
+      "sourcePages": [
+        5
+      ]
+    },
+    {
+      "id": "NDMC04-P05-02",
+      "sourceId": "NDMC-04",
+      "page": 5,
+      "index": 2,
+      "src": "assets/disaster-photos/flood/ndmc04-p05-02.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p05-02-thumb.png",
+      "width": 365,
+      "height": 274,
+      "captionKo": "사면 토사로 영향을 받은 도로 · 집중호우 영향 참고",
+      "sourceCaption": "IMPAK KEJADIAN TURUNAN HUJAN TINGGI 22 DAN 28 JANUARI 2025",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "여러 구의 집중호우 영향을 설명하는 페이지의 참고 사진. 사진별 구·지점·촬영일은 명시되지 않아 Tutong의 특정 피해 현장으로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          478.8,
+          294.96,
+          610.56,
+          393.84
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image37.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          365,
+          274
+        ],
+        "sourceImageSize": [
+          365,
+          274
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "0becadeb7be59fb72c3892d80a994809d53ffd8dc60b2141c100dc4549e9eef8",
+      "thumbnailSha256": "0becadeb7be59fb72c3892d80a994809d53ffd8dc60b2141c100dc4549e9eef8",
+      "sourcePages": [
+        5
+      ]
+    },
+    {
+      "id": "NDMC04-P05-03",
+      "sourceId": "NDMC-04",
+      "page": 5,
+      "index": 3,
+      "src": "assets/disaster-photos/flood/ndmc04-p05-03.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p05-03-thumb.png",
+      "width": 371,
+      "height": 233,
+      "captionKo": "건물 주변 침수 · 집중호우 영향 참고",
+      "sourceCaption": "IMPAK KEJADIAN TURUNAN HUJAN TINGGI 22 DAN 28 JANUARI 2025",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "여러 구의 집중호우 영향을 설명하는 페이지의 참고 사진. 사진별 구·지점·촬영일은 명시되지 않아 Tutong의 특정 피해 현장으로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          478.8,
+          211.44,
+          612.48,
+          295.56
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image38.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          371,
+          233
+        ],
+        "sourceImageSize": [
+          371,
+          233
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "94a2bde388501d7b3798adf4bf345c10eac44318910028e04414590042d69600",
+      "thumbnailSha256": "94a2bde388501d7b3798adf4bf345c10eac44318910028e04414590042d69600",
+      "sourcePages": [
+        5
+      ]
+    },
+    {
+      "id": "NDMC04-P05-04",
+      "sourceId": "NDMC-04",
+      "page": 5,
+      "index": 4,
+      "src": "assets/disaster-photos/flood/ndmc04-p05-04.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p05-04-thumb.png",
+      "width": 303,
+      "height": 201,
+      "captionKo": "야간 도로 침수 · 집중호우 영향 참고",
+      "sourceCaption": "IMPAK KEJADIAN TURUNAN HUJAN TINGGI 22 DAN 28 JANUARI 2025",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "여러 구의 집중호우 영향을 설명하는 페이지의 참고 사진. 사진별 구·지점·촬영일은 명시되지 않아 Tutong의 특정 피해 현장으로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          609.36,
+          233.04,
+          718.8,
+          305.50487
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image39.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          303,
+          201
+        ],
+        "sourceImageSize": [
+          303,
+          230
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "409ceba9150d878a35506a422922de0ef5028fdbe011b506b8ded8a87dfcef01",
+      "thumbnailSha256": "409ceba9150d878a35506a422922de0ef5028fdbe011b506b8ded8a87dfcef01",
+      "sourcePages": [
+        5
+      ]
+    },
+    {
+      "id": "NDMC04-P05-05",
+      "sourceId": "NDMC-04",
+      "page": 5,
+      "index": 5,
+      "src": "assets/disaster-photos/flood/ndmc04-p05-05.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p05-05-thumb.png",
+      "width": 303,
+      "height": 264,
+      "captionKo": "수목 사이 도로 침수 · 집중호우 영향 참고",
+      "sourceCaption": "IMPAK KEJADIAN TURUNAN HUJAN TINGGI 22 DAN 28 JANUARI 2025",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "여러 구의 집중호우 영향을 설명하는 페이지의 참고 사진. 사진별 구·지점·촬영일은 명시되지 않아 Tutong의 특정 피해 현장으로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          609.36,
+          135.48,
+          718.8,
+          230.76
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image40.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          303,
+          264
+        ],
+        "sourceImageSize": [
+          303,
+          264
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "a475b8f70b3083e7e71e24e4ff24283e175cd77f9a85a4d220b0c2ca1afa2c76",
+      "thumbnailSha256": "a475b8f70b3083e7e71e24e4ff24283e175cd77f9a85a4d220b0c2ca1afa2c76",
+      "sourcePages": [
+        5
+      ]
+    },
+    {
+      "id": "NDMC04-P05-06",
+      "sourceId": "NDMC-04",
+      "page": 5,
+      "index": 6,
+      "src": "assets/disaster-photos/flood/ndmc04-p05-06.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p05-06-thumb.png",
+      "width": 303,
+      "height": 247,
+      "captionKo": "토사가 쌓인 도로 · 집중호우 영향 참고",
+      "sourceCaption": "IMPAK KEJADIAN TURUNAN HUJAN TINGGI 22 DAN 28 JANUARI 2025",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "여러 구의 집중호우 영향을 설명하는 페이지의 참고 사진. 사진별 구·지점·촬영일은 명시되지 않아 Tutong의 특정 피해 현장으로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          609.36,
+          304.8,
+          718.8,
+          393.84
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image41.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          303,
+          247
+        ],
+        "sourceImageSize": [
+          303,
+          247
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "8e36f2a1ac34dffa615e87cc9b8a45108b0f21c0f65f0b916977651a40818277",
+      "thumbnailSha256": "8e36f2a1ac34dffa615e87cc9b8a45108b0f21c0f65f0b916977651a40818277",
+      "sourcePages": [
+        5
+      ]
+    },
+    {
+      "id": "NDMC04-P05-07",
+      "sourceId": "NDMC-04",
+      "page": 5,
+      "index": 7,
+      "src": "assets/disaster-photos/flood/ndmc04-p05-07.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p05-07-thumb.png",
+      "width": 303,
+      "height": 207,
+      "captionKo": "도시 도로 야간 침수 · 집중호우 영향 참고",
+      "sourceCaption": "IMPAK KEJADIAN TURUNAN HUJAN TINGGI 22 DAN 28 JANUARI 2025",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "여러 구의 집중호우 영향을 설명하는 페이지의 참고 사진. 사진별 구·지점·촬영일은 명시되지 않아 Tutong의 특정 피해 현장으로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          610.56,
+          105.24,
+          720.0,
+          179.88
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image42.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          303,
+          207
+        ],
+        "sourceImageSize": [
+          303,
+          207
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "79cce06b6d96ebefe0efb36a3945439444623b1f04b15f61cca99ef3a210d1ae",
+      "thumbnailSha256": "79cce06b6d96ebefe0efb36a3945439444623b1f04b15f61cca99ef3a210d1ae",
+      "sourcePages": [
+        5
+      ]
+    },
+    {
+      "id": "NDMC04-P12-01",
+      "sourceId": "NDMC-04",
+      "page": 12,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p12-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p12-01-thumb.png",
+      "width": 877,
+      "height": 747,
+      "captionKo": "Jalan Benutan 도로 침수 · 과거 참고 사진",
+      "sourceCaption": "JALAN BENUTAN",
+      "locationName": "Jalan Benutan",
+      "capturedAt": "2023-11-24",
+      "datePrecision": "day",
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "PDF 텍스트에 Gambar pada 24.11.2023 기재. 2025년 발생 사진으로 집계하지 않음.",
+      "crop": {
+        "bbox": [
+          18.72,
+          50.52,
+          334.56,
+          319.8
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image72.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          877,
+          747
+        ],
+        "sourceImageSize": [
+          877,
+          747
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "1b8739331d46e288927422f25270b84044ac4e95dfb9d0cd41758c6fb8286032",
+      "thumbnailSha256": "3b0e9b1625d11976d787ade9114c77e286145c6f81af5739669bbb33622266a2",
+      "sourcePages": [
+        12
+      ]
+    },
+    {
+      "id": "NDMC04-P13-01",
+      "sourceId": "NDMC-04",
+      "page": 13,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p13-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p13-01-thumb.png",
+      "width": 993,
+      "height": 748,
+      "captionKo": "Jalan Kuala Ungar–Benutan 주변 침수 · 과거 참고 사진",
+      "sourceCaption": "JALAN KUALA UNGAR - BENUTAN",
+      "locationName": "Jalan Kuala Ungar–Benutan",
+      "capturedAt": "2023-11-26",
+      "datePrecision": "day",
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "PDF 텍스트에 Gambar pada 26.11.2023 기재. 2025년 발생 사진으로 집계하지 않음.",
+      "crop": {
+        "bbox": [
+          19.08,
+          52.197,
+          376.92,
+          321.517
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image75.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          993,
+          748
+        ],
+        "sourceImageSize": [
+          993,
+          748
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "fe1ba2e7afaa63dacf9bba29e60646b76ea830927e3a9020670016189a7f95d1",
+      "thumbnailSha256": "d969334907932935663b2f2fc07d02c0b74d4b5afea2795e783a85dab5e3ae25",
+      "sourcePages": [
+        13
+      ]
+    },
+    {
+      "id": "NDMC04-P14-01",
+      "sourceId": "NDMC-04",
+      "page": 14,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p14-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p14-01-thumb.png",
+      "width": 776,
+      "height": 749,
+      "captionKo": "Jalan Pangkalan Dong 침수 · 과거 참고 사진",
+      "sourceCaption": "JALAN PANGKALAN DONG",
+      "locationName": "Jalan Pangkalan Dong",
+      "capturedAt": "2023-11-26",
+      "datePrecision": "day",
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "PDF 텍스트에 Gambar pada 26.11.2023 기재. 2025년 발생 사진으로 집계하지 않음.",
+      "crop": {
+        "bbox": [
+          30.48,
+          50.16,
+          309.96,
+          320.04
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image80.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          776,
+          749
+        ],
+        "sourceImageSize": [
+          776,
+          749
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "4815a0df12c5b5e0512defa151c70a9e4d5530032f871410da411fec30f48b03",
+      "thumbnailSha256": "2fe14755ecdf2b0a9841eda7523a496add4b71c0d64bfb4558106e95dc5cb17a",
+      "sourcePages": [
+        14
+      ]
+    },
+    {
+      "id": "NDMC04-P15-01",
+      "sourceId": "NDMC-04",
+      "page": 15,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p15-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p15-01-thumb.png",
+      "width": 1280,
+      "height": 670,
+      "captionKo": "Jalan Bangkuru 침수와 보트 · 촬영일 확인 필요",
+      "sourceCaption": "JALAN BANGKURU",
+      "locationName": "Jalan Bangkuru",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "reference",
+      "relationshipNote": "날짜 근거 충돌: PDF 텍스트는 Gambar pada 26.11.2023, 내장 원사진의 날짜 표시는 Jan 24, 2025. 촬영일을 확정하지 않고 참고 사진으로 보존. 하단 지도·좌표 표시는 잘라냄. p25·29의 동일 보트 사진 변형은 중복 등록하지 않음.",
+      "crop": {
+        "bbox": [
+          21.72,
+          50.64,
+          377.16,
+          236.7325
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image84.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          1280,
+          670
+        ],
+        "sourceImageSize": [
+          1280,
+          960
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [
+        25,
+        29
+      ],
+      "sha256": "a2af0f16ffef9ae823fcf16ffc0f10877f92d111d32907327079022de0c039a1",
+      "thumbnailSha256": "23b04caa83262a5000a38df3dfa2340f551d193c5af05c3bc58a0068ffd8d25b",
+      "sourcePages": [
+        15,
+        25,
+        29
+      ]
+    },
+    {
+      "id": "NDMC04-P16-01",
+      "sourceId": "NDMC-04",
+      "page": 16,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p16-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p16-01-thumb.png",
+      "width": 630,
+      "height": 840,
+      "captionKo": "Jalan Keranching 침수 현장",
+      "sourceCaption": "JALAN KERANCHING",
+      "locationName": "Jalan Keranching",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          53.04,
+          51.12,
+          280.08,
+          353.88
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image88.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          630,
+          840
+        ],
+        "sourceImageSize": [
+          630,
+          840
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "88f40d8f1d06c502cc4230a3db65d5521452680c05e9cefed5dcd91d51049ab3",
+      "thumbnailSha256": "c4ee14bc0d00b27c13931b21510576202af80ebc359a6bc40766ec2b021e97e5",
+      "sourcePages": [
+        16
+      ]
+    },
+    {
+      "id": "NDMC04-P17-01",
+      "sourceId": "NDMC-04",
+      "page": 17,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p17-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p17-01-thumb.png",
+      "width": 644,
+      "height": 858,
+      "captionKo": "Simpang 3 Sulap Samat 침수 현장",
+      "sourceCaption": "SIMPANG 3 SULAP SAMAT",
+      "locationName": "Simpang 3 Sulap Samat",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          48.48,
+          53.88,
+          280.44,
+          363.12
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image92.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          644,
+          858
+        ],
+        "sourceImageSize": [
+          644,
+          858
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "a9f3ece8ecb972a1395a01146013d80f14af5457cfefb8a7d916bca3328203f7",
+      "thumbnailSha256": "79524ff7ae3a0ffee512a3f23ececde8d31cc79b4be450d1b8d2dea72e369e78",
+      "sourcePages": [
+        17
+      ]
+    },
+    {
+      "id": "NDMC04-P18-01",
+      "sourceId": "NDMC-04",
+      "page": 18,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p18-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p18-01-thumb.png",
+      "width": 630,
+      "height": 840,
+      "captionKo": "Jalan Menuju Jambatan Benutan 침수 현장",
+      "sourceCaption": "JALAN MENUJU JAMBATAN BENUTAN",
+      "locationName": "Jalan Menuju Jambatan Benutan",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          48.48,
+          61.68,
+          275.52,
+          364.44
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image96.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          630,
+          840
+        ],
+        "sourceImageSize": [
+          630,
+          840
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "b92bd53d026b0a1b13e1ace11f4f2c2c1b286030fcf8f8cd9cdb782f829b94dc",
+      "thumbnailSha256": "c4deb3a285b7ea683b777bfae91cf6d771cb51dcd4028bcc49aaf157578af1e7",
+      "sourcePages": [
+        18
+      ]
+    },
+    {
+      "id": "NDMC04-P19-01",
+      "sourceId": "NDMC-04",
+      "page": 19,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p19-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p19-01-thumb.png",
+      "width": 712,
+      "height": 712,
+      "captionKo": "Jalan Kecil Layong 침수 현장",
+      "sourceCaption": "JALAN KECIL LAYONG",
+      "locationName": "Jalan Kecil Layong",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          24.0,
+          74.28,
+          280.44,
+          330.72
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image100.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          712,
+          712
+        ],
+        "sourceImageSize": [
+          712,
+          712
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "26083e60c8cd70fd13b82128db59122a13468fae905da6ea67273c703bfb9639",
+      "thumbnailSha256": "020815fe2a45cbde36c9fc99e3562f963b065def3eee45288a431240ffa45fe3",
+      "sourcePages": [
+        19
+      ]
+    },
+    {
+      "id": "NDMC04-P20-01",
+      "sourceId": "NDMC-04",
+      "page": 20,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p20-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p20-01-thumb.png",
+      "width": 807,
+      "height": 607,
+      "captionKo": "Jalan Rambai 침수 현장",
+      "sourceCaption": "JALAN RAMBAI",
+      "locationName": "Jalan Rambai",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          15.24,
+          70.8,
+          305.88,
+          289.47
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image104.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          807,
+          607
+        ],
+        "sourceImageSize": [
+          807,
+          607
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "a5e356f48b03c389ef405ebe5583123626651a9d63bc6494a9f7d1ad6dec4476",
+      "thumbnailSha256": "497aa5c7f6bed15d775bff67bc8e50df1acddf7c0ddfa43c724b3c909a9ddadc",
+      "sourcePages": [
+        20
+      ]
+    },
+    {
+      "id": "NDMC04-P21-01",
+      "sourceId": "NDMC-04",
+      "page": 21,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p21-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p21-01-thumb.png",
+      "width": 695,
+      "height": 710,
+      "captionKo": "Jalan Penapar 침수 현장",
+      "sourceCaption": "JALAN PENAPAR",
+      "locationName": "Jalan Penapar",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          24.24,
+          80.88,
+          274.8,
+          336.72
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image108.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          695,
+          710
+        ],
+        "sourceImageSize": [
+          695,
+          710
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "1b9b8f7240ca4770d8e3063bfd75f6e9989428d04d81ef2695ae55fba678e6fa",
+      "thumbnailSha256": "01c8f814a0e50ebf82187bbdb8df6d6fb2a08d7a85982051cc14a35648e808ac",
+      "sourcePages": [
+        21
+      ]
+    },
+    {
+      "id": "NDMC04-P22-01",
+      "sourceId": "NDMC-04",
+      "page": 22,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p22-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p22-01-thumb.png",
+      "width": 358,
+      "height": 414,
+      "captionKo": "구호 물품 준비 현장",
+      "sourceCaption": "TINDAKAN PELBAGAI AGENSI",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          13.2,
+          221.16,
+          142.44,
+          370.32
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image112.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          358,
+          414
+        ],
+        "sourceImageSize": [
+          358,
+          414
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "f3dcbf233edd046918538eb0e02268891356f146dd6b4fc1c2b0897afe484696",
+      "thumbnailSha256": "b95975332d3b16ed149050fcff4b57eea4908921d41ab3ba7d85a350b9fe80db",
+      "sourcePages": [
+        22
+      ]
+    },
+    {
+      "id": "NDMC04-P23-01",
+      "sourceId": "NDMC-04",
+      "page": 23,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p23-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p23-01-thumb.png",
+      "width": 967,
+      "height": 725,
+      "captionKo": "Lamunin 현장지휘소 기관 합동 회의",
+      "sourceCaption": "PENGAKTIFAN INCIDENT COMMAND POST (ICP) LAMUNIN",
+      "locationName": "ICP Lamunin",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          365.52,
+          66.24,
+          714.0,
+          327.6
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image115.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          967,
+          725
+        ],
+        "sourceImageSize": [
+          967,
+          725
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "241299b7afb002d45b02f899f6daee6b0a88b832df1ddc8fae293bd736be03ed",
+      "thumbnailSha256": "11e38426f5ecbd69cff7158516768083311c126c8e072d9349df5f8c8018d583",
+      "sourcePages": [
+        23
+      ]
+    },
+    {
+      "id": "NDMC04-P24-01",
+      "sourceId": "NDMC-04",
+      "page": 24,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p24-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p24-01-thumb.png",
+      "width": 960,
+      "height": 1280,
+      "captionKo": "주민 이동을 돕는 수송 지원",
+      "sourceCaption": "KHIDMAT BANTUAN PENGANGKUTAN ABDB",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "p22에도 같은 장면의 작은 사진이 사용됨. p24 내장 고해상도 사진 한 장으로 통합. 촬영일과 해당 수송 지점은 사진별로 명시되지 않음.",
+      "crop": {
+        "bbox": [
+          2.28,
+          52.68,
+          259.44,
+          395.52
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image118.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          960,
+          1280
+        ],
+        "sourceImageSize": [
+          960,
+          1280
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [
+        22
+      ],
+      "sha256": "b59f2cfd20a64d084e6a5dc74af572f9771f9883b064fd6b0c9a216ede6fc276",
+      "thumbnailSha256": "829c84dc99dabebd37c7bd979d8335b42c98d743a33eaee21510715ca56233cd",
+      "sourcePages": [
+        22,
+        24
+      ]
+    },
+    {
+      "id": "NDMC04-P24-02",
+      "sourceId": "NDMC-04",
+      "page": 24,
+      "index": 2,
+      "src": "assets/disaster-photos/flood/ndmc04-p24-02.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p24-02-thumb.png",
+      "width": 862,
+      "height": 550,
+      "captionKo": "도로변 수송 지원 거점",
+      "sourceCaption": "KHIDMAT BANTUAN PENGANGKUTAN ABDB",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          259.44,
+          198.12,
+          570.0,
+          396.24
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image119.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          862,
+          550
+        ],
+        "sourceImageSize": [
+          862,
+          550
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "aae6bfa542e93b1fa880b9275e51fc609a502a14fa96b002c0f5e49f90e1bbb5",
+      "thumbnailSha256": "a4b606541ea40ebcd9549eacec0d3edf6ca3c48b7915815cb325f8d0d54d7f4d",
+      "sourcePages": [
+        24
+      ]
+    },
+    {
+      "id": "NDMC04-P25-01",
+      "sourceId": "NDMC-04",
+      "page": 25,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p25-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p25-01-thumb.png",
+      "width": 301,
+      "height": 151,
+      "captionKo": "홍수 대응용 보트 배치 참고",
+      "sourceCaption": "PENGKERAHAN PERAHU BAGI JALAN TERPUTUS HUBUNGAN",
+      "locationName": "Kuala Ungar",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "자산 배치 지도에 삽입된 보트 사진. 일반 마을 수준만 표기하며 주택 주소·소유자 정보는 전사하지 않음. 촬영일 미확인.",
+      "crop": {
+        "bbox": [
+          142.08,
+          241.92,
+          250.8,
+          296.4
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image126.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          301,
+          151
+        ],
+        "sourceImageSize": [
+          301,
+          151
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [
+        29
+      ],
+      "sha256": "48ae2825b26f644be215b7c7bea12d4337ff0a0cd6c0898aa4b07a8cb6968ae1",
+      "thumbnailSha256": "48ae2825b26f644be215b7c7bea12d4337ff0a0cd6c0898aa4b07a8cb6968ae1",
+      "sourcePages": [
+        25,
+        29
+      ]
+    },
+    {
+      "id": "NDMC04-P25-02",
+      "sourceId": "NDMC-04",
+      "page": 25,
+      "index": 2,
+      "src": "assets/disaster-photos/flood/ndmc04-p25-02.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p25-02-thumb.png",
+      "width": 241,
+      "height": 132,
+      "captionKo": "Lamunin 소방서와 현장지휘소",
+      "sourceCaption": "ICP Balai Bomba Lamunin",
+      "locationName": "Balai Bomba Lamunin",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "자산 배치 지도에 삽입된 공공 대응시설 사진. 촬영일 미확인.",
+      "crop": {
+        "bbox": [
+          534.36,
+          44.88,
+          621.24,
+          92.52
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image129.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          241,
+          132
+        ],
+        "sourceImageSize": [
+          241,
+          132
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [
+        29
+      ],
+      "sha256": "4203a3ea2c893ebafee686bd166dbbc2493f2c01514ef4739a27f794d9de3428",
+      "thumbnailSha256": "4203a3ea2c893ebafee686bd166dbbc2493f2c01514ef4739a27f794d9de3428",
+      "sourcePages": [
+        25,
+        29
+      ]
+    },
+    {
+      "id": "NDMC04-P26-01",
+      "sourceId": "NDMC-04",
+      "page": 26,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p26-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p26-01-thumb.png",
+      "width": 627,
+      "height": 472,
+      "captionKo": "Rambai 주민 지원용 보트",
+      "sourceCaption": "PENGKERAHAN PERAHU BAGI PENDUDUK TERJEJAS · RAMBAI",
+      "locationName": "Rambai",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          4.44,
+          45.84,
+          230.4,
+          215.88
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image132.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          627,
+          472
+        ],
+        "sourceImageSize": [
+          627,
+          472
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "51eaf4504598896966dd5a421ad6af33091fafa1bc49fb5de0a9b6c0d9b0a4a2",
+      "thumbnailSha256": "646ef00de4bfbd4c63f269fd73c58b085e1900842f3370666de91471b0b4eb59",
+      "sourcePages": [
+        26
+      ]
+    },
+    {
+      "id": "NDMC04-P26-02",
+      "sourceId": "NDMC-04",
+      "page": 26,
+      "index": 2,
+      "src": "assets/disaster-photos/flood/ndmc04-p26-02.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p26-02-thumb.png",
+      "width": 635,
+      "height": 478,
+      "captionKo": "Layong 주민 지원용 보트",
+      "sourceCaption": "PENGKERAHAN PERAHU BAGI PENDUDUK TERJEJAS · LAYONG",
+      "locationName": "Layong",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          3.0,
+          223.2,
+          231.96,
+          395.52
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image133.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          635,
+          478
+        ],
+        "sourceImageSize": [
+          635,
+          478
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "d1800aeffdaa8e75167d3aed4b929fc3bceaff393b79d740f714dbe55f948854",
+      "thumbnailSha256": "e4b1151d8629bf85ffe3edfa61a7c2d64108af2e344fe23ecf2a4a24256debf9",
+      "sourcePages": [
+        26
+      ]
+    },
+    {
+      "id": "NDMC04-P26-03",
+      "sourceId": "NDMC-04",
+      "page": 26,
+      "index": 3,
+      "src": "assets/disaster-photos/flood/ndmc04-p26-03.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p26-03-thumb.png",
+      "width": 963,
+      "height": 1280,
+      "captionKo": "구명 장비를 실은 지원 보트",
+      "sourceCaption": "PENGKERAHAN PERAHU BAGI PENDUDUK TERJEJAS",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          238.68,
+          45.8399,
+          501.72,
+          395.5199
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image134.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          963,
+          1280
+        ],
+        "sourceImageSize": [
+          963,
+          1280
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "be83845eaf0045dd82efeb29ff68aa22bb78499df94c395c7c2a43ff45e1cbcd",
+      "thumbnailSha256": "83842435bd709873af3a364f29fb2b6ba27916c0a140b60fb38149002e89a75a",
+      "sourcePages": [
+        26
+      ]
+    },
+    {
+      "id": "NDMC04-P26-04",
+      "sourceId": "NDMC-04",
+      "page": 26,
+      "index": 4,
+      "src": "assets/disaster-photos/flood/ndmc04-p26-04.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p26-04-thumb.png",
+      "width": 436,
+      "height": 470,
+      "captionKo": "Kuala Ungar 주민 지원용 보트",
+      "sourceCaption": "PENGKERAHAN PERAHU BAGI PENDUDUK TERJEJAS · KUALA UNGAR",
+      "locationName": "Kuala Ungar",
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "2025 Tutong 홍수 보고서의 현장·대응 설명에 실린 사진. 촬영일은 사진별로 확인되지 않음.",
+      "crop": {
+        "bbox": [
+          508.44,
+          45.84,
+          704.04,
+          256.68
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image135.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          436,
+          470
+        ],
+        "sourceImageSize": [
+          436,
+          470
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "ea4066a92be426bfb9cbe46a6bde65a8dd85d444a68f34c6baa9330007b82ac0",
+      "thumbnailSha256": "cf7a7c866329dedea7cc142b8fef93bd2391fdc9ca12b03942820db3cd300875",
+      "sourcePages": [
+        26
+      ]
+    },
+    {
+      "id": "NDMC04-P27-01",
+      "sourceId": "NDMC-04",
+      "page": 27,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p27-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p27-01-thumb.png",
+      "width": 706,
+      "height": 521,
+      "captionKo": "굴착기 투입과 현장 지원",
+      "sourceCaption": "PENGKERAHAN EXCAVATOR",
+      "locationName": "Jalan Rambai",
+      "capturedAt": "2025-02-01",
+      "datePrecision": "day",
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "본문의 투입일 2025-02-01과 내장 원사진의 1 Feb 2025 표시가 일치. 사진 상단 방향 표시와 하단 지도·좌표·기기 표시는 잘라냄.",
+      "crop": {
+        "bbox": [
+          454.32,
+          111.788863,
+          708.72,
+          299.548183
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image138.jpg",
+        "sourcePixelBBox": [
+          0,
+          180,
+          706,
+          701
+        ],
+        "sourceImageSize": [
+          706,
+          941
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "ba1618323be605ec26fe6ef9e42c511dc7aefafd074521f33948cc96c61a9153",
+      "thumbnailSha256": "728f0eb5efc2a86d1864a679f6717a6f966c772bc6405d024d16ccf2d1fb6b8e",
+      "sourcePages": [
+        27
+      ]
+    },
+    {
+      "id": "NDMC04-P28-01",
+      "sourceId": "NDMC-04",
+      "page": 28,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p28-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p28-01-thumb.png",
+      "width": 195,
+      "height": 279,
+      "captionKo": "구호 식량 전달 현장 1",
+      "sourceCaption": "PENGAGIHAN CATUAN MAKANAN",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문에 실린 4장 합성 배치에서 개별 사진 영역을 분리. 주민 이름·주택 주소·촬영일·사진별 마을은 원문에 명시되지 않아 추가하지 않음.",
+      "crop": {
+        "bbox": [
+          569.169451,
+          192.484397,
+          639.536993,
+          293.038469
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image141.jpg",
+        "sourcePixelBBox": [
+          11,
+          11,
+          206,
+          290
+        ],
+        "sourceImageSize": [
+          419,
+          587
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "d4525dc6842354730470a376de93ecf9b74fbc1ff34f7567a9dc1e1bec321153",
+      "thumbnailSha256": "d4525dc6842354730470a376de93ecf9b74fbc1ff34f7567a9dc1e1bec321153",
+      "sourcePages": [
+        28
+      ]
+    },
+    {
+      "id": "NDMC04-P28-02",
+      "sourceId": "NDMC-04",
+      "page": 28,
+      "index": 2,
+      "src": "assets/disaster-photos/flood/ndmc04-p28-02.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p28-02-thumb.png",
+      "width": 194,
+      "height": 279,
+      "captionKo": "구호 식량 전달 현장 2",
+      "sourceCaption": "PENGAGIHAN CATUAN MAKANAN",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문에 실린 4장 합성 배치에서 개별 사진 영역을 분리. 주민 이름·주택 주소·촬영일·사진별 마을은 원문에 명시되지 않아 추가하지 않음.",
+      "crop": {
+        "bbox": [
+          642.063007,
+          192.484397,
+          712.06969,
+          293.038469
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image141.jpg",
+        "sourcePixelBBox": [
+          213,
+          11,
+          407,
+          290
+        ],
+        "sourceImageSize": [
+          419,
+          587
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "d27a1e4809c145ff042eef46f3cbfc7a96b1db738c3e9592eb01f71b7aed06ee",
+      "thumbnailSha256": "d27a1e4809c145ff042eef46f3cbfc7a96b1db738c3e9592eb01f71b7aed06ee",
+      "sourcePages": [
+        28
+      ]
+    },
+    {
+      "id": "NDMC04-P28-03",
+      "sourceId": "NDMC-04",
+      "page": 28,
+      "index": 3,
+      "src": "assets/disaster-photos/flood/ndmc04-p28-03.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p28-03-thumb.png",
+      "width": 195,
+      "height": 277,
+      "captionKo": "구호 식량 전달 현장 3",
+      "sourceCaption": "PENGAGIHAN CATUAN MAKANAN",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문에 실린 4장 합성 배치에서 개별 사진 영역을 분리. 주민 이름·주택 주소·촬영일·사진별 마을은 원문에 명시되지 않아 추가하지 않음.",
+      "crop": {
+        "bbox": [
+          569.169451,
+          295.561331,
+          639.536993,
+          395.394585
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image141.jpg",
+        "sourcePixelBBox": [
+          11,
+          297,
+          206,
+          574
+        ],
+        "sourceImageSize": [
+          419,
+          587
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "5493496b1e33a84de4f3037cabce1050084f5d45cbb7f30955d0d0e005a1e800",
+      "thumbnailSha256": "5493496b1e33a84de4f3037cabce1050084f5d45cbb7f30955d0d0e005a1e800",
+      "sourcePages": [
+        28
+      ]
+    },
+    {
+      "id": "NDMC04-P28-04",
+      "sourceId": "NDMC-04",
+      "page": 28,
+      "index": 4,
+      "src": "assets/disaster-photos/flood/ndmc04-p28-04.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p28-04-thumb.png",
+      "width": 194,
+      "height": 277,
+      "captionKo": "구호 식량 전달 현장 4",
+      "sourceCaption": "PENGAGIHAN CATUAN MAKANAN",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문에 실린 4장 합성 배치에서 개별 사진 영역을 분리. 주민 이름·주택 주소·촬영일·사진별 마을은 원문에 명시되지 않아 추가하지 않음.",
+      "crop": {
+        "bbox": [
+          642.063007,
+          295.561331,
+          712.06969,
+          395.394585
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image141.jpg",
+        "sourcePixelBBox": [
+          213,
+          297,
+          407,
+          574
+        ],
+        "sourceImageSize": [
+          419,
+          587
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "1237383e29047f307d4e402a9816b4216732c92db9d83db3106a5cd4ae1ca488",
+      "thumbnailSha256": "1237383e29047f307d4e402a9816b4216732c92db9d83db3106a5cd4ae1ca488",
+      "sourcePages": [
+        28
+      ]
+    },
+    {
+      "id": "NDMC04-P29-01",
+      "sourceId": "NDMC-04",
+      "page": 29,
+      "index": 1,
+      "src": "assets/disaster-photos/flood/ndmc04-p29-01.png",
+      "thumbnailSrc": "assets/disaster-photos/flood/ndmc04-p29-01-thumb.png",
+      "width": 302,
+      "height": 200,
+      "captionKo": "침수 구간 주민 수송 차량 배치",
+      "sourceCaption": "LOKASI PENGKERAHAN ASET PELBAGAI AGENSI",
+      "locationName": null,
+      "capturedAt": null,
+      "datePrecision": null,
+      "eventIds": [
+        "NDMC-HIST-FLOOD-20250122"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "자산 배치 지도에 삽입된 수송 대응 사진. 지도상의 개별 주택 표기는 전사하지 않음. 촬영일 미확인.",
+      "crop": {
+        "bbox": [
+          101.76,
+          60.0,
+          210.6,
+          132.24
+        ],
+        "coordinateSystem": "pdf_points_top_left",
+        "sourceImageName": "Image145.jpg",
+        "sourcePixelBBox": [
+          0,
+          0,
+          302,
+          200
+        ],
+        "sourceImageSize": [
+          302,
+          200
+        ],
+        "method": "native_pdf_image_crop"
+      },
+      "additionalSourcePages": [],
+      "sha256": "c74733f12586d46246a0dae8dd8e627149254d62102e2c8cc4b3b92d1fb6ceea",
+      "thumbnailSha256": "c74733f12586d46246a0dae8dd8e627149254d62102e2c8cc4b3b92d1fb6ceea",
+      "sourcePages": [
+        29
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 1,
+        "sourceImage": "Image6",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 1,
+        "sourceImage": "Image13",
+        "reason": "표지 배경 하늘 사진. 해당 강풍 현장 사진이라는 근거 없음."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 2,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 4,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 5,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 6,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 6,
+        "sourceImage": "Image37",
+        "reason": "강우 예보 그래프로 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 7,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 7,
+        "sourceImage": "Image40",
+        "reason": "기상 경보 지도·공지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 8,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 8,
+        "sourceImage": "Image45",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 8,
+        "sourceImage": "Image47",
+        "reason": "기상 경보 지도·공지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 9,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 9,
+        "sourceImage": "Image50",
+        "reason": "보도자료·전력 공급 공지 화면으로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 10,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 10,
+        "sourceImage": "Image54",
+        "reason": "지역 지도 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 11,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 11,
+        "sourceImage": "Image57",
+        "reason": "지역 지도 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 12,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 13,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 14,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 15,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 16,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 17,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 18,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 19,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 20,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 21,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 22,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 23,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 24,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 25,
+        "sourceImage": "Image86",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 26,
+        "sourceImage": "Image86",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 26,
+        "sourceImage": "Image90",
+        "reason": "지역 지도 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 27,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 28,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 29,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 30,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 31,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 32,
+        "sourceImage": "Image86",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 33,
+        "sourceImage": "Image86",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 33,
+        "sourceImage": "Image112",
+        "reason": "지역 지도 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 34,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 35,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 36,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 37,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 38,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 39,
+        "sourceImage": "Image86",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 40,
+        "sourceImage": "Image86",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 40,
+        "sourceImage": "Image135",
+        "reason": "지역 지도 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 41,
+        "sourceImage": "Image86",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 42,
+        "sourceImage": "Image86",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 42,
+        "sourceImage": "Image140",
+        "reason": "지역 지도 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 43,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 44,
+        "sourceImage": "Image17",
+        "reason": "문서 서식·머리글·장식 이미지로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-01",
+      "detail": {
+        "page": 44,
+        "sourceImage": "Image146",
+        "reason": "보도자료·전력 공급 공지 화면으로 현장 사진이 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-03",
+      "detail": {
+        "pages": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          27,
+          28,
+          29,
+          30
+        ],
+        "reason": "로고·장식·연혁 아이콘·표·공문·제안문 및 사진이 아닌 페이지. 28쪽은 문서 촬영본으로 현장 사진에서 제외."
+      }
+    },
+    {
+      "sourceId": "NDMC-03",
+      "detail": {
+        "pages": [
+          3,
+          6
+        ],
+        "reason": "위치 안내 지도·위성 지도는 현장 사진이 아니므로 제외."
+      }
+    },
+    {
+      "sourceId": "NDMC-03",
+      "detail": {
+        "page": 8,
+        "imageIndices": [
+          4,
+          5
+        ],
+        "sourcePages": [
+          8,
+          9
+        ],
+        "reason": "9쪽에 같은 정리 사진이 반복 수록. 9쪽의 더 완전한 사진 영역 사용."
+      }
+    },
+    {
+      "sourceId": "NDMC-03",
+      "detail": {
+        "page": 13,
+        "imageIndices": [
+          3,
+          4
+        ],
+        "sourcePages": [
+          13,
+          14
+        ],
+        "reason": "14쪽에 같은 옹벽 사진이 더 완전하게 수록. 14쪽 사용."
+      }
+    },
+    {
+      "sourceId": "NDMC-03",
+      "detail": {
+        "page": 16,
+        "imageIndices": [
+          3
+        ],
+        "sourcePages": [
+          16,
+          17
+        ],
+        "reason": "17쪽에 같은 정리 후 사진이 크게 수록. 17쪽 사용."
+      }
+    },
+    {
+      "sourceId": "NDMC-03",
+      "detail": {
+        "page": 21,
+        "imageIndices": [
+          0,
+          1
+        ],
+        "sourcePages": [
+          20,
+          21
+        ],
+        "reason": "20쪽과 동일한 사진을 다른 해상도로 반복 수록. 전경을 대조하여 20쪽 사진만 사용."
+      }
+    },
+    {
+      "sourceId": "NDMC-03",
+      "detail": {
+        "pages": [
+          23,
+          29
+        ],
+        "imageIndices": [
+          0
+        ],
+        "reason": "사진 객체가 페이지 밖에 있어 원문 페이지에서 보이지 않음."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "pages": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          30,
+          31,
+          33
+        ],
+        "reason": "기상 안내·차트·표·지도·텍스트만 있는 페이지로 현장 사진 없음."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          33
+        ],
+        "image": "Image5.png",
+        "reason": "반복 슬라이드 배경. 현장 사진 아님."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "page": 1,
+        "image": "Image7.png",
+        "reason": "보고서 제목 배너."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "pages": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "reason": "각 페이지의 위치 지도·연결선은 사진에서 제외."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "page": 22,
+        "image": "Image111.jpg",
+        "duplicateOf": "NDMC04-P24-01",
+        "reason": "p24 고해상도 사진과 동일한 수송 지원 장면."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "page": 25,
+        "image": "Image122.jpg",
+        "reason": "자산 배치 지도."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "page": 25,
+        "image": "Image127.png",
+        "reason": "지도 기호."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "page": 25,
+        "image": "Image125.jpg",
+        "duplicateOf": "NDMC04-P15-01",
+        "reason": "p15 보트 사진의 작은 변형. 날짜 충돌은 대표 사진에 명시."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "page": 29,
+        "image": "Image122.jpg",
+        "reason": "자산 배치 지도."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "page": 29,
+        "image": "Image127.png",
+        "reason": "지도 기호."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "page": 29,
+        "image": "Image144.jpg",
+        "duplicateOf": "NDMC04-P15-01",
+        "reason": "p15 보트 사진의 작은 변형."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "page": 29,
+        "image": "Image126.jpg",
+        "duplicateOf": "NDMC04-P25-01",
+        "reason": "p25 보트 사진과 동일."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "page": 29,
+        "image": "Image129.jpg",
+        "duplicateOf": "NDMC04-P25-02",
+        "reason": "p25 Lamunin 소방서 사진과 동일."
+      }
+    },
+    {
+      "sourceId": "NDMC-04",
+      "detail": {
+        "page": 32,
+        "reason": "2024-05-23부터 화재 피해 가구가 입주한 주거시설 설명과 지도. 2025 Tutong 홍수 현장 사진 또는 현재 대피시설 이용 증거로 오인될 수 있어 제외."
+      }
+    }
+  ]
+}

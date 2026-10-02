@@ -1,0 +1,2558 @@
+{
+  "version": "1",
+  "sourceId": "NDMC-03",
+  "sourceSha256": "f7ff3457fc4a88fc172da2d0a137d0b72a4a8ba1d8745fa6245192c3845cceca",
+  "photos": [
+    {
+      "id": "NDMC-03-P08-01",
+      "sourceId": "NDMC-03",
+      "page": 8,
+      "index": 1,
+      "sourcePages": [
+        8
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P08-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P08-01-thumb.png",
+      "width": 544,
+      "height": 444,
+      "captionKo": "첫 산사태 발생 당시 현장",
+      "sourceCaption": "Ogos 2020 - Kejadian Pertama Tanah Susur dilaporkan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "발생 월을 명시한 사진 구간. 촬영 일자는 없음. 원문 문맥 날짜 2020-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          36.1929,
+          67.2906,
+          231.9843,
+          227.2718
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 108,
+        "rasterPixelBox": [
+          0,
+          0,
+          544,
+          444
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "9e60b0742eb31a7b7e36d78092db49b2bae3bb62a658c83aea22d2f0c4d5faf8"
+    },
+    {
+      "id": "NDMC-03-P08-02",
+      "sourceId": "NDMC-03",
+      "page": 8,
+      "index": 2,
+      "sourcePages": [
+        8
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P08-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P08-02-thumb.png",
+      "width": 593,
+      "height": 382,
+      "captionKo": "첫 산사태 발생 당시 현장",
+      "sourceCaption": "Ogos 2020 - Kejadian Pertama Tanah Susur dilaporkan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "발생 월을 명시한 사진 구간. 촬영 일자는 없음. 원문 문맥 날짜 2020-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          238.297,
+          78.5141,
+          451.6156,
+          216.0611
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 107,
+        "rasterPixelBox": [
+          0,
+          0,
+          593,
+          382
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "3535ef86c9770ee640ab9ef2652804701f215ea5859ea16f3ad915370205d879"
+    },
+    {
+      "id": "NDMC-03-P08-03",
+      "sourceId": "NDMC-03",
+      "page": 8,
+      "index": 3,
+      "sourcePages": [
+        8
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P08-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P08-03-thumb.png",
+      "width": 510,
+      "height": 382,
+      "captionKo": "첫 산사태 관련 현장·정리 작업",
+      "sourceCaption": "Ogos 2020 - Kejadian Pertama Tanah Susur dilaporkan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "발생 월을 명시한 사진 구간. 촬영 일자는 없음. 원문 문맥 날짜 2020-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          461.2124,
+          78.5141,
+          644.6084,
+          216.0611
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 109,
+        "rasterPixelBox": [
+          0,
+          0,
+          510,
+          382
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "069acc905810ce6a04601226ff04997ff08829ae20cee68a2a7e723c52961899"
+    },
+    {
+      "id": "NDMC-03-P09-01",
+      "sourceId": "NDMC-03",
+      "page": 9,
+      "index": 1,
+      "sourcePages": [
+        9
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P09-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P09-01-thumb.png",
+      "width": 574,
+      "height": 431,
+      "captionKo": "2020년 9월 산사태 잔해 정리",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada September 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-09",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "같은 사진의 반복 수록은 sourcePages에 보존. 작업 월은 캡션 근거. 원문 문맥 날짜 2020-09는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          8.1576,
+          69.6509,
+          214.62,
+          224.4977
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 121,
+        "rasterPixelBox": [
+          0,
+          0,
+          574,
+          431
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "36c605c5880e1a4618785fd34aab5b655f154a536917e08b99663d975b3679ca"
+    },
+    {
+      "id": "NDMC-03-P09-02",
+      "sourceId": "NDMC-03",
+      "page": 9,
+      "index": 2,
+      "sourcePages": [
+        9
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P09-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P09-02-thumb.png",
+      "width": 592,
+      "height": 431,
+      "captionKo": "2020년 9월 산사태 잔해 정리",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada September 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-09",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "같은 사진의 반복 수록은 sourcePages에 보존. 작업 월은 캡션 근거. 원문 문맥 날짜 2020-09는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          8.6181,
+          237.6516,
+          221.7081,
+          392.498
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 122,
+        "rasterPixelBox": [
+          0,
+          0,
+          592,
+          431
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "85003b2bc6983f87c97f2899606e7f461b27b1702621961d241c43aee5497926"
+    },
+    {
+      "id": "NDMC-03-P09-03",
+      "sourceId": "NDMC-03",
+      "page": 9,
+      "index": 3,
+      "sourcePages": [
+        8,
+        9
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P09-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P09-03-thumb.png",
+      "width": 592,
+      "height": 431,
+      "captionKo": "2020년 9월 산사태 잔해 정리",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada September 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-09",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "같은 사진의 반복 수록은 sourcePages에 보존. 작업 월은 캡션 근거. 원문 문맥 날짜 2020-09는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          230.62,
+          68.33,
+          443.7,
+          223.17
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 110,
+        "rasterPixelBox": [
+          0,
+          0,
+          592,
+          431
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "537f06c26b6cf4b49bcc4c800c73a5b49ef10cf82e80164b36879c9b6ad2b47a"
+    },
+    {
+      "id": "NDMC-03-P09-04",
+      "sourceId": "NDMC-03",
+      "page": 9,
+      "index": 4,
+      "sourcePages": [
+        9
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P09-04.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P09-04-thumb.png",
+      "width": 633,
+      "height": 430,
+      "captionKo": "2020년 9월 산사태 잔해 정리",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada September 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-09",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "같은 사진의 반복 수록은 sourcePages에 보존. 작업 월은 캡션 근거. 원문 문맥 날짜 2020-09는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          460.5005,
+          68.3279,
+          688.7547,
+          223.1747
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 123,
+        "rasterPixelBox": [
+          0,
+          0,
+          633,
+          430
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "e775898db18feec6bdec1d509b6913cdf7a43256a5913d54fdd1e0133bee7b0b"
+    },
+    {
+      "id": "NDMC-03-P09-05",
+      "sourceId": "NDMC-03",
+      "page": 9,
+      "index": 5,
+      "sourcePages": [
+        8,
+        9
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P09-05.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P09-05-thumb.png",
+      "width": 633,
+      "height": 431,
+      "captionKo": "2020년 9월 산사태 잔해 정리",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada September 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-09",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "같은 사진의 반복 수록은 sourcePages에 보존. 작업 월은 캡션 근거. 원문 문맥 날짜 2020-09는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          218.9821,
+          237.6516,
+          447.2383,
+          392.7953
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 111,
+        "rasterPixelBox": [
+          0,
+          0,
+          633,
+          431
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "4efce7784971feb19260e39dfec52deeb2bc528cbc497860c3d79d954be27486"
+    },
+    {
+      "id": "NDMC-03-P10-01",
+      "sourceId": "NDMC-03",
+      "page": 10,
+      "index": 1,
+      "sourcePages": [
+        10
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P10-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P10-01-thumb.png",
+      "width": 565,
+      "height": 424,
+      "captionKo": "2020년 10월 후속 정리 현장",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada Oktober 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-10",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2020-10는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          12.9905,
+          15.5376,
+          216.0849,
+          167.8584
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 137,
+        "rasterPixelBox": [
+          0,
+          0,
+          565,
+          424
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "8739d2e049f94bd5eec8c004f549e4cc6b936b04fec86046dc0d19bd7d5d55b9"
+    },
+    {
+      "id": "NDMC-03-P10-02",
+      "sourceId": "NDMC-03",
+      "page": 10,
+      "index": 2,
+      "sourcePages": [
+        10
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P10-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P10-02-thumb.png",
+      "width": 565,
+      "height": 424,
+      "captionKo": "2020년 10월 후속 정리 현장",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada Oktober 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-10",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2020-10는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          243.8916,
+          15.5376,
+          446.986,
+          167.8584
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 133,
+        "rasterPixelBox": [
+          0,
+          0,
+          565,
+          424
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "b870261ba6d9780904200fd83acf4cb3f8652aa14bd64918528954977d15cd5e"
+    },
+    {
+      "id": "NDMC-03-P10-03",
+      "sourceId": "NDMC-03",
+      "page": 10,
+      "index": 3,
+      "sourcePages": [
+        10
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P10-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P10-03-thumb.png",
+      "width": 565,
+      "height": 424,
+      "captionKo": "2020년 10월 후속 정리 현장",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada Oktober 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-10",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2020-10는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          476.1085,
+          15.5376,
+          679.2029,
+          167.8584
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 134,
+        "rasterPixelBox": [
+          0,
+          0,
+          565,
+          424
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "d7fd1984ea64f9adf87b846121960c199b9144b6cbe03aed883909303971be9b"
+    },
+    {
+      "id": "NDMC-03-P10-04",
+      "sourceId": "NDMC-03",
+      "page": 10,
+      "index": 4,
+      "sourcePages": [
+        10
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P10-04.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P10-04-thumb.png",
+      "width": 598,
+      "height": 448,
+      "captionKo": "2020년 10월 후속 정리 현장",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada Oktober 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-10",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2020-10는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          108.5943,
+          189.2549,
+          323.5755,
+          350.4909
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 136,
+        "rasterPixelBox": [
+          0,
+          0,
+          598,
+          448
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "bcb425f920f9672bc44198660c1af007ea036e4100657542297ffe8ea60d5274"
+    },
+    {
+      "id": "NDMC-03-P10-05",
+      "sourceId": "NDMC-03",
+      "page": 10,
+      "index": 5,
+      "sourcePages": [
+        10
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P10-05.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P10-05-thumb.png",
+      "width": 598,
+      "height": 448,
+      "captionKo": "2020년 10월 후속 정리 현장",
+      "sourceCaption": "Kerja-kerja pembersihan dilaksanakan pada Oktober 2020",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2020-10",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2020-10는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          362.6744,
+          189.2549,
+          577.6556,
+          350.4909
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 135,
+        "rasterPixelBox": [
+          0,
+          0,
+          598,
+          448
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "460b0fe1ac4278ee7557ee0f6d3c86091106c2185ec7cb45b1ef1729190aaeac"
+    },
+    {
+      "id": "NDMC-03-P11-01",
+      "sourceId": "NDMC-03",
+      "page": 11,
+      "index": 1,
+      "sourcePages": [
+        11
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P11-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P11-01-thumb.png",
+      "width": 564,
+      "height": 423,
+      "captionKo": "2021년 1월 옹벽 설치 후 현장",
+      "sourceCaption": "Kerja-kerja pemasangan dinding penahan konkrit. Gambar diambil pada Januari 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2021-01",
+      "datePrecision": "month",
+      "captionDate": "2021-01",
+      "captionDatePrecision": "month",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "하나의 합성 배열로 수록된 원본 네 사진을 각각 분리. 새 이미지를 합성하지 않음.",
+      "crop": {
+        "bbox": [
+          46.86,
+          71.09,
+          253.7,
+          226.1
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 147,
+        "rasterPixelBox": [
+          0,
+          0,
+          564,
+          423
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "4bd699b1c99906d44cfe1558ae4a259c1be6378f01065a6060e4dc464b4c6257"
+    },
+    {
+      "id": "NDMC-03-P11-02",
+      "sourceId": "NDMC-03",
+      "page": 11,
+      "index": 2,
+      "sourcePages": [
+        11
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P11-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P11-02-thumb.png",
+      "width": 560,
+      "height": 423,
+      "captionKo": "2021년 1월 옹벽 설치 후 현장",
+      "sourceCaption": "Kerja-kerja pemasangan dinding penahan konkrit. Gambar diambil pada Januari 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2021-01",
+      "datePrecision": "month",
+      "captionDate": "2021-01",
+      "captionDatePrecision": "month",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "하나의 합성 배열로 수록된 원본 네 사진을 각각 분리. 새 이미지를 합성하지 않음.",
+      "crop": {
+        "bbox": [
+          271.2,
+          71.09,
+          476.56,
+          226.1
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 147,
+        "rasterPixelBox": [
+          612,
+          0,
+          1172,
+          423
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "f4c0fee14497e022bd8b1821341a2f94cb802af417d0b61228ff3dae2ba7d1f8"
+    },
+    {
+      "id": "NDMC-03-P11-03",
+      "sourceId": "NDMC-03",
+      "page": 11,
+      "index": 3,
+      "sourcePages": [
+        11
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P11-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P11-03-thumb.png",
+      "width": 564,
+      "height": 421,
+      "captionKo": "2021년 1월 옹벽 설치 후 현장",
+      "sourceCaption": "Kerja-kerja pemasangan dinding penahan konkrit. Gambar diambil pada Januari 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2021-01",
+      "datePrecision": "month",
+      "captionDate": "2021-01",
+      "captionDatePrecision": "month",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "하나의 합성 배열로 수록된 원본 네 사진을 각각 분리. 새 이미지를 합성하지 않음.",
+      "crop": {
+        "bbox": [
+          46.86,
+          243.6,
+          253.7,
+          398.13
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 147,
+        "rasterPixelBox": [
+          0,
+          471,
+          564,
+          892
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "bf3fba74de1392f57f093313e445394256a0b11993b628daf5ca92cf4015d145"
+    },
+    {
+      "id": "NDMC-03-P11-04",
+      "sourceId": "NDMC-03",
+      "page": 11,
+      "index": 4,
+      "sourcePages": [
+        11
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P11-04.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P11-04-thumb.png",
+      "width": 560,
+      "height": 421,
+      "captionKo": "2021년 1월 옹벽 설치 후 현장",
+      "sourceCaption": "Kerja-kerja pemasangan dinding penahan konkrit. Gambar diambil pada Januari 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2021-01",
+      "datePrecision": "month",
+      "captionDate": "2021-01",
+      "captionDatePrecision": "month",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "하나의 합성 배열로 수록된 원본 네 사진을 각각 분리. 새 이미지를 합성하지 않음.",
+      "crop": {
+        "bbox": [
+          271.2,
+          243.6,
+          476.56,
+          398.13
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 147,
+        "rasterPixelBox": [
+          612,
+          471,
+          1172,
+          892
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "31a5d0618080318a6787ee3b1b8e53e54dd098ac4b5ec068998d10c9a4017ed1"
+    },
+    {
+      "id": "NDMC-03-P12-01",
+      "sourceId": "NDMC-03",
+      "page": 12,
+      "index": 1,
+      "sourcePages": [
+        12
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P12-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P12-01-thumb.png",
+      "width": 602,
+      "height": 451,
+      "captionKo": "2021년 8월 두 번째 산사태 현장",
+      "sourceCaption": "Keadaan tapak pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2021-08",
+      "datePrecision": "month",
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "폭우 중 이틀간 지반 이동이 있었다는 해당 페이지 설명에 연결.",
+      "crop": {
+        "bbox": [
+          18.4332,
+          66.4199,
+          235.0561,
+          228.887
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 155,
+        "rasterPixelBox": [
+          0,
+          0,
+          602,
+          451
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "39ba60c9a961c346f3334e640d439063e458a11172b105f6b2fdfc67deccac78"
+    },
+    {
+      "id": "NDMC-03-P12-02",
+      "sourceId": "NDMC-03",
+      "page": 12,
+      "index": 2,
+      "sourcePages": [
+        12
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P12-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P12-02-thumb.png",
+      "width": 602,
+      "height": 451,
+      "captionKo": "2021년 8월 두 번째 산사태 현장",
+      "sourceCaption": "Keadaan tapak pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2021-08",
+      "datePrecision": "month",
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "폭우 중 이틀간 지반 이동이 있었다는 해당 페이지 설명에 연결.",
+      "crop": {
+        "bbox": [
+          244.0325,
+          66.8136,
+          460.6554,
+          229.2807
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 157,
+        "rasterPixelBox": [
+          0,
+          0,
+          602,
+          451
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "4493fa95e08f185212c77dc73535048f83fabb3d773bfba7e54af842c511b82e"
+    },
+    {
+      "id": "NDMC-03-P12-03",
+      "sourceId": "NDMC-03",
+      "page": 12,
+      "index": 3,
+      "sourcePages": [
+        12
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P12-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P12-03-thumb.png",
+      "width": 602,
+      "height": 451,
+      "captionKo": "2021년 8월 두 번째 산사태 현장",
+      "sourceCaption": "Keadaan tapak pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "폭우 중 이틀간 지반 이동이 있었다는 해당 페이지 설명에 연결. 원문 문맥 날짜 2021-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          17.2905,
+          238.4198,
+          233.9134,
+          400.8869
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 156,
+        "rasterPixelBox": [
+          0,
+          0,
+          602,
+          451
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "ccfe8b76f04a402d64ae5e23b6d112f819e5c7166d29df8fa1b8731a5df1eebd"
+    },
+    {
+      "id": "NDMC-03-P12-04",
+      "sourceId": "NDMC-03",
+      "page": 12,
+      "index": 4,
+      "sourcePages": [
+        12
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P12-04.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P12-04-thumb.png",
+      "width": 545,
+      "height": 451,
+      "captionKo": "2021년 8월 두 번째 산사태 현장",
+      "sourceCaption": "Keadaan tapak pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "폭우 중 이틀간 지반 이동이 있었다는 해당 페이지 설명에 연결. 원문 문맥 날짜 2021-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          244.45,
+          238.42,
+          461.06,
+          400.88
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 159,
+        "rasterPixelBox": [
+          0,
+          136,
+          545,
+          587
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "b8aef55b7e493633aed4401494dc98f29dced4da41ce3ef2f0ff99d35859de6e"
+    },
+    {
+      "id": "NDMC-03-P12-05",
+      "sourceId": "NDMC-03",
+      "page": 12,
+      "index": 5,
+      "sourcePages": [
+        12
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P12-05.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P12-05-thumb.png",
+      "width": 602,
+      "height": 451,
+      "captionKo": "2021년 8월 두 번째 산사태 현장",
+      "sourceCaption": "Keadaan tapak pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "폭우 중 이틀간 지반 이동이 있었다는 해당 페이지 설명에 연결. 원문 문맥 날짜 2021-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          471.2826,
+          237.3465,
+          687.9055,
+          399.8136
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 158,
+        "rasterPixelBox": [
+          0,
+          0,
+          602,
+          451
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "9275d5a6c65b42a9df9be06c643b69aeeac29cfb77d6e1cdff5b687ca3aacf52"
+    },
+    {
+      "id": "NDMC-03-P13-01",
+      "sourceId": "NDMC-03",
+      "page": 13,
+      "index": 1,
+      "sourcePages": [
+        13
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P13-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P13-01-thumb.png",
+      "width": 730,
+      "height": 411,
+      "captionKo": "2021년 8월 잔해 제거 작업",
+      "sourceCaption": "Kerja-kerja pembersihan sedang dilaksanakan pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2021-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          11.3492,
+          73.5849,
+          273.9907,
+          221.3208
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 169,
+        "rasterPixelBox": [
+          0,
+          0,
+          730,
+          411
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "fcea45413b149118c2f8f7d93547f2cc9386eba68441cacf5625eb7248760786"
+    },
+    {
+      "id": "NDMC-03-P13-02",
+      "sourceId": "NDMC-03",
+      "page": 13,
+      "index": 2,
+      "sourcePages": [
+        13
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P13-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P13-02-thumb.png",
+      "width": 623,
+      "height": 411,
+      "captionKo": "2021년 8월 잔해 제거 작업",
+      "sourceCaption": "Kerja-kerja pembersihan sedang dilaksanakan pada Ogos 2021",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2021-08",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2021-08는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          280.87,
+          73.59,
+          505.0,
+          221.31
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 170,
+        "rasterPixelBox": [
+          0,
+          0,
+          623,
+          411
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "104fa80399c2687fef31e188d3fe488cf6df01abf7c3da617c5d4cb29ffab59c"
+    },
+    {
+      "id": "NDMC-03-P14-01",
+      "sourceId": "NDMC-03",
+      "page": 14,
+      "index": 1,
+      "sourcePages": [
+        13,
+        14
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P14-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P14-01-thumb.png",
+      "width": 1280,
+      "height": 720,
+      "captionKo": "두 번째 산사태 이후 콘크리트 블록 옹벽",
+      "sourceCaption": "Pemasangan dinding penahan batu (concrete block)",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "13쪽의 2차 발생 후 공사 구간에 연결된 동일 사진. 개별 촬영일 미기재.",
+      "crop": {
+        "bbox": [
+          21.132,
+          105.1778,
+          360.0,
+          295.791
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 172,
+        "rasterPixelBox": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "c24fd1eff2e43e3b7d2f71fa68d70c81ccde5e2fdf24b31df8dbae6bfdaaf223"
+    },
+    {
+      "id": "NDMC-03-P14-02",
+      "sourceId": "NDMC-03",
+      "page": 14,
+      "index": 2,
+      "sourcePages": [
+        13,
+        14
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P14-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P14-02-thumb.png",
+      "width": 1280,
+      "height": 719,
+      "captionKo": "두 번째 산사태 이후 콘크리트 블록 옹벽",
+      "sourceCaption": "Pemasangan dinding penahan batu (concrete block)",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "13쪽의 2차 발생 후 공사 구간에 연결된 동일 사진. 개별 촬영일 미기재.",
+      "crop": {
+        "bbox": [
+          371.6225,
+          105.1778,
+          710.9619,
+          295.7911
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 171,
+        "rasterPixelBox": [
+          0,
+          0,
+          1280,
+          719
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "c7ef5df9601822b59a120d1a25b530c6c8d34f88d80d2ebef13b89bbb6743dea"
+    },
+    {
+      "id": "NDMC-03-P15-01",
+      "sourceId": "NDMC-03",
+      "page": 15,
+      "index": 1,
+      "sourcePages": [
+        15
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P15-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P15-01-thumb.png",
+      "width": 540,
+      "height": 405,
+      "captionKo": "2022년 12월 27일 세 번째 산사태",
+      "sourceCaption": "Gambar kejadian tanah susur pada 27/12/2022",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2022-12-27",
+      "datePrecision": "day",
+      "captionDate": "2022-12-27",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-20221227"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          6.7917,
+          74.9062,
+          360.0001,
+          339.8125
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 186,
+        "rasterPixelBox": [
+          0,
+          0,
+          540,
+          405
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "07677cc14ffb746c37bc5ddc25deafa1aa2772b72f45d1679d841c14d0369fda"
+    },
+    {
+      "id": "NDMC-03-P15-02",
+      "sourceId": "NDMC-03",
+      "page": 15,
+      "index": 2,
+      "sourcePages": [
+        15
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P15-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P15-02-thumb.png",
+      "width": 540,
+      "height": 405,
+      "captionKo": "2022년 12월 27일 세 번째 산사태",
+      "sourceCaption": "Gambar kejadian tanah susur pada 27/12/2022",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2022-12-27",
+      "datePrecision": "day",
+      "captionDate": "2022-12-27",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-20221227"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          366.7914,
+          74.9055,
+          710.5413,
+          339.813
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 187,
+        "rasterPixelBox": [
+          0,
+          0,
+          540,
+          405
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "4b7ed8f45e804b11ca6886bcd0e9e8c72be017d71fd6c9737cd11fdef04a3898"
+    },
+    {
+      "id": "NDMC-03-P16-01",
+      "sourceId": "NDMC-03",
+      "page": 16,
+      "index": 1,
+      "sourcePages": [
+        16
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P16-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P16-01-thumb.png",
+      "width": 704,
+      "height": 396,
+      "captionKo": "세 번째 산사태 이후 토사 제거 작업",
+      "sourceCaption": "Kerja-kerja pembuangan serpihan tanah sedang dilaksanakan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-20221227"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "완료일 2023-04-26을 설명하는 구간의 작업 중 사진. 개별 촬영일은 미기재.",
+      "crop": {
+        "bbox": [
+          7.3996,
+          66.1673,
+          231.8359,
+          237.2742
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 195,
+        "rasterPixelBox": [
+          0,
+          0,
+          704,
+          396
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "0f2c7e4ffa0c300fff29c3f7e2589aaf84675072b48aaa57007dc4af957386f0"
+    },
+    {
+      "id": "NDMC-03-P16-02",
+      "sourceId": "NDMC-03",
+      "page": 16,
+      "index": 2,
+      "sourcePages": [
+        16
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P16-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P16-02-thumb.png",
+      "width": 674,
+      "height": 306,
+      "captionKo": "세 번째 산사태 이후 토사 제거 작업",
+      "sourceCaption": "Kerja-kerja pembuangan serpihan tanah sedang dilaksanakan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-20221227"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "완료일 2023-04-26을 설명하는 구간의 작업 중 사진. 개별 촬영일은 미기재.",
+      "crop": {
+        "bbox": [
+          236.18,
+          66.17,
+          539.59,
+          237.27
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 196,
+        "rasterPixelBox": [
+          0,
+          112,
+          674,
+          418
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "09e43c0454036cb4bc79a3c6ad3dc60d58df7e82fe76a933aa51fc1c00ec850c"
+    },
+    {
+      "id": "NDMC-03-P17-01",
+      "sourceId": "NDMC-03",
+      "page": 17,
+      "index": 1,
+      "sourcePages": [
+        16,
+        17
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P17-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P17-01-thumb.png",
+      "width": 1024,
+      "height": 768,
+      "captionKo": "2023년 4월 토사 제거 후 현장",
+      "sourceCaption": "Selepas kerja-kerja pembuangan serpihan tanah dilaksanakan pada April 2023",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2023-04",
+      "captionDatePrecision": "month",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-20221227"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": " 원문 문맥 날짜 2023-04는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          57.9,
+          8.0625,
+          662.0999,
+          347.1309
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 197,
+        "rasterPixelBox": [
+          0,
+          0,
+          1024,
+          768
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "f6023db48d6721b15b313adef5747735aae8ea2f8d3598cf1ebcc819b9ecde31"
+    },
+    {
+      "id": "NDMC-03-P18-01",
+      "sourceId": "NDMC-03",
+      "page": 18,
+      "index": 1,
+      "sourcePages": [
+        18
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P18-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P18-01-thumb.png",
+      "width": 638,
+      "height": 479,
+      "captionKo": "토사 정리 후 사면과 블록 옹벽",
+      "sourceCaption": "Keadaan cerun setelah kerja-kerja pembersihan siap dilaksanakan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [],
+      "reportIds": [],
+      "groupIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING"
+      ],
+      "context": "group",
+      "relationshipNote": "원문에 촬영일과 발생 회차가 명시되지 않아 같은 장소의 참고 사진으로만 연결. PDF의 주택번호 주석은 추출하지 않음.",
+      "crop": {
+        "bbox": [
+          12.4844,
+          28.7119,
+          367.8257,
+          294.4542
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 213,
+        "rasterPixelBox": [
+          0,
+          0,
+          638,
+          479
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "82d0752c7a2c7fee58d40a16dc38a48f97503ee1022fa176ca931e548e8268c8"
+    },
+    {
+      "id": "NDMC-03-P18-02",
+      "sourceId": "NDMC-03",
+      "page": 18,
+      "index": 2,
+      "sourcePages": [
+        18
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P18-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P18-02-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "토사 정리 후 사면과 블록 옹벽",
+      "sourceCaption": "Keadaan cerun setelah kerja-kerja pembersihan siap dilaksanakan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [],
+      "reportIds": [],
+      "groupIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING"
+      ],
+      "context": "group",
+      "relationshipNote": "원문에 촬영일과 발생 회차가 명시되지 않아 같은 장소의 참고 사진으로만 연결. PDF의 주택번호 주석은 추출하지 않음.",
+      "crop": {
+        "bbox": [
+          374.9058,
+          28.7114,
+          712.4835,
+          294.4528
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 212,
+        "rasterPixelBox": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "b19a1159b0fbe26b33fa9007cac3f813d3429e57e2b4f39731f92203edf5530c"
+    },
+    {
+      "id": "NDMC-03-P19-01",
+      "sourceId": "NDMC-03",
+      "page": 19,
+      "index": 1,
+      "sourcePages": [
+        19
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P19-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P19-01-thumb.png",
+      "width": 533,
+      "height": 400,
+      "captionKo": "정리 후 주거지 주변 상태",
+      "sourceCaption": "Keadaan kawasan rumah selepas kerja-kerja pembersihan dan pembuangan tanah",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [],
+      "reportIds": [],
+      "groupIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING"
+      ],
+      "context": "group",
+      "relationshipNote": "촬영일·발생 회차 미기재. PDF의 주택번호와 경계 설명은 사진 래스터에 합성하지 않음.",
+      "crop": {
+        "bbox": [
+          67.0017,
+          8.0625,
+          614.4244,
+          339.2043
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 221,
+        "rasterPixelBox": [
+          0,
+          0,
+          533,
+          400
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "8d5127413a6f42d9e9a03bec95ca50ff1b4e1e37cbb9c6cf15844b9785ff5d6c"
+    },
+    {
+      "id": "NDMC-03-P20-01",
+      "sourceId": "NDMC-03",
+      "page": 20,
+      "index": 1,
+      "sourcePages": [
+        20,
+        21
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P20-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P20-01-thumb.png",
+      "width": 1258,
+      "height": 943,
+      "captionKo": "네 번째 산사태의 토사·옹벽 영향",
+      "sourceCaption": "Julai 2024 - Tanah Susur ke-4 terjadi; Sistem blok konkrit terjejas oleh serpihan tanah susur",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "4차 발생은 2024년 7월. 페이지에 8월 20일 상태 설명이 있으나 각 사진 촬영일은 특정하지 않음. 일부 사진은 21쪽에도 재압축되어 반복 수록.",
+      "crop": {
+        "bbox": [
+          54.8949,
+          64.4922,
+          273.0643,
+          228.1201
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 228,
+        "rasterPixelBox": [
+          0,
+          0,
+          1258,
+          943
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "2be4314d8589195e5cbf1e216549af5b41a033c31b801c5cdab07aa93997485d"
+    },
+    {
+      "id": "NDMC-03-P20-02",
+      "sourceId": "NDMC-03",
+      "page": 20,
+      "index": 2,
+      "sourcePages": [
+        20,
+        21
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P20-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P20-02-thumb.png",
+      "width": 1258,
+      "height": 943,
+      "captionKo": "네 번째 산사태의 토사·옹벽 영향",
+      "sourceCaption": "Julai 2024 - Tanah Susur ke-4 terjadi; Sistem blok konkrit terjejas oleh serpihan tanah susur",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "4차 발생은 2024년 7월. 페이지에 8월 20일 상태 설명이 있으나 각 사진 촬영일은 특정하지 않음. 일부 사진은 21쪽에도 재압축되어 반복 수록.",
+      "crop": {
+        "bbox": [
+          283.2787,
+          64.4922,
+          501.4482,
+          228.1186
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 229,
+        "rasterPixelBox": [
+          0,
+          0,
+          1258,
+          943
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "3c869cfa33793c1f86cf29d8d436088ea4b8aae49eb974a05cbfeae4c17ae5d8"
+    },
+    {
+      "id": "NDMC-03-P20-03",
+      "sourceId": "NDMC-03",
+      "page": 20,
+      "index": 3,
+      "sourcePages": [
+        20
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P20-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P20-03-thumb.png",
+      "width": 1258,
+      "height": 943,
+      "captionKo": "네 번째 산사태의 토사·옹벽 영향",
+      "sourceCaption": "Julai 2024 - Tanah Susur ke-4 terjadi; Sistem blok konkrit terjejas oleh serpihan tanah susur",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "4차 발생은 2024년 7월. 페이지에 8월 20일 상태 설명이 있으나 각 사진 촬영일은 특정하지 않음. 일부 사진은 21쪽에도 재압축되어 반복 수록.",
+      "crop": {
+        "bbox": [
+          54.895,
+          234.7009,
+          273.0663,
+          398.3289
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 227,
+        "rasterPixelBox": [
+          0,
+          0,
+          1258,
+          943
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "7cea7eb500443b58e5cb6aaf07a4359bbd85c19cdc4ef08fc4a3aca4fd879ffd"
+    },
+    {
+      "id": "NDMC-03-P20-04",
+      "sourceId": "NDMC-03",
+      "page": 20,
+      "index": 4,
+      "sourcePages": [
+        20
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P20-04.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P20-04-thumb.png",
+      "width": 1258,
+      "height": 943,
+      "captionKo": "네 번째 산사태의 토사·옹벽 영향",
+      "sourceCaption": "Julai 2024 - Tanah Susur ke-4 terjadi; Sistem blok konkrit terjejas oleh serpihan tanah susur",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "4차 발생은 2024년 7월. 페이지에 8월 20일 상태 설명이 있으나 각 사진 촬영일은 특정하지 않음. 일부 사진은 21쪽에도 재압축되어 반복 수록.",
+      "crop": {
+        "bbox": [
+          283.2787,
+          234.7024,
+          501.4482,
+          398.3289
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 230,
+        "rasterPixelBox": [
+          0,
+          0,
+          1258,
+          943
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "131d9e6acbf604b68b4523dedfc7a2af788175408316675a2c8040366aac8158"
+    },
+    {
+      "id": "NDMC-03-P21-01",
+      "sourceId": "NDMC-03",
+      "page": 21,
+      "index": 1,
+      "sourcePages": [
+        21
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P21-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P21-01-thumb.png",
+      "width": 721,
+      "height": 1280,
+      "captionKo": "2024년 10월 정리 후 현장",
+      "sourceCaption": "Keadaan tanah susur setelah pembuangan serpihan tanah siap dilaksanakan pada 15.10.24",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "10월 15일은 정리 완료일. 사진 촬영일은 미기재.",
+      "crop": {
+        "bbox": [
+          263.8441,
+          72.2927,
+          440.1509,
+          385.2922
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 241,
+        "rasterPixelBox": [
+          0,
+          0,
+          721,
+          1280
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "446d325eedb3c1d4dbf56745591a2a7a20cf7c87ec84e4b67edf1072acadeb62"
+    },
+    {
+      "id": "NDMC-03-P21-02",
+      "sourceId": "NDMC-03",
+      "page": 21,
+      "index": 2,
+      "sourcePages": [
+        21
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P21-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P21-02-thumb.png",
+      "width": 890,
+      "height": 635,
+      "captionKo": "2024년 12월 5일 현장 상태",
+      "sourceCaption": "Keadaan tapak pada 05.12.24",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2024-12-05",
+      "datePrecision": "day",
+      "captionDate": "2024-12-05",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          492.7455,
+          72.2927,
+          706.0755,
+          224.5001
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 242,
+        "rasterPixelBox": [
+          0,
+          0,
+          890,
+          635
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "0edac9b8e42ae248de778090870c57cf6cdbe682513c76fdd976327832a77469"
+    },
+    {
+      "id": "NDMC-03-P21-03",
+      "sourceId": "NDMC-03",
+      "page": 21,
+      "index": 3,
+      "sourcePages": [
+        21
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P21-03.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P21-03-thumb.png",
+      "width": 903,
+      "height": 678,
+      "captionKo": "2024년 12월 5일 현장 상태",
+      "sourceCaption": "Keadaan tapak pada 05.12.24",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2024-12-05",
+      "datePrecision": "day",
+      "captionDate": "2024-12-05",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          492.7455,
+          236.5985,
+          706.0755,
+          396.7732
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 243,
+        "rasterPixelBox": [
+          0,
+          0,
+          903,
+          678
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "d635d42453724bea20b7dae1d2802ab2cd7204deec6a22378bbf8d26f429d4bc"
+    },
+    {
+      "id": "NDMC-03-P22-01",
+      "sourceId": "NDMC-03",
+      "page": 22,
+      "index": 1,
+      "sourcePages": [
+        22
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P22-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P22-01-thumb.png",
+      "width": 1066,
+      "height": 1280,
+      "captionKo": "2024년 12월 5일 합동 점검 현장",
+      "sourceCaption": "Gambar tinjauan pada 5 Disember 2024 bersama JDBM, BKTKS, NDMC & ABCi",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2024-12-05",
+      "datePrecision": "day",
+      "captionDate": "2024-12-05",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "사진을 가리키는 PDF 도형·화살표는 합성하지 않고 사진 자체를 추출.",
+      "crop": {
+        "bbox": [
+          101.16,
+          62.34,
+          360.93,
+          374.26
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 254,
+        "rasterPixelBox": [
+          0,
+          249,
+          1875,
+          2500
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "8921e2a61ee5664c9f16b99b793f0cbe7cd7a367526aa0b6053dfa86c19b327c"
+    },
+    {
+      "id": "NDMC-03-P22-02",
+      "sourceId": "NDMC-03",
+      "page": 22,
+      "index": 2,
+      "sourcePages": [
+        22
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P22-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P22-02-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "2024년 12월 5일 합동 점검 현장",
+      "sourceCaption": "Gambar tinjauan pada 5 Disember 2024 bersama JDBM, BKTKS, NDMC & ABCi",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2024-12-05",
+      "datePrecision": "day",
+      "captionDate": "2024-12-05",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "사진을 가리키는 PDF 도형·화살표는 합성하지 않고 사진 자체를 추출.",
+      "crop": {
+        "bbox": [
+          368.2225,
+          102.7499,
+          634.2226,
+          302.25
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 255,
+        "rasterPixelBox": [
+          0,
+          0,
+          2500,
+          1875
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "7c2370b679371d53cd5bb0afac0ed56cac80bb51f2399335da6fa9d28a481644"
+    },
+    {
+      "id": "NDMC-03-P23-01",
+      "sourceId": "NDMC-03",
+      "page": 23,
+      "index": 1,
+      "sourcePages": [
+        23
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P23-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P23-01-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "후속 점검 구간의 주거지·옹벽",
+      "sourceCaption": "Konkrit Blok",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": null,
+      "captionDatePrecision": null,
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "12월 5일 점검 사진이 수록된 페이지의 현장 사진. 이 사진에는 촬영일이 개별 표기되지 않음. 주택번호 주석 제외.",
+      "crop": {
+        "bbox": [
+          15.8465,
+          62.3425,
+          405.3759,
+          354.4901
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 264,
+        "rasterPixelBox": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "2e9cf38efd5d52f953032270bc83f019f02c9e4eb6503f5fa762fdd2142f960a"
+    },
+    {
+      "id": "NDMC-03-P23-02",
+      "sourceId": "NDMC-03",
+      "page": 23,
+      "index": 2,
+      "sourcePages": [
+        23
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P23-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P23-02-thumb.png",
+      "width": 800,
+      "height": 564,
+      "captionKo": "2024년 12월 5일 정리된 사면",
+      "sourceCaption": "Gambar pada 5hb Disember 2024 yang mana kawasan terjejas tanah susur telah dibersihkan",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2024-12-05",
+      "datePrecision": "day",
+      "captionDate": "2024-12-05",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 페이지에 보이는 사진 창 영역만 추출. 페이지 밖 이미지 영역은 포함하지 않음.",
+      "crop": {
+        "bbox": [
+          426.77,
+          103.5,
+          700.0,
+          296.25
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 265,
+        "rasterPixelBox": [
+          0,
+          419,
+          800,
+          983
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "aaa9f0d39f8ee418eddfe3f5e6e1c8608aa8af6f18b77d9f1fd0c0c221d1ba6c"
+    },
+    {
+      "id": "NDMC-03-P24-01",
+      "sourceId": "NDMC-03",
+      "page": 24,
+      "index": 1,
+      "sourcePages": [
+        24
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P24-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P24-01-thumb.png",
+      "width": 1280,
+      "height": 459,
+      "captionKo": "2025년 1월 9일 현장 전경",
+      "sourceCaption": "Keadaan tapak pada 09 Januari 2025",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2025-01-09",
+      "datePrecision": "day",
+      "captionDate": "2025-01-09",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          10.7569,
+          58.8755,
+          709.243,
+          309.4574
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 274,
+        "rasterPixelBox": [
+          0,
+          0,
+          1600,
+          574
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "0bab43bab2348307bdcdae274d81c747209c9a26eb36a06f2104ac68c069c1e1"
+    },
+    {
+      "id": "NDMC-03-P25-01",
+      "sourceId": "NDMC-03",
+      "page": 25,
+      "index": 1,
+      "sourcePages": [
+        25
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P25-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P25-01-thumb.png",
+      "width": 1280,
+      "height": 677,
+      "captionKo": "2025년 1월 9일 사면·주거지 상태",
+      "sourceCaption": "Keadaan tapak pada 09 Januari 2025",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2025-01-09",
+      "datePrecision": "day",
+      "captionDate": "2025-01-09",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          5.789,
+          69.2829,
+          401.6038,
+          302.0943
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 282,
+        "rasterPixelBox": [
+          0,
+          0,
+          1600,
+          846
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "99e42bf6f3b5f124b43e5fdb239928f187f3b0480023caeb5a6d7bacf30e4767"
+    },
+    {
+      "id": "NDMC-03-P25-02",
+      "sourceId": "NDMC-03",
+      "page": 25,
+      "index": 2,
+      "sourcePages": [
+        25
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P25-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P25-02-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "2025년 1월 9일 사면·주거지 상태",
+      "sourceCaption": "Keadaan tapak pada 09 Januari 2025",
+      "locationName": "Kg Belimbing",
+      "capturedAt": "2025-01-09",
+      "datePrecision": "day",
+      "captionDate": "2025-01-09",
+      "captionDatePrecision": "day",
+      "dateBasis": "사진·현장 상태 날짜를 명시한 원문 캡션",
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "reportIds": [],
+      "groupIds": [],
+      "context": "event",
+      "relationshipNote": "원문 날짜·캡션과 해당 발생의 연혁을 대조하여 연결.",
+      "crop": {
+        "bbox": [
+          409.5848,
+          69.2829,
+          719.9999,
+          302.0943
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 281,
+        "rasterPixelBox": [
+          0,
+          0,
+          1600,
+          1200
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "19a86bc44703f21178ccd0aa4d7be24c575e96bdb041d217a2b045e9c80462a1"
+    },
+    {
+      "id": "NDMC-03-P26-01",
+      "sourceId": "NDMC-03",
+      "page": 26,
+      "index": 1,
+      "sourcePages": [
+        26
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P26-01.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P26-01-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "2025년 5월 17일 관계기관 후속 회의",
+      "sourceCaption": "Perbincangan Kes Tanah Susur Kg Belimbing pada 17 Mei 2025",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2025-05-17",
+      "captionDatePrecision": "day",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [],
+      "reportIds": [],
+      "groupIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING"
+      ],
+      "context": "group",
+      "relationshipNote": "같은 장기 사례의 회의 기록. 현장 피해 사진이나 새 발생으로 분류하지 않음. 원문 문맥 날짜 2025-05-17는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          372.2303,
+          19.0157,
+          673.756,
+          208.3426
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 290,
+        "rasterPixelBox": [
+          0,
+          0,
+          2048,
+          1536
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "d5ba90e7af115ca67b79baebd35e5c1ed585ed7f6d49901fddb9d8f8e7f7d9a3"
+    },
+    {
+      "id": "NDMC-03-P26-02",
+      "sourceId": "NDMC-03",
+      "page": 26,
+      "index": 2,
+      "sourcePages": [
+        26
+      ],
+      "src": "assets/disaster-photos/landslide/NDMC-03-P26-02.png",
+      "thumbnailSrc": "assets/disaster-photos/landslide/NDMC-03-P26-02-thumb.png",
+      "width": 1280,
+      "height": 960,
+      "captionKo": "2025년 5월 17일 관계기관 후속 회의",
+      "sourceCaption": "Perbincangan Kes Tanah Susur Kg Belimbing pada 17 Mei 2025",
+      "locationName": "Kg Belimbing",
+      "capturedAt": null,
+      "datePrecision": null,
+      "captionDate": "2025-05-17",
+      "captionDatePrecision": "day",
+      "dateBasis": "개별 촬영일 미확인. 원문 발생·작업·회의 문맥 날짜는 captionDate로 구분.",
+      "eventIds": [],
+      "reportIds": [],
+      "groupIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING"
+      ],
+      "context": "group",
+      "relationshipNote": "같은 장기 사례의 회의 기록. 현장 피해 사진이나 새 발생으로 분류하지 않음. 원문 문맥 날짜 2025-05-17는 발생·작업·회의 기준이며 개별 촬영일로 확정하지 않음.",
+      "crop": {
+        "bbox": [
+          372.2303,
+          208.3425,
+          673.7568,
+          397.6693
+        ],
+        "coordinateSystem": "pdf_points_top_left"
+      },
+      "extraction": {
+        "method": "embedded_raster_crop",
+        "pdfObjectId": 291,
+        "rasterPixelBox": [
+          0,
+          0,
+          2048,
+          1536
+        ],
+        "note": "PDF에 배치된 원본 사진의 보이는 영역만 추출. 별도 글자·도형 주석을 합성하지 않음."
+      },
+      "sha256": "b20dd17b0124e786f663a8223970b9c75a3791349e3a9b2c52b210b0ee494f91"
+    }
+  ],
+  "excluded": [
+    {
+      "pages": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        27,
+        28,
+        29,
+        30
+      ],
+      "reason": "로고·장식·연혁 아이콘·표·공문·제안문 및 사진이 아닌 페이지. 28쪽은 문서 촬영본으로 현장 사진에서 제외."
+    },
+    {
+      "pages": [
+        3,
+        6
+      ],
+      "reason": "위치 안내 지도·위성 지도는 현장 사진이 아니므로 제외."
+    },
+    {
+      "page": 8,
+      "imageIndices": [
+        4,
+        5
+      ],
+      "sourcePages": [
+        8,
+        9
+      ],
+      "reason": "9쪽에 같은 정리 사진이 반복 수록. 9쪽의 더 완전한 사진 영역 사용."
+    },
+    {
+      "page": 13,
+      "imageIndices": [
+        3,
+        4
+      ],
+      "sourcePages": [
+        13,
+        14
+      ],
+      "reason": "14쪽에 같은 옹벽 사진이 더 완전하게 수록. 14쪽 사용."
+    },
+    {
+      "page": 16,
+      "imageIndices": [
+        3
+      ],
+      "sourcePages": [
+        16,
+        17
+      ],
+      "reason": "17쪽에 같은 정리 후 사진이 크게 수록. 17쪽 사용."
+    },
+    {
+      "page": 21,
+      "imageIndices": [
+        0,
+        1
+      ],
+      "sourcePages": [
+        20,
+        21
+      ],
+      "reason": "20쪽과 동일한 사진을 다른 해상도로 반복 수록. 전경을 대조하여 20쪽 사진만 사용."
+    },
+    {
+      "pages": [
+        23,
+        29
+      ],
+      "imageIndices": [
+        0
+      ],
+      "reason": "사진 객체가 페이지 밖에 있어 원문 페이지에서 보이지 않음."
+    }
+  ],
+  "counts": {
+    "photos": 50,
+    "byContext": {
+      "event": 45,
+      "group": 5
+    },
+    "byEvent": {
+      "NDMC-HIST-LANDSLIDE-BELIMBING-202008": 17,
+      "NDMC-HIST-LANDSLIDE-BELIMBING-202108": 9,
+      "NDMC-HIST-LANDSLIDE-BELIMBING-20221227": 5,
+      "NDMC-HIST-LANDSLIDE-BELIMBING-202407": 14
+    }
+  }
+}

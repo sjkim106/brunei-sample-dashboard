@@ -1,0 +1,580 @@
+{
+  "purpose": "로컬 한국어 화면 시안용 실제 제공 GIS의 좌표 변환 사본. 게시 또는 운영 검증 산출물이 아님.",
+  "generated_at": "2026-10-01T06:48:01.150344+00:00",
+  "generator": "tools/export_actual_gis.py",
+  "gdal_version": "GDAL 3.13.1 \"Iowa City\", released 2026/06/01",
+  "source_directory": "원천자료/GIS/WGS 84",
+  "source_layer_count": 20,
+  "source_feature_count": 4640,
+  "output_feature_count": 4640,
+  "counts_by_kind": {
+    "hydrant": 691,
+    "leak": 11,
+    "connection": 207,
+    "pipe": 2825,
+    "reservoir": 6,
+    "valve": 897,
+    "zone": 3
+  },
+  "counts_by_geometry": {
+    "Point": 1605,
+    "LineString": 3032,
+    "Polygon": 3
+  },
+  "repair_status_counts": {
+    "Pending": 3,
+    "Leak repaired": 8
+  },
+  "target_crs": "EPSG:4326",
+  "coordinate_order": "longitude, latitude",
+  "bbox": [
+    114.90562901999424,
+    4.900764138889549,
+    114.9989630052146,
+    5.0075992029129806
+  ],
+  "output_file": "actual-gis.json",
+  "output_sha256": "32fb1b1270d941cdbe7abf73d02df557d43de38d881acab26b50a2ea8390aca3",
+  "exported_property_allowlist": [
+    "diameter",
+    "kind",
+    "material",
+    "name",
+    "repairStatus",
+    "sourceFid",
+    "sourceLayer",
+    "uid",
+    "zone"
+  ],
+  "source_files_unchanged_after_conversion": true,
+  "coordinate_operations": "PRJ의 좌표계에서 EPSG:4326으로 변환만 수행. 위치 이동, 스냅, 단순화, 중복 삭제, 형상 보정 없음.",
+  "notes": [
+    "WGS 84라는 폴더명과 달리 누수 3개 레이어는 EPSG:4326, 나머지 17개는 EPSG:3857이다.",
+    "zone은 원천 파일/폴더의 지역 라벨이며 공간 포함 또는 검증된 운영 소속을 뜻하지 않는다. Lambak 저수시설은 A/B로 임의 분할하지 않았다.",
+    "급수구역 3개를 공식 계측 DMA로 확정하지 않았다. 원천 최신성과 현재 운영 가용성도 검증되지 않았다.",
+    "누수 Pending 3건과 Leak repaired 8건은 원천 이력이다. 현재 사건 상태나 현재 진행 누수로 표시하지 않는다.",
+    "중복 원천 식별자/도형과 구역 밖 자산을 그대로 보존했다. uid는 레이어 경로와 원천 FID 조합이다.",
+    "material과 diameter는 허용한 원천 필드 값을 그대로 유지한다. 구경 단위와 코드 의미를 이번 변환으로 확정하지 않았다.",
+    "주소, 주민/점검자/작업자 정보, 연락처, 비고, 사진 경로는 내보내지 않았다. 이름에는 종류·원천 지역 라벨·OBJECTID/ZoneID/FID만 사용했다.",
+    "원천 SHP/SHX/DBF/PRJ를 읽기 전용으로 열었으며 관련 파일 해시가 변환 전후 동일한지 확인했다."
+  ],
+  "layers": [
+    {
+      "sourceLayer": "wHydrant/DMA Gadong/wHydrant",
+      "source_path": "원천자료/GIS/WGS 84/wHydrant/DMA Gadong/wHydrant.shp",
+      "source_count": 264,
+      "output_count": 264,
+      "kind": "hydrant",
+      "zone": "Gadong",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Point",
+      "invalid_source_fids": [],
+      "field_mapping": {},
+      "source_file_sha256": {
+        "wHydrant/DMA Gadong/wHydrant.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wHydrant/DMA Gadong/wHydrant.dbf": "39d861dca1f2aaad1bfb6da6e649243bed708c2ac0b5613e23b58621ada7ca8a",
+        "wHydrant/DMA Gadong/wHydrant.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wHydrant/DMA Gadong/wHydrant.sbn": "a5029f86ec3a96595d024124556ba50139902c3e6a9add563d5e007a16a2abc6",
+        "wHydrant/DMA Gadong/wHydrant.sbx": "3d6dda5f4b1cea9a89271d7f879a330b3b00a262cb408e1e51cc23ce5a6701e4",
+        "wHydrant/DMA Gadong/wHydrant.shp": "ee52b468d597669f23f7ec1315e12bce13731c9a0ea9caa89a653e0388e6f997",
+        "wHydrant/DMA Gadong/wHydrant.shp.xml": "346e391f71539cb728abc7fd177ba8ed3f0fb97612525d9ebc8a800fb1b031f3",
+        "wHydrant/DMA Gadong/wHydrant.shx": "6fbfcf128a4181ac497d91b4f683c9cdde8de82e227fd3d6fbd88dc65448b981"
+      }
+    },
+    {
+      "sourceLayer": "wHydrant/DMA Lambak A & B/wHydrant_LambakA",
+      "source_path": "원천자료/GIS/WGS 84/wHydrant/DMA Lambak A & B/wHydrant_LambakA.shp",
+      "source_count": 323,
+      "output_count": 323,
+      "kind": "hydrant",
+      "zone": "Lambak A",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Point",
+      "invalid_source_fids": [],
+      "field_mapping": {},
+      "source_file_sha256": {
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakA.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakA.dbf": "3e0f92ffc9a0d014c2b4ecdb90774c7af95b046a3bb305f08198e10a1b67e6a4",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakA.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakA.sbn": "d87a6db3c04d74d4486218484a36cbdf33243cfb95175486b6231abd142fad3b",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakA.sbx": "e482f941e536bfa64a0caac9035f0d60865b72d519b62d4551bd50419c045755",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakA.shp": "fd26c605c1c303de8d1a070e6b9d3d2abf873e88dc753739c6acc9f8bff013fb",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakA.shp.xml": "d770523409bafd16ae61416107706c54b78fa47cf3fd17f9fad4713f2fa57489",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakA.shx": "3376116fdac32cbbe95401117c181ab56a2ea578d5613bcffc4001cd96bce0d4"
+      }
+    },
+    {
+      "sourceLayer": "wHydrant/DMA Lambak A & B/wHydrant_LambakB",
+      "source_path": "원천자료/GIS/WGS 84/wHydrant/DMA Lambak A & B/wHydrant_LambakB.shp",
+      "source_count": 104,
+      "output_count": 104,
+      "kind": "hydrant",
+      "zone": "Lambak B",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Point",
+      "invalid_source_fids": [],
+      "field_mapping": {},
+      "source_file_sha256": {
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakB.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakB.dbf": "42a1127fcb2019a8c7aee2c15ad3bc88a1c7c2d096d911518fc8938d06c9ea82",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakB.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakB.sbn": "5941480708e43644b7f75ade3bfc8d67a10401e283bbd082749b7e8e4c58dee6",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakB.sbx": "7b97dbbfdba12597dd53820e891c9608a3cd25be1322717b92c9330b7fabfe2e",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakB.shp": "12464ee5138b1a3707c9ce5f2fe6474865c41507109850730146bd713b2a9cc3",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakB.shp.xml": "49a909eef5464ef835d4191fe11e94b3a2209c2f86802b982fdef15aca9b6c00",
+        "wHydrant/DMA Lambak A & B/wHydrant_LambakB.shx": "ae0d1ec37158f503c747ac1eefc45309e89cabad1d077345f0c192ad67ebde52"
+      }
+    },
+    {
+      "sourceLayer": "wLeak/wLeak_Gadong",
+      "source_path": "원천자료/GIS/WGS 84/wLeak/wLeak_Gadong.shp",
+      "source_count": 3,
+      "output_count": 3,
+      "kind": "leak",
+      "zone": "Gadong",
+      "source_crs": "EPSG:4326",
+      "source_crs_name": "WGS 84",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Point",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "pipemat_de",
+        "diameter": "pipesize_d",
+        "repairStatus": "RepairStat"
+      },
+      "source_file_sha256": {
+        "wLeak/wLeak_Gadong.CPG": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wLeak/wLeak_Gadong.dbf": "394f69d314e1b573a1664c9976274105a78d1ca3104f413276853a0f728a0b4a",
+        "wLeak/wLeak_Gadong.prj": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+        "wLeak/wLeak_Gadong.shp": "ec1122ef6db51273bd429dd93e79de480e803850d6564a058d827bea5d263603",
+        "wLeak/wLeak_Gadong.shp.xml": "c120d6169fdf93a7e953f911cc987ca7387bbf2d4001ee9f8a4b4f187db4467c",
+        "wLeak/wLeak_Gadong.shx": "eb527c1d51f45cd0b11162f3fcfffd81be7bdd198a86b3a5adeb126874e9d3c3"
+      }
+    },
+    {
+      "sourceLayer": "wLeak/wLeak_LambakA",
+      "source_path": "원천자료/GIS/WGS 84/wLeak/wLeak_LambakA.shp",
+      "source_count": 6,
+      "output_count": 6,
+      "kind": "leak",
+      "zone": "Lambak A",
+      "source_crs": "EPSG:4326",
+      "source_crs_name": "WGS 84",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Point",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "pipemat_de",
+        "diameter": "pipesize_d",
+        "repairStatus": "repairstat"
+      },
+      "source_file_sha256": {
+        "wLeak/wLeak_LambakA.CPG": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wLeak/wLeak_LambakA.dbf": "465e23207a987520154930de3f62dc7c952ba75d0ce48fe48534324f9321d965",
+        "wLeak/wLeak_LambakA.prj": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+        "wLeak/wLeak_LambakA.shp": "2ef003defd752596bb6c528571cfd7054c90dbbe5c7cebc510c62cb67b083d1a",
+        "wLeak/wLeak_LambakA.shp.xml": "f4bdea18b34d8ffa68516a07731196d09b840d76844df6ca915c3e05ff74363e",
+        "wLeak/wLeak_LambakA.shx": "842ba4f94a73358a792d6a1f522f6bf3729a0f7f62530fc59a4b23cf02808676"
+      }
+    },
+    {
+      "sourceLayer": "wLeak/wLeak_LambakB",
+      "source_path": "원천자료/GIS/WGS 84/wLeak/wLeak_LambakB.shp",
+      "source_count": 2,
+      "output_count": 2,
+      "kind": "leak",
+      "zone": "Lambak B",
+      "source_crs": "EPSG:4326",
+      "source_crs_name": "WGS 84",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Point",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "pipemat_de",
+        "diameter": "pipesize_d",
+        "repairStatus": "repairstat"
+      },
+      "source_file_sha256": {
+        "wLeak/wLeak_LambakB.CPG": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wLeak/wLeak_LambakB.dbf": "cea0a852ae0f8ef9bad18194440774cbf7e4be4b8ce49447594d9a22df57cb3a",
+        "wLeak/wLeak_LambakB.prj": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+        "wLeak/wLeak_LambakB.shp": "b6e96b526dd1f8a89c733c08a8bfe6ee5953d28bbad09e173fa75968decdfb49",
+        "wLeak/wLeak_LambakB.shp.xml": "b2870a77e0aaddc2278f7c02268a2e037adea9f93b99e0a68a3a034c342ade09",
+        "wLeak/wLeak_LambakB.shx": "dfd57de98997059a7353b9b49a6d51d24884027f6c8f93453a13e3325ab6618b"
+      }
+    },
+    {
+      "sourceLayer": "wPressurePipe/DMA Gadong/wConnectionPipe",
+      "source_path": "원천자료/GIS/WGS 84/wPressurePipe/DMA Gadong/wConnectionPipe.shp",
+      "source_count": 200,
+      "output_count": 200,
+      "kind": "connection",
+      "zone": "Gadong",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Line String",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "Material",
+        "diameter": "NominalDia"
+      },
+      "source_file_sha256": {
+        "wPressurePipe/DMA Gadong/wConnectionPipe.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wPressurePipe/DMA Gadong/wConnectionPipe.dbf": "339d335bcbb59706635d146020cd97f58a02dc9419cbeece16e6c6628a2afac0",
+        "wPressurePipe/DMA Gadong/wConnectionPipe.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wPressurePipe/DMA Gadong/wConnectionPipe.sbn": "7c745772a7a913bfaa32906868bcd4d8275f448bdc035a53d74b0ab0c07fb28d",
+        "wPressurePipe/DMA Gadong/wConnectionPipe.sbx": "abd51013c6587b097aab7c10c65a98c306987853f74fb7f0a1642e94fe2bf088",
+        "wPressurePipe/DMA Gadong/wConnectionPipe.shp": "ba341bbff211fb824b99135b2c6682ca8fd766d6a87c567769d725b7b9056358",
+        "wPressurePipe/DMA Gadong/wConnectionPipe.shp.xml": "f67c8b73209c2118af58b407347ecca0345f1ec03f2d1c8a44cd52878a631f94",
+        "wPressurePipe/DMA Gadong/wConnectionPipe.shx": "cf4e0554d3a2d8acdc054c6630e515ca140ead5690504e5286cbfd4c18d0d39e"
+      }
+    },
+    {
+      "sourceLayer": "wPressurePipe/DMA Gadong/wPressurePipe",
+      "source_path": "원천자료/GIS/WGS 84/wPressurePipe/DMA Gadong/wPressurePipe.shp",
+      "source_count": 1383,
+      "output_count": 1383,
+      "kind": "pipe",
+      "zone": "Gadong",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Line String",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "Material",
+        "diameter": "NominalDia"
+      },
+      "source_file_sha256": {
+        "wPressurePipe/DMA Gadong/wPressurePipe.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wPressurePipe/DMA Gadong/wPressurePipe.dbf": "792cfce826b05585c1c2b8e43790ddd26f036d6bc5d7f351ccd23476e9177dc7",
+        "wPressurePipe/DMA Gadong/wPressurePipe.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wPressurePipe/DMA Gadong/wPressurePipe.sbn": "0cda8f46bdfb256b73d0b169a5c05f9bdf88a75377bff096e74ff83c3049bf1b",
+        "wPressurePipe/DMA Gadong/wPressurePipe.sbx": "51b7065b9f1e62ab655c9262b7f0c929c534903d03c7cbdbfc90e1b31f07b310",
+        "wPressurePipe/DMA Gadong/wPressurePipe.shp": "97eea7d5293e942c6cfcbeba66673e4ad1ac1510634a983815d0822ce119efc9",
+        "wPressurePipe/DMA Gadong/wPressurePipe.shp.xml": "18cc0a3c75a7b1a35a1cd638ed09c64f16b7a9b899f6380eb6fcfbeed53ec4cb",
+        "wPressurePipe/DMA Gadong/wPressurePipe.shx": "a233798ca6ac1ddabddc6cd390fd718b2c47c45afd3a416217552f0faca11165"
+      }
+    },
+    {
+      "sourceLayer": "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakA",
+      "source_path": "원천자료/GIS/WGS 84/wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakA.shp",
+      "source_count": 5,
+      "output_count": 5,
+      "kind": "connection",
+      "zone": "Lambak A",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Line String",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "Material",
+        "diameter": "NominalDia"
+      },
+      "source_file_sha256": {
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakA.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakA.dbf": "71d4afc2ee2260af559df73792d755833efef775b26a20a18c7b4b9df8095000",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakA.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakA.sbn": "acd3b14eae8716fbe3023d9ecb7effd48eec0315a4e73a368515b2756a2ecfff",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakA.sbx": "60983af81f40f3ec902e898181da0dd5182e383e96821bb31d2d2f6b7d6ae158",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakA.shp": "a08249e0c44263071cec677613000868f1dfb63d4e8657dcfc92fae9f7f2bf60",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakA.shp.xml": "f76d4deaa9d7159c520ebb471689d0177c20ac32a8416d9e4d6ba88cc06bde4d",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakA.shx": "4fdf2cdd045011e9bc80ffdc358617311b9dd50f3e57283dd72f131e184bb1b2"
+      }
+    },
+    {
+      "sourceLayer": "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakB",
+      "source_path": "원천자료/GIS/WGS 84/wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakB.shp",
+      "source_count": 2,
+      "output_count": 2,
+      "kind": "connection",
+      "zone": "Lambak B",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Line String",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "Material",
+        "diameter": "NominalDia"
+      },
+      "source_file_sha256": {
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakB.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakB.dbf": "15c5113c1896d0bf21c40a79f9435b27d0e56b3e05956adffc169582c9f5d16e",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakB.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakB.sbn": "c0dc4fb3cff3bf0cabc415a38ae46e8cb7426d9057d9bb9181a40f4e4d435c86",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakB.sbx": "ed7e517fd889d0a04df70ef073f7222ab6f797641aa9a189e9b9c913df7df153",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakB.shp": "be865cef71005d45014f354727dbd0f5c0962a90aa037db29e836c006ed373be",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakB.shp.xml": "6066af3959ace6037b7acc16d39da269b6071534a1b32082d6511325e93adc05",
+        "wPressurePipe/DMA Lambak A & B/wConnectionPipe/wConnectionPipe_LambakB.shx": "c1dba7b5ae7770586fe97ff28e03d0084856f285a6c4c3050ad623a86188abb7"
+      }
+    },
+    {
+      "sourceLayer": "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakA",
+      "source_path": "원천자료/GIS/WGS 84/wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakA.shp",
+      "source_count": 1056,
+      "output_count": 1056,
+      "kind": "pipe",
+      "zone": "Lambak A",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Line String",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "Material",
+        "diameter": "NominalDia"
+      },
+      "source_file_sha256": {
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakA.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakA.dbf": "083e1b9c8f61f0d7eff6c3cbbcb5ea0659afcce79189f6aca1db40e689076c3d",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakA.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakA.sbn": "33a0b4e8a4e699cefe48a53cc18deb30271d99ef895311c629a67bd4b3c3c60c",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakA.sbx": "edc259a44b62e096a0d4072cf5bba47264f36cd4b04f801b2dd3156599774b0b",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakA.shp": "e1bcf60cc3619154ddab6ef6ad0f0a3430fce0f9feca1d600ac50f8a1af68539",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakA.shp.xml": "7cc5907911cbc49f6e1f38919d54f5d7c172ad1bdd90e5e05096d32878f10b2f",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakA.shx": "4f438ed15fa57206c7ace2f1ee4e9052fe28ebd0bfef21ca499c079dab86105a"
+      }
+    },
+    {
+      "sourceLayer": "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakB",
+      "source_path": "원천자료/GIS/WGS 84/wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakB.shp",
+      "source_count": 386,
+      "output_count": 386,
+      "kind": "pipe",
+      "zone": "Lambak B",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Line String",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "Material",
+        "diameter": "NominalDia"
+      },
+      "source_file_sha256": {
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakB.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakB.dbf": "fc3ab1529c192ac88a612d3bcdca1c5279f7f06ba93400184ad5fa4ac676452f",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakB.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakB.sbn": "0b3da388f925fa4c6b862b8bc634e0e6668bea000a5a779d370e34c351025c50",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakB.sbx": "047d525d93d280debd7040436a28945d6fe1cfb2a4d1f687facca3ed06de1a75",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakB.shp": "18d883267ef86435838f9ab87821308d0ead005bf6106aa52c48f394c2d4c4ac",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakB.shp.xml": "160d77feb2fa16999a45735f893d2ffdd1278a7bba3f4f2b16390171a10c073e",
+        "wPressurePipe/DMA Lambak A & B/wPressurePipe/wPressurePipe_LambakB.shx": "f742838a7cef5d947ab02bbad62174dddcca903e5df2a3ae66b5bc247ded428f"
+      }
+    },
+    {
+      "sourceLayer": "wReservoir/DMA Gadong/wReservoirGadong",
+      "source_path": "원천자료/GIS/WGS 84/wReservoir/DMA Gadong/wReservoirGadong.shp",
+      "source_count": 3,
+      "output_count": 3,
+      "kind": "reservoir",
+      "zone": "Gadong",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Point",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "Material"
+      },
+      "source_file_sha256": {
+        "wReservoir/DMA Gadong/wReservoirGadong.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wReservoir/DMA Gadong/wReservoirGadong.dbf": "dd33ea47621608deed18313b1c8bd8242044bb794793264926bac64fbb39b2a1",
+        "wReservoir/DMA Gadong/wReservoirGadong.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wReservoir/DMA Gadong/wReservoirGadong.sbn": "2e50a7d32aebff52271d1b4a1c68ece66f85424cefb0e36f63e0d0205e8516a8",
+        "wReservoir/DMA Gadong/wReservoirGadong.sbx": "22fb69a660a4d162517682bebab0fb0ef286b6c1f7b36f98a8aee9c8dcff2709",
+        "wReservoir/DMA Gadong/wReservoirGadong.shp": "9fd2513c017b123e087b2c991baebe7bc0a888c885391d2898d56de613488d39",
+        "wReservoir/DMA Gadong/wReservoirGadong.shp.xml": "0a4e7e853eba7959eede3322c730b591aaef411a0ef2cfe6e7d1e1e7b8f85de5",
+        "wReservoir/DMA Gadong/wReservoirGadong.shx": "b1c8e7a790262de1ce09a2c33948856c9cbbac215d23696c576ae6889dcb0349"
+      }
+    },
+    {
+      "sourceLayer": "wReservoir/DMA Lambak A & B/wReservoir_Lambak",
+      "source_path": "원천자료/GIS/WGS 84/wReservoir/DMA Lambak A & B/wReservoir_Lambak.shp",
+      "source_count": 3,
+      "output_count": 3,
+      "kind": "reservoir",
+      "zone": "Lambak",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Point",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "Material"
+      },
+      "source_file_sha256": {
+        "wReservoir/DMA Lambak A & B/wReservoir_Lambak.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wReservoir/DMA Lambak A & B/wReservoir_Lambak.dbf": "c4e9ae61a963dba19bf1377e9deb0d4c334616b69f8ac8125778881e9f82601e",
+        "wReservoir/DMA Lambak A & B/wReservoir_Lambak.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wReservoir/DMA Lambak A & B/wReservoir_Lambak.sbn": "524a44f2277445136c869f4f199ba18a0fd32babe6c9b13ecb27f6221dc80596",
+        "wReservoir/DMA Lambak A & B/wReservoir_Lambak.sbx": "da57858b7ce48c3df4f120cad3438b4fc78d4ed77ac4bbec6a2d3062b6ef64d8",
+        "wReservoir/DMA Lambak A & B/wReservoir_Lambak.shp": "9702c3ea036d47d1ddd1a6dea1be5985c21880c36bbc57e5820daf310b28466a",
+        "wReservoir/DMA Lambak A & B/wReservoir_Lambak.shp.xml": "2fd2c0e931792d955babba5c180fc3df9a30607c8296946a6b4451031d8729f8",
+        "wReservoir/DMA Lambak A & B/wReservoir_Lambak.shx": "47b66953cb652eb8582f1da6a0098d724cd1783510c0d83ddb89f594f986ec48"
+      }
+    },
+    {
+      "sourceLayer": "wValve/DMA Gadong/wValve",
+      "source_path": "원천자료/GIS/WGS 84/wValve/DMA Gadong/wValve.shp",
+      "source_count": 381,
+      "output_count": 381,
+      "kind": "valve",
+      "zone": "Gadong",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Point",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "Material",
+        "diameter": "NominalDia"
+      },
+      "source_file_sha256": {
+        "wValve/DMA Gadong/wValve.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wValve/DMA Gadong/wValve.dbf": "1bbe945088bf6ff08c8ac16a3bed37de81e768c3076b268bac43ad8bf44e55c6",
+        "wValve/DMA Gadong/wValve.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wValve/DMA Gadong/wValve.sbn": "f46a9f98a537b6ee82486901fe55b66da19d03d6538e49af505c88892055fb9d",
+        "wValve/DMA Gadong/wValve.sbx": "7454f68e9e8a88d0e1602b48115543331baa7e0f525a3eff4bf8b9314293564d",
+        "wValve/DMA Gadong/wValve.shp": "01b0aae3071fef83a33e1eb375f1bde1dd897a62172efacf99b50eb0a837c840",
+        "wValve/DMA Gadong/wValve.shp.xml": "021960eb75fd2b3973f30c9d88d6a436d8f8bcaa11dc62e203f19be8e87f78cd",
+        "wValve/DMA Gadong/wValve.shx": "6c31cb630dacc98abee2c865b5d88874b76e341555454d0742b27de48f6f458b"
+      }
+    },
+    {
+      "sourceLayer": "wValve/DMA Lambak A & B/wValve_LambakA",
+      "source_path": "원천자료/GIS/WGS 84/wValve/DMA Lambak A & B/wValve_LambakA.shp",
+      "source_count": 416,
+      "output_count": 416,
+      "kind": "valve",
+      "zone": "Lambak A",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Point",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "Material",
+        "diameter": "NominalDia"
+      },
+      "source_file_sha256": {
+        "wValve/DMA Lambak A & B/wValve_LambakA.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wValve/DMA Lambak A & B/wValve_LambakA.dbf": "17571a96ace9014e98108e60719ba711cc2e7c9f2d1fabfc8b5646d233053716",
+        "wValve/DMA Lambak A & B/wValve_LambakA.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wValve/DMA Lambak A & B/wValve_LambakA.sbn": "df5bd3d35febbe9f714005b392651e8d484d75bbae3b431f2eeef96ed7d9d68f",
+        "wValve/DMA Lambak A & B/wValve_LambakA.sbx": "e7fddb280c7e85cb8d006639bd90511a15815f5aa6bd4d6bb59366b85ab28ee5",
+        "wValve/DMA Lambak A & B/wValve_LambakA.shp": "a5ba139b4976bed4127b5caf44aef764226fdda727c7760b29f67d48ffc57c40",
+        "wValve/DMA Lambak A & B/wValve_LambakA.shp.xml": "0a56f888bbff59f99993ee99cd15b2061e8f2ec25cab79e7c8553e8844536474",
+        "wValve/DMA Lambak A & B/wValve_LambakA.shx": "a7dcd0cb900a4d0092758f8df3d2972aead85af43d76fd189d12628f21056e75"
+      }
+    },
+    {
+      "sourceLayer": "wValve/DMA Lambak A & B/wValve_LambakB",
+      "source_path": "원천자료/GIS/WGS 84/wValve/DMA Lambak A & B/wValve_LambakB.shp",
+      "source_count": 100,
+      "output_count": 100,
+      "kind": "valve",
+      "zone": "Lambak B",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Point",
+      "invalid_source_fids": [],
+      "field_mapping": {
+        "material": "Material",
+        "diameter": "NominalDia"
+      },
+      "source_file_sha256": {
+        "wValve/DMA Lambak A & B/wValve_LambakB.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wValve/DMA Lambak A & B/wValve_LambakB.dbf": "29b2381c821ae0266e18945f9c309f9f4cb33e695e57e71f36bd903aead71b1d",
+        "wValve/DMA Lambak A & B/wValve_LambakB.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wValve/DMA Lambak A & B/wValve_LambakB.sbn": "326ecf0ad851c54a0ad388c8cbf6a06b109c3d8c5319fc2b95d042882d2e5fd3",
+        "wValve/DMA Lambak A & B/wValve_LambakB.sbx": "bb16e94ccd30f1531b2ff89c8c59751b0942b125d0bf794c6fbc869c82035c8e",
+        "wValve/DMA Lambak A & B/wValve_LambakB.shp": "66292bd54423e31ddfc36d104de2d7f0e4bb0da192633b69417f58848d43c355",
+        "wValve/DMA Lambak A & B/wValve_LambakB.shp.xml": "c17fcf53a3ee7f0725a768fcbb17dc2b4afdb546a33bbcd6cfc9be555dcb4a7f",
+        "wValve/DMA Lambak A & B/wValve_LambakB.shx": "0d244a88fe22448873184ca9adf8c231cd349b3d1bcb18ee18de8b26f3c8c8ce"
+      }
+    },
+    {
+      "sourceLayer": "wZone/wZone_Gadong",
+      "source_path": "원천자료/GIS/WGS 84/wZone/wZone_Gadong.shp",
+      "source_count": 1,
+      "output_count": 1,
+      "kind": "zone",
+      "zone": "Gadong",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Polygon",
+      "invalid_source_fids": [],
+      "field_mapping": {},
+      "source_file_sha256": {
+        "wZone/wZone_Gadong.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wZone/wZone_Gadong.dbf": "b85e46853c94b6d88371efe66adb0406c786aa862605e5dddde0fd96bb7438f5",
+        "wZone/wZone_Gadong.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wZone/wZone_Gadong.sbn": "94583ff4295920b523c67e4287c48d5e1fa6088b9984fd96cb08f94187c5c209",
+        "wZone/wZone_Gadong.sbx": "c0aa5be48d2eb2c8827678094cd0e0f9bbdf7136dd74310e2f3a15e54c3cc8b4",
+        "wZone/wZone_Gadong.shp": "905dbc0181feeb4b3b5ededab22025e3503f04c992e4d72ced0c21f443c1a78a",
+        "wZone/wZone_Gadong.shp.xml": "182f6caa53e2ac64800ed5d673c5c0e76f88ca1f69e988fbaf0fb50d05d47d2a",
+        "wZone/wZone_Gadong.shx": "fccf99701f0aa28b5c227bca979e31051e3b58dd0a5f79d2fe1503735d360d1f"
+      }
+    },
+    {
+      "sourceLayer": "wZone/wZone_LambakA",
+      "source_path": "원천자료/GIS/WGS 84/wZone/wZone_LambakA.shp",
+      "source_count": 1,
+      "output_count": 1,
+      "kind": "zone",
+      "zone": "Lambak A",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Polygon",
+      "invalid_source_fids": [],
+      "field_mapping": {},
+      "source_file_sha256": {
+        "wZone/wZone_LambakA.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wZone/wZone_LambakA.dbf": "fe3b85b7a75cb18d275f79e7d1139c62406fec7d3b8e1c80494cf69796cad522",
+        "wZone/wZone_LambakA.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wZone/wZone_LambakA.sbn": "ab53c05b0f39944c86532e54f9e051a66213f5006baf489f1635646666d07f40",
+        "wZone/wZone_LambakA.sbx": "44c78df0f8532b6cff9cc727b7df9cd4c57b6c4ea812e6094988e5b776efd3ac",
+        "wZone/wZone_LambakA.shp": "cff5a8eea3ffa52399c2ffa032257e9e05f8140708deb53acc65f98c4c5e1fad",
+        "wZone/wZone_LambakA.shp.xml": "75f71800c0828989850cb46a9d5b1357feb33e46023a531ea16fa19647c03ec0",
+        "wZone/wZone_LambakA.shx": "8c1d7b2b1f95194915e08be318c4bb49ded98725222c1e19f160dc55cc473c4e"
+      }
+    },
+    {
+      "sourceLayer": "wZone/wZone_LambakB",
+      "source_path": "원천자료/GIS/WGS 84/wZone/wZone_LambakB.shp",
+      "source_count": 1,
+      "output_count": 1,
+      "kind": "zone",
+      "zone": "Lambak B",
+      "source_crs": "EPSG:3857",
+      "source_crs_name": "WGS 84 / Pseudo-Mercator",
+      "target_crs": "EPSG:4326",
+      "source_geometry_type": "Polygon",
+      "invalid_source_fids": [],
+      "field_mapping": {},
+      "source_file_sha256": {
+        "wZone/wZone_LambakB.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "wZone/wZone_LambakB.dbf": "1d1f4340406358a6918749cbe1f9b0dd332f932b351343129a3eaa069ed14237",
+        "wZone/wZone_LambakB.prj": "f2e7fb14d55bdd8d6a3bc2c272a48729d8f9d0ad72936e20eae6a9a81c2fccd0",
+        "wZone/wZone_LambakB.sbn": "b89a9b73d4e1863013cb0c2d847466aa80670687dde4fefa2f483a229b4a8327",
+        "wZone/wZone_LambakB.sbx": "e68ce73c9b3437ec137644431b3330f23d27ff9372e53cf779d7981484d3d0bd",
+        "wZone/wZone_LambakB.shp": "31022c7066017e8a3ef2a1e6cd2978b12656932fa9488f076bcfd0c00ababa1e",
+        "wZone/wZone_LambakB.shp.xml": "f212dc853a3506f29af28225709285a4be8a0cdc9b50418515360224b32c6378",
+        "wZone/wZone_LambakB.shx": "330437d4a1efff51711b79a77b83d0dabba5e65180e65e7737fe18f8cefeb6f2"
+      }
+    }
+  ]
+}

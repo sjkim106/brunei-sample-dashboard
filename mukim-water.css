@@ -1,0 +1,168 @@
+/* Administrative controls belong to the map, alongside the source-area scope. */
+.w2-admin-control{position:absolute;top:12px;left:12px;width:190px;max-height:calc(100% - 92px);z-index:650;overflow:auto;color:var(--ink);background:#0c1821f5;border:1px solid var(--line-strong);border-radius:7px;box-shadow:0 5px 20px #0006;font-size:11px;overscroll-behavior:contain}
+.w2-admin-control summary{padding:11px 12px;cursor:pointer;font-weight:700;font-size:12px;list-style-position:inside}
+.w2-admin-control summary>span{display:block;color:var(--accent);font-size:10px;font-weight:500;margin-top:5px;padding-left:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.w2-admin-control[open] summary{border-bottom:1px solid var(--line)}
+.w2-admin-fields{display:flex;flex-direction:column;gap:7px;padding:11px}
+.w2-admin-fields>label,.w2-admin-fields .admin-mukim-select>label{color:var(--muted);font-size:10px}
+.w2-admin-fields .admin-mukim-select{display:flex;flex-direction:column;gap:7px}
+.w2-admin-fields .admin-mukim-select>span{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.w2-admin-fields .admin-mukim-select small{color:var(--muted);font-size:9px}
+.w2-admin-fields select{min-width:0;width:100%;max-width:100%;min-height:32px;padding:6px 23px 6px 8px;font-size:11px;color:var(--ink);background-color:var(--surface-raised);border:1px solid var(--line-strong);border-radius:4px}
+.w2-admin-fields select:focus-visible,.w2-admin-control summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.w2-admin-fields>label:not(:first-child){margin-top:3px}
+.w2-admin-fields fieldset{margin:6px 0 0;padding:8px 0 0;border:0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:9px}
+.w2-admin-fields legend{font-size:10px;color:var(--muted);padding:0 6px 0 0}
+.w2-admin-fields fieldset label{display:flex;align-items:center;gap:5px;font-size:10px;cursor:pointer;white-space:nowrap}
+.w2-admin-fields input{width:12px;height:12px;accent-color:var(--accent);margin:0}
+.w2-admin-fields>.btn{justify-content:center;margin-top:5px;font-size:10px;min-height:29px}
+.w2-admin-fields>p{font-size:9px;line-height:1.6;color:var(--muted);margin:1px 0 0}
+.w2-admin-fields .admin-mukim-note,.w2-admin-fields .admin-mukim-meta{font-size:9px;line-height:1.5;color:var(--muted)}
+.w2-case-item{border-bottom:1px solid var(--line)}
+.w2-case-item:last-child{border-bottom:0}
+.w2-case-item .w2-case{width:100%;border-bottom:0}
+.w2-case-detail{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 13px;color:var(--accent);background:var(--accent-soft);border:0;border-top:1px solid var(--line);font-size:11px;cursor:pointer}
+.w2-case-detail .icon{width:13px;height:13px}
+.w2-asset-compact{padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:55px}
+.w2-asset-compact>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.w2-asset-compact strong{font-size:11px;line-height:1.5;word-break:break-word}
+.w2-asset-compact span{font-size:10px;color:var(--muted)}
+.w2-asset-compact>.btn{white-space:nowrap;font-size:10px}
+.w2-asset-compact.is-empty{justify-content:flex-start;color:var(--muted);font-size:11px}
+.w2-asset-compact.is-empty>.icon{width:16px;height:16px;flex-shrink:0}
+.w2-status-summary{display:flex;flex-direction:column;gap:12px;min-width:0}
+.w2-kpis>button.w2-kpi{text-align:left;cursor:pointer;color:var(--ink)}
+.w2-kpis>button.w2-kpi:hover{border-color:var(--accent)}
+.w2-kpis>button.w2-kpi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.w2-command .ops-trend-panel{margin-top:0}
+.w2-command .ops-section{background:var(--surface);border-color:var(--line)}
+@media(min-width:761px) and (max-width:1024px){.w2-analysis-column{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.w2-status-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}}
+@media(max-width:760px){.w2-admin-control{width:172px;top:9px;left:9px;max-height:calc(100% - 80px)}.w2-admin-control summary{padding:9px 10px}.w2-admin-fields{padding:9px;gap:6px}.w2-admin-fields select{min-height:32px}.w2-admin-fields>p{font-size:8px}.w2-map-caption{max-width:calc(100% - 56px)}}
+
+/* The command view keeps events and their trend together, with GIS in the
+   center and compact aggregate analysis on the right. Detail panels live on
+   their own routes, so the dashboard does not reserve their former space. */
+main:has(.w2-command) > .page-heading{margin-bottom:14px}
+main:has(.w2-command) > .v2-domain-tabs{margin-bottom:12px}
+.w2-command .w2-kpis{gap:12px;margin-bottom:12px}
+.w2-command .w2-kpi{padding:11px 14px}
+.w2-command .w2-kpi>strong{font-size:26px;margin-top:5px}
+.w2-command .w2-kpi>p{margin-top:4px;line-height:1.4}
+.w2-command .w2-grid{grid-template-columns:260px minmax(0,1fr) 280px;gap:12px}
+.w2-command .w2-column,.w2-command .w2-status-summary{gap:12px}
+.w2-command .w2-status-summary>.ops-section+.ops-section{margin-top:0}
+.w2-command .w2-panel-head,.w2-command .ops-section-head{min-height:43px;padding:10px 12px;gap:5px 8px}
+.w2-command .ops-section-head h2{font-size:12px}
+.w2-command .ops-section-head>small{font-size:9px}
+.w2-command .ops-stat-list{gap:10px;padding:11px 12px}
+.w2-command .ops-bar-track{margin-top:5px;height:4px}
+.w2-command .ops-stats-foot{padding:8px 12px;font-size:9px;line-height:1.5}
+.w2-command .w2-status-summary>.ops-section:last-child .ops-stat-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 15px}
+.w2-command .w2-case{padding:12px}
+.w2-command .w2-panel-note{padding:8px 12px;font-size:9px;line-height:1.5}
+.w2-command .w2-response-column>.ops-trend-panel{margin:0}
+.w2-command .w2-response-column .ops-trend-bars{gap:4px;padding:11px 10px}
+.w2-command .w2-response-column .ops-trend-column{height:62px}
+.w2-command .w2-response-column .ops-trend-day{font-size:9px}
+.w2-command .w2-map-header{padding:10px 13px}
+.w2-command .w2-map-header h2{font-size:13px}
+.w2-command .w2-map-header>div>span{margin-top:3px;font-size:9px}
+.w2-command .w2-map-layers{padding:8px 10px;gap:5px}
+.w2-command .w2-layer{padding:4px 5px}
+.w2-command .w2-map-legend{padding:8px 10px;gap:7px 10px;line-height:1.4}
+.w2-command .w2-asset-compact{min-height:44px;padding:9px 12px}
+.w2-command .w2-pressure-body{padding:10px 12px 8px}
+.w2-command .w2-demo-switch{margin-bottom:9px;font-size:10px}
+.w2-command .w2-demo-switch-header{margin:0;gap:5px;white-space:nowrap}
+.w2-command .w2-pressure-context{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px}
+.w2-command .w2-pressure-context strong{font-weight:600}
+.w2-command .w2-pressure-context .badge{font-size:9px;padding:4px 5px}
+.w2-command .w2-pressure-disclaimer{margin:6px 0 10px;color:var(--muted);font-size:9px;line-height:1.5}
+.w2-command .w2-verdict{margin-bottom:10px;padding-left:8px}
+.w2-command .w2-verdict>span{font-size:10px;margin-bottom:3px}
+.w2-command .w2-verdict>strong{font-size:14px}
+.w2-command .w2-verdict>p{font-size:9px;line-height:1.5;margin-top:3px}
+.w2-command .w2-pressure-numbers{padding-bottom:9px}
+.w2-command .w2-pressure-numbers span{margin-bottom:3px}
+.w2-command .w2-pressure-numbers strong{font-size:20px}
+.w2-command .w2-chart-heading{padding-top:8px}
+.w2-command .w2-pressure-body .chart{height:96px;margin-top:4px}
+.w2-command .w2-chart-axis{margin:0 0 5px;padding-left:22px}
+.w2-command .w2-pressure-body>.w2-text-link{margin-top:5px;padding:8px 0 2px}
+.w2-command .w2-pressure-empty{min-height:114px;margin:10px 0;gap:5px}
+
+@media(min-width:1025px){
+  main:has(.w2-command){padding-top:20px;padding-bottom:20px}
+  main:has(.w2-command)>.v2-domain-tabs .tab{padding-top:8px;padding-bottom:10px}
+  .w2-command .w2-grid{align-items:stretch}
+  .w2-command .w2-response-column>.panel{display:flex;flex-direction:column;flex:1;min-height:0}
+  .w2-command .w2-response-column .w2-panel-note{margin-top:auto}
+  .w2-command .w2-map-column>.w2-map-panel{display:flex;flex-direction:column;flex:1}
+  .w2-command .w2-map-stage{flex:1 0 auto}
+  .w2-command .w2-analysis-column>.w2-pressure-panel{margin-top:auto}
+  .w2-command .w2-map-stage{height:clamp(360px,calc(100vh - 540px),480px)}
+  .w2-command .w2-case-list{max-height:clamp(300px,calc(100vh - 650px),540px);overflow:auto;overscroll-behavior:contain}
+}
+@media(min-width:1025px) and (max-width:1500px){
+  .w2-command .w2-grid{grid-template-columns:238px minmax(0,1fr) 250px;gap:10px}
+  .w2-command .w2-column,.w2-command .w2-status-summary{gap:10px}
+  .w2-command .w2-kpi>span{font-size:11px}
+  .w2-command .w2-map-header .badge{font-size:9px}
+}
+@media(min-width:761px) and (max-width:1024px){
+  .w2-command .w2-grid{grid-template-columns:235px minmax(0,1fr)}
+  .w2-command .w2-map-stage{height:480px}
+  .w2-command .w2-analysis-column{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:start}
+  .w2-command .w2-status-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .w2-command .w2-status-summary>.ops-section:last-child .ops-stat-list{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .w2-command .w2-kpi{padding:11px}
+  .w2-command .w2-kpi>span{font-size:10px;align-items:flex-start}
+  .w2-command .w2-grid{display:flex;gap:12px}
+  .w2-command .w2-map-stage{height:410px}
+  .w2-command .w2-case-list{max-height:410px;overflow:auto}
+  .w2-command .w2-response-column .ops-trend-column{height:70px}
+  .w2-command .w2-analysis-column{display:flex;align-items:stretch}
+  .w2-command .w2-status-summary{display:flex;width:100%;align-items:stretch}
+  .w2-command .w2-pressure-body .chart{height:125px}
+}
+
+/* Low zoom summaries and event symbols remain readable without asset clutter. */
+.w2-region-marker{background:#102632f2;border:1px solid #72c5ce;border-radius:7px;box-shadow:0 2px 12px #0008;text-align:center;color:#eaf6f6;padding:5px 7px;line-height:1.3}
+.w2-region-marker>span{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w2-region-marker>strong{font-size:16px;color:#78e2da}.w2-region-marker small{font-size:9px;font-weight:400;margin-left:4px}
+.w2-region-popup .leaflet-popup-content-wrapper,.w2-region-popup .leaflet-popup-tip{background:#112430;color:#e5eff4;border:1px solid #426170}
+.w2-region-popover>strong{font-size:14px}.w2-region-popover>small{display:block;color:#9bb3c3;margin-top:5px;font-size:10px}
+.w2-region-popover dl{display:grid;gap:7px;margin:14px 0}.w2-region-popover dl>div{display:flex;justify-content:space-between;border-bottom:1px solid #294351;padding-bottom:5px;font-size:12px}.w2-region-popover dd{margin:0;font-weight:700;color:#82e6da}.w2-region-popover dd small{font-size:9px;margin-left:4px;font-weight:400}.w2-region-popover p{font-size:9px;line-height:1.6;color:#9bb3c3;margin:8px 0 0}
+.w2-alert-marker{--alert-color:#ff6978;--alert-core:#d92e50;background:none;border:0}
+.w2-alert-marker.is-historical{--alert-color:#ffbc69;--alert-core:#76501b}
+.w2-alert-marker.is-repaired{--alert-color:#69e3ad;--alert-core:#245748}
+.w2-alert-core{position:absolute;inset:2px;border:2px solid var(--alert-color);border-radius:50%;display:grid;place-items:center;background:var(--alert-core);color:#fff;font-weight:900;font-size:17px;line-height:1;box-shadow:0 0 0 3px #071118e8,0 2px 8px #0008}
+.w2-alert-marker.is-selected .w2-alert-core{border-color:#fff;box-shadow:0 0 0 3px #071118,0 0 12px var(--alert-color)}
+.w2-alert-ring{position:absolute;inset:1px;border:2px solid var(--alert-color);border-radius:50%;opacity:0;pointer-events:none}
+.w2-alert-marker.is-pulsing .w2-alert-ring{animation:water-alert-pulse 2.2s ease-out infinite}
+@keyframes water-alert-pulse{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.w2-alert-marker.is-pulsing .w2-alert-ring{animation:none;opacity:.4;transform:scale(1.35)}}
+
+.w2-region-marker.is-mukim{border-radius:50%;display:grid;place-items:center;padding:0;border:2px solid #72c5ce}.w2-region-marker.is-mukim>strong{font-size:12px}
+
+/* One SVG stroke animates the visible pipe network without per-frame JS work. */
+.w2-pipe-flow{pointer-events:none;animation:water-pipe-flow 2.6s linear infinite}
+.w2-flow-paused .w2-pipe-flow{animation-play-state:paused}
+.w2-flow-toggle{margin-left:auto}
+.w2-flow-toggle .w2-flow-key{width:13px;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#bdd4e8 0 4px,#5d8cb744 4px 7px)}
+.w2-flow-status{color:#94c9d1}
+@keyframes water-pipe-flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-36}}
+@media(prefers-reduced-motion:reduce){.w2-pipe-flow{animation:none}}
+@media(max-width:760px){.w2-flow-toggle{margin-left:0}}
+
+.w2-issue-key{width:15px;height:4px;border-radius:2px;background:#ff586e;display:inline-block}
+.w2-issue-popup .leaflet-popup-content-wrapper,.w2-issue-popup .leaflet-popup-tip{background:#15232e;color:#eaf0f4;border:1px solid #804d5c}
+.w2-pipe-issue-popup>strong{display:block;color:#ff8291;font-size:13px;line-height:1.5}
+.w2-pipe-issue-popup>span{display:block;font-size:11px;margin-top:6px}
+.w2-pipe-issue-popup>p{font-size:10px;line-height:1.6;color:#afbfcb;margin:9px 0}
+.w2-pipe-issue-event{border-top:1px solid #3b4654;padding:10px 0;display:grid;gap:6px}
+.w2-pipe-issue-event>b{font-size:12px;line-height:1.5}.w2-pipe-issue-event>small{color:#afbfcb;font-size:10px}
+.w2-pipe-issue-popup .btn{font-size:11px;width:100%;justify-content:center}
+.w2-issue-selected{border-left:3px solid #ff586e}

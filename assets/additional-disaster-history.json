@@ -1,0 +1,1733 @@
+{
+  "metadata": {
+    "version": 1,
+    "reviewedAt": "2026-10-01",
+    "method": "검토자가 원문 전체 관련 페이지와 주석을 읽고 발생별로 전사한 재생성 가능 데이터",
+    "sources": [
+      {
+        "id": "CFE-2022",
+        "title": "Brunei Disaster Management Reference Handbook (August 2022)",
+        "file": "원천자료/CFE-DM-DMRH-Brunei2020.pdf",
+        "browserFile": "assets/ndmc-documents/CFE-2022.pdf",
+        "pages": 120,
+        "edition": "August 2022",
+        "sha256": "6d835bf13702bb8418b962c698ee0870c944e77481d34263cdf4572e8abe9e90",
+        "kind": "historical_reference",
+        "reviewedPages": [
+          1,
+          29,
+          30,
+          31,
+          108,
+          109
+        ],
+        "note": "파일명의2020과 달리 실제 표지는2022년8월. 발행일·각주 기사일을 사건 발생일로 사용하지 않음."
+      },
+      {
+        "id": "NDMC-03",
+        "title": "Belimbing 산사태 장기 사례 회의자료",
+        "file": "restricted:NDMC-03",
+        "browserFile": "assets/ndmc-documents/NDMC-03.pdf",
+        "fileRestricted": true,
+        "pages": 30,
+        "sha256": "f7ff3457fc4a88fc172da2d0a137d0b72a4a8ba1d8745fa6245192c3845cceca",
+        "kind": "case_review",
+        "reviewedPages": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "note": "개인명·주택 및 임시거처 상세주소는 구조화 데이터에서 제외. 사건 발생4회와 이후 조치·계획을 구분."
+      }
+    ],
+    "inputs": [
+      {
+        "path": "원천자료/CFE-DM-DMRH-Brunei2020.pdf",
+        "sha256": "6d835bf13702bb8418b962c698ee0870c944e77481d34263cdf4572e8abe9e90"
+      },
+      {
+        "path": "dev/brunei-ui-prototype/assets/ndmc-documents/NDMC-03.pdf",
+        "sha256": "f7ff3457fc4a88fc172da2d0a137d0b72a4a8ba1d8745fa6245192c3845cceca"
+      }
+    ],
+    "counts": {
+      "events": 15,
+      "handbookEvents": 11,
+      "landslideOccurrences": 4,
+      "byHazard": {
+        "wildfire": 2,
+        "flood": 9,
+        "landslide": 4
+      },
+      "locations": 39,
+      "actions": 31,
+      "actualIncidentCoordinates": 0
+    },
+    "coverageNote": "제공된 핸드북의 2017~2022년 선별 사례11건과 Belimbing 산사태 발생4회. 브루나이 전체 재난의 완전한 목록이 아니며, 동반 산사태·지역별 피해를 별도 독립 발생으로 중복 집계하지 않음.",
+    "countingRules": [
+      "발생 이벤트와 장기 사례 그룹을 더하지 않음.",
+      "피해 가구·피해 주택·대피소 수용인원·실제 대피인원을 구분.",
+      "약·초과·근사 수치 qualifier 보존.",
+      "월만 알려진 날짜에 임의 일자를 붙이지 않음.",
+      "출처 종결 기록 부재를 종결로 추정하지 않음."
+    ]
+  },
+  "events": [
+    {
+      "id": "CFE-HIST-FIRE-20220503",
+      "title": "2022년 5월 UBD 인근 산불",
+      "type": "산불·들불",
+      "hazardCode": "wildfire",
+      "secondaryHazards": [],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2022-05-03",
+      "dateEnd": "2022-05-04",
+      "startPrecision": "range",
+      "endPrecision": "range",
+      "dateNote": "5월 3~4일은 원문이 명시한 진화 기간이며 최종 종결 시각은 없음.",
+      "summary": "UBD 인근 산림에서 이틀간 진화 작업이 진행됐다. 산림 접근과 취수에 어려움이 있었고 공군 헬기가 지원했다.",
+      "districts": [],
+      "status": "종결 미확인",
+      "sourceId": "CFE-2022",
+      "sourcePage": 29,
+      "sourcePages": [
+        29
+      ],
+      "sourceFootnotes": [
+        120,
+        121,
+        122
+      ],
+      "citationPages": [
+        108,
+        109
+      ],
+      "parentId": null,
+      "occurrenceOrdinal": null,
+      "metrics": [
+        {
+          "label": "산림 피해 면적",
+          "value": 90,
+          "unit": "ha",
+          "page": 29,
+          "note": "약 90ha의 국유림. 정확한 경계는 제공되지 않음.",
+          "qualifier": "approximate"
+        },
+        {
+          "label": "소방차 투입",
+          "value": 4,
+          "unit": "대",
+          "page": 29,
+          "note": "",
+          "qualifier": "exact"
+        },
+        {
+          "label": "사망",
+          "value": 0,
+          "unit": "명",
+          "page": 29,
+          "note": "사망자가 보고되지 않았다는 원문 서술.",
+          "qualifier": "exact"
+        }
+      ],
+      "actions": [
+        {
+          "text": "Rimba·Lambak Kanan 소방서와 Women Operation Unit이 소방차 4대로 진화했다.",
+          "page": 29,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        },
+        {
+          "text": "왕립 브루나이 공군 헬기가 공중 살수로 진화를 지원했다.",
+          "page": 29,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        }
+      ],
+      "locations": [
+        {
+          "name": "Universiti Brunei Darussalam 인근 산림",
+          "district": null,
+          "locationKind": "place",
+          "page": 29,
+          "sourcePages": [
+            29
+          ],
+          "impacts": [],
+          "note": "본문에 구 이름이 없어 미확인으로 보존. 대학 건물 자체의 화재를 뜻하지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FIRE-20220503-LOC-01"
+        }
+      ]
+    },
+    {
+      "id": "CFE-HIST-FLOOD-20220126",
+      "title": "2022년 1월 Mentiri·도심 침수",
+      "type": "홍수",
+      "hazardCode": "flood",
+      "secondaryHazards": [],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2022-01-26",
+      "dateEnd": "2022-01-26",
+      "startPrecision": "day",
+      "endPrecision": "day",
+      "dateNote": "발생일만 명시. 피해 종료일·정확한 사고 건수는 없음.",
+      "summary": "1월 26일 새벽부터 계속된 폭우로 도로와 지하주차장, 식당 내부가 침수되고 출근 시간대 교통사고가 보고됐다.",
+      "districts": [],
+      "status": "종결 미확인",
+      "sourceId": "CFE-2022",
+      "sourcePage": 30,
+      "sourcePages": [
+        30
+      ],
+      "sourceFootnotes": [
+        123
+      ],
+      "citationPages": [
+        109
+      ],
+      "parentId": null,
+      "occurrenceOrdinal": null,
+      "metrics": [],
+      "actions": [],
+      "locations": [
+        {
+          "name": "Mentiri",
+          "district": null,
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "지역 내 상업시설 지하주차장 피해. 시설명 미기재.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-20220126-LOC-01"
+        },
+        {
+          "name": "Jalan Ong Sum Ping",
+          "district": null,
+          "locationKind": "road",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-20220126-LOC-02"
+        },
+        {
+          "name": "Old Airport",
+          "district": null,
+          "locationKind": "place",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-20220126-LOC-03"
+        }
+      ]
+    },
+    {
+      "id": "CFE-HIST-FLOOD-202111",
+      "title": "2021년 11월 Belait 홍수·산사태",
+      "type": "홍수",
+      "hazardCode": "flood",
+      "secondaryHazards": [
+        "landslide"
+      ],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2021-11",
+      "dateEnd": "2021-11",
+      "startPrecision": "month",
+      "endPrecision": "month",
+      "dateNote": "원문은 11월 초로 기술. 각 발생일은 미기재.",
+      "summary": "11월 초 폭우로 Belait 저지대가 침수되고 산사태와 도로 유실이 발생했다. Kg Rampayoh에서 군과 공공사업 부문이 통행 복구를 지원했다.",
+      "districts": [
+        "Belait"
+      ],
+      "status": "종결 미확인",
+      "sourceId": "CFE-2022",
+      "sourcePage": 30,
+      "sourcePages": [
+        30
+      ],
+      "sourceFootnotes": [
+        124
+      ],
+      "citationPages": [
+        109
+      ],
+      "parentId": null,
+      "occurrenceOrdinal": null,
+      "metrics": [],
+      "actions": [
+        {
+          "text": "RBLF 공병대·제3대대와 PWD가 유실 도로를 복구하고 주민 이동을 지원했다.",
+          "page": 30,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        },
+        {
+          "text": "본 도로 복구 전 통행을 위해 임시 Medium Girder Bridge와 보행 우회로를 설치했다.",
+          "page": 30,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        }
+      ],
+      "locations": [
+        {
+          "name": "Kg Rampayoh",
+          "district": "Belait",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-202111-LOC-01"
+        }
+      ]
+    },
+    {
+      "id": "CFE-HIST-FLOOD-202109",
+      "title": "2021년 9월 Tutong·Layong 홍수",
+      "type": "홍수",
+      "hazardCode": "flood",
+      "secondaryHazards": [],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2021-09",
+      "dateEnd": "2021-09",
+      "startPrecision": "month",
+      "endPrecision": "month",
+      "dateNote": "원문은 9월 초로 기술. 구체적인 발생일은 미기재.",
+      "summary": "9월 초 폭우로 Kg Layong 일대 저지대와 주거지, 주요 도로가 침수되어 통행이 어려워졌다.",
+      "districts": [
+        "Tutong"
+      ],
+      "status": "종결 미확인",
+      "sourceId": "CFE-2022",
+      "sourcePage": 30,
+      "sourcePages": [
+        30
+      ],
+      "sourceFootnotes": [
+        125
+      ],
+      "citationPages": [
+        109
+      ],
+      "parentId": null,
+      "occurrenceOrdinal": null,
+      "metrics": [],
+      "actions": [
+        {
+          "text": "RBLF 제2대대가 인력과 주민 셔틀 수송을 지원했다.",
+          "page": 30,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        }
+      ],
+      "locations": [
+        {
+          "name": "Kg Layong",
+          "district": "Tutong",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-202109-LOC-01"
+        }
+      ]
+    },
+    {
+      "id": "CFE-HIST-FLOOD-202105",
+      "title": "2021년 5월 Tutong·Belait 홍수·산사태",
+      "type": "홍수",
+      "hazardCode": "flood",
+      "secondaryHazards": [
+        "landslide"
+      ],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2021-05",
+      "dateEnd": "2021-05",
+      "startPrecision": "month",
+      "endPrecision": "month",
+      "dateNote": "원문은 5월 초로 기술. 특정 날짜는 미기재.",
+      "summary": "5월 초 폭우로 Tutong과 Kuala Belait 일부 지역에서 침수와 산사태가 발생했다. 군과 소방 인력이 피해 지역과 모스크 주변 정리를 지원했다.",
+      "districts": [
+        "Tutong",
+        "Belait"
+      ],
+      "status": "종결 미확인",
+      "sourceId": "CFE-2022",
+      "sourcePage": 30,
+      "sourcePages": [
+        30
+      ],
+      "sourceFootnotes": [
+        126
+      ],
+      "citationPages": [
+        109
+      ],
+      "parentId": null,
+      "occurrenceOrdinal": null,
+      "metrics": [],
+      "actions": [
+        {
+          "text": "RBLF 제2·제3대대와 BFRD가 피해 지역 및 모스크 주변 정리 작업을 수행했다.",
+          "page": 30,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        }
+      ],
+      "locations": [
+        {
+          "name": "Hassanal Bolkiah Mosque",
+          "district": "Tutong",
+          "locationKind": "place",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-202105-LOC-01"
+        },
+        {
+          "name": "Pekan Seria Mosque",
+          "district": "Belait",
+          "locationKind": "place",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "원문 Kuala Belait District를 플랫폼의 Belait 구 명칭으로 정규화.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-202105-LOC-02"
+        }
+      ]
+    },
+    {
+      "id": "CFE-HIST-FLOOD-202101",
+      "title": "2021년 1월 Tutong 홍수",
+      "type": "홍수",
+      "hazardCode": "flood",
+      "secondaryHazards": [],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2021-01",
+      "dateEnd": "2021-01",
+      "startPrecision": "month",
+      "endPrecision": "month",
+      "dateNote": "원문은 1월 초로 기술. 특정 날짜는 미기재.",
+      "summary": "1월 초 폭우로 Tutong 저지대, 주거지, 주요 도로가 침수되어 접근이 차단됐다.",
+      "districts": [
+        "Tutong"
+      ],
+      "status": "종결 미확인",
+      "sourceId": "CFE-2022",
+      "sourcePage": 30,
+      "sourcePages": [
+        30
+      ],
+      "sourceFootnotes": [
+        127
+      ],
+      "citationPages": [
+        109
+      ],
+      "parentId": null,
+      "occurrenceOrdinal": null,
+      "metrics": [],
+      "actions": [
+        {
+          "text": "RBLF 제2대대가 주민을 위한 인력 및 셔틀 수송을 지원했다.",
+          "page": 30,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        }
+      ],
+      "locations": [
+        {
+          "name": "Kg Layong",
+          "district": "Tutong",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-202101-LOC-01"
+        },
+        {
+          "name": "Kg Rambai",
+          "district": "Tutong",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-202101-LOC-02"
+        },
+        {
+          "name": "Kg Panchong",
+          "district": "Tutong",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-202101-LOC-03"
+        }
+      ]
+    },
+    {
+      "id": "CFE-HIST-FLOOD-202011",
+      "title": "2020년 11월 Bukit Puan·Bukit Sawat·Kagu 홍수",
+      "type": "홍수",
+      "hazardCode": "flood",
+      "secondaryHazards": [],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2020-11",
+      "dateEnd": "2020-11",
+      "startPrecision": "month",
+      "endPrecision": "month",
+      "dateNote": "원문은 11월 하순으로 기술. 특정 날짜는 미기재.",
+      "summary": "11월 하순 Bukit Puan, Bukit Sawat, Kg Kagu의 심한 침수로 주민이 고립되어 수송 지원이 이뤄졌다.",
+      "districts": [],
+      "status": "종결 미확인",
+      "sourceId": "CFE-2022",
+      "sourcePage": 30,
+      "sourcePages": [
+        30
+      ],
+      "sourceFootnotes": [
+        128
+      ],
+      "citationPages": [
+        109
+      ],
+      "parentId": null,
+      "occurrenceOrdinal": null,
+      "metrics": [],
+      "actions": [
+        {
+          "text": "RBLF 제3대대가 고립 주민을 수송하고 경찰·소방·응급의료기관과 대응했다.",
+          "page": 30,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        }
+      ],
+      "locations": [
+        {
+          "name": "Bukit Puan",
+          "district": null,
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "원문 해당 문단에 구 이름이 명시되지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-202011-LOC-01"
+        },
+        {
+          "name": "Bukit Sawat",
+          "district": null,
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "원문 해당 문단에 구 이름이 명시되지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-202011-LOC-02"
+        },
+        {
+          "name": "Kg Kagu",
+          "district": null,
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "원문 해당 문단에 구 이름이 명시되지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-202011-LOC-03"
+        }
+      ]
+    },
+    {
+      "id": "CFE-HIST-FLOOD-201912",
+      "title": "2019년 12월 Tutong 홍수·산사태",
+      "type": "홍수",
+      "hazardCode": "flood",
+      "secondaryHazards": [
+        "landslide"
+      ],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2019-12",
+      "dateEnd": "2019-12",
+      "startPrecision": "month",
+      "endPrecision": "month",
+      "dateNote": "원문은 12월 첫 2주 동안의 홍수로 기술하며 7일 폭우를 별도로 언급. 시작·종료일은 특정할 수 없음. 대피가 필요하지 않았다는 초기 피해 서술과 이후 대피소 준비를 함께 보존.",
+      "summary": "12월 전반 Tutong 홍수로 47가구와 주택 12동이 영향을 받았고 주요 도로 7개가 침수됐다. Ukong과 Lamunin에서는 산사태도 발생했다.",
+      "districts": [
+        "Tutong"
+      ],
+      "status": "종결 미확인",
+      "sourceId": "CFE-2022",
+      "sourcePage": 30,
+      "sourcePages": [
+        30,
+        31
+      ],
+      "sourceFootnotes": [
+        129
+      ],
+      "citationPages": [
+        109
+      ],
+      "parentId": null,
+      "occurrenceOrdinal": null,
+      "metrics": [
+        {
+          "label": "피해 가구",
+          "value": 47,
+          "unit": "가구",
+          "page": 30,
+          "note": "7일 폭우에 따른 집계. 피해 주택 12동과 동일 단위가 아님.",
+          "qualifier": "exact"
+        },
+        {
+          "label": "침수 피해 주택",
+          "value": 12,
+          "unit": "동",
+          "page": 30,
+          "note": "",
+          "qualifier": "exact"
+        },
+        {
+          "label": "침수 도로",
+          "value": 7,
+          "unit": "개",
+          "page": 30,
+          "note": "",
+          "qualifier": "exact"
+        },
+        {
+          "label": "동반 산사태",
+          "value": 2,
+          "unit": "건",
+          "page": 30,
+          "note": "Ukong·Lamunin. 이 통합 홍수 사례의 동반 피해이며 별도 독립 이벤트로 중복 집계하지 않음.",
+          "qualifier": "exact"
+        },
+        {
+          "label": "임시 대피소",
+          "value": 8,
+          "unit": "개소",
+          "page": 31,
+          "note": "",
+          "qualifier": "exact"
+        },
+        {
+          "label": "대피소 수용 정원",
+          "value": 290,
+          "unit": "명",
+          "page": 31,
+          "note": "실제 대피 인원이 아닌 수용 가능 인원.",
+          "qualifier": "exact"
+        }
+      ],
+      "actions": [
+        {
+          "text": "RBLF 제2대대가 트럭으로 일부 주민을 수송하고 경찰이 피해 지역을 순찰했다.",
+          "page": 31,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        },
+        {
+          "text": "Tutong 당국이 임시 대피소 8개소를 마련하고 추가 대피 후보 시설을 지정했다.",
+          "page": 31,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        },
+        {
+          "text": "당국이 보트 수송을 제공하고 JAPEM이 피해 주민에게 식량을 지원했다.",
+          "page": 31,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        }
+      ],
+      "locations": [
+        {
+          "name": "Kg Benutan",
+          "district": "Tutong",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "마을별 피해 주택 수는 제공되지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201912-LOC-01"
+        },
+        {
+          "name": "Kg Kuala Ungar Benutan",
+          "district": "Tutong",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "마을별 피해 주택 수는 제공되지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201912-LOC-02"
+        },
+        {
+          "name": "Kg Kuala Ungar Rambai",
+          "district": "Tutong",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "마을별 피해 주택 수는 제공되지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201912-LOC-03"
+        },
+        {
+          "name": "Kg Panchong",
+          "district": "Tutong",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "마을별 피해 주택 수는 제공되지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201912-LOC-04"
+        },
+        {
+          "name": "Kg Bang Pangan",
+          "district": "Tutong",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "마을별 피해 주택 수는 제공되지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201912-LOC-05"
+        },
+        {
+          "name": "Kg Ukong",
+          "district": "Tutong",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "산사태 동반 지역. 마을별 피해 주택 수는 제공되지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201912-LOC-06"
+        },
+        {
+          "name": "Kg Rambai",
+          "district": "Tutong",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "마을별 피해 주택 수는 제공되지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201912-LOC-07"
+        },
+        {
+          "name": "Kg Lamunin",
+          "district": "Tutong",
+          "locationKind": "village",
+          "page": 30,
+          "sourcePages": [
+            30
+          ],
+          "impacts": [],
+          "note": "산사태 동반 지역. 마을별 피해 주택 수는 제공되지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201912-LOC-08"
+        }
+      ]
+    },
+    {
+      "id": "CFE-HIST-FIRE-20190315",
+      "title": "2019년 3월 Brunei-Muara 산불",
+      "type": "산불·들불",
+      "hazardCode": "wildfire",
+      "secondaryHazards": [],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2019-03-15",
+      "dateEnd": "2019-03-18",
+      "startPrecision": "range",
+      "endPrecision": "range",
+      "dateNote": "원문 명시 기간 3월 15~18일. 각 지역별 세부 발생일은 없음.",
+      "summary": "건조한 날씨와 강풍 속에 Brunei-Muara 여러 지역에서 산불이 확산됐다. 161ha가 넘는 산림이 소실되었고 구릉 지형으로 물·장비 운반이 어려웠다.",
+      "districts": [
+        "Brunei-Muara"
+      ],
+      "status": "종결 미확인",
+      "sourceId": "CFE-2022",
+      "sourcePage": 31,
+      "sourcePages": [
+        31
+      ],
+      "sourceFootnotes": [
+        130
+      ],
+      "citationPages": [
+        109
+      ],
+      "parentId": null,
+      "occurrenceOrdinal": null,
+      "metrics": [
+        {
+          "label": "산림 피해 면적",
+          "value": 161,
+          "unit": "ha",
+          "page": 31,
+          "note": "원문 more than 161 hectares. 161은 하한이며 확정 합계가 아님.",
+          "qualifier": "greater_than"
+        },
+        {
+          "label": "소방·구조 인력",
+          "value": 84,
+          "unit": "명",
+          "page": 31,
+          "note": "",
+          "qualifier": "exact"
+        },
+        {
+          "label": "부상",
+          "value": 0,
+          "unit": "명",
+          "page": 31,
+          "note": "보고된 부상 없음.",
+          "qualifier": "exact"
+        }
+      ],
+      "actions": [
+        {
+          "text": "소방·구조 인력 84명이 진화 작업에 투입됐다.",
+          "page": 31,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        }
+      ],
+      "locations": [
+        {
+          "name": "Rimba",
+          "district": "Brunei-Muara",
+          "locationKind": "place",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FIRE-20190315-LOC-01"
+        },
+        {
+          "name": "Tungku Link",
+          "district": "Brunei-Muara",
+          "locationKind": "place",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FIRE-20190315-LOC-02"
+        },
+        {
+          "name": "Lambak Kanan",
+          "district": "Brunei-Muara",
+          "locationKind": "place",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FIRE-20190315-LOC-03"
+        },
+        {
+          "name": "Berakas",
+          "district": "Brunei-Muara",
+          "locationKind": "place",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FIRE-20190315-LOC-04"
+        }
+      ]
+    },
+    {
+      "id": "CFE-HIST-FLOOD-201805",
+      "title": "2018년 5~6월 Tutong·Ulu Belait 홍수",
+      "type": "홍수",
+      "hazardCode": "flood",
+      "secondaryHazards": [],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2018-05",
+      "dateEnd": "2018-06",
+      "startPrecision": "range",
+      "endPrecision": "range",
+      "dateNote": "5월 말~6월 초. 일 단위 발생일은 원문에 없어 월 범위로 보존.",
+      "summary": "5월 말부터 6월 초까지 폭우·뇌우로 저지대가 침수됐다. Tutong 도로 여러 곳이 영향을 받았고 Ulu Belait에서도 주민 지원이 이뤄졌다.",
+      "districts": [
+        "Tutong",
+        "Belait"
+      ],
+      "status": "종결 미확인",
+      "sourceId": "CFE-2022",
+      "sourcePage": 31,
+      "sourcePages": [
+        31
+      ],
+      "sourceFootnotes": [
+        131
+      ],
+      "citationPages": [
+        109
+      ],
+      "parentId": null,
+      "occurrenceOrdinal": null,
+      "metrics": [],
+      "actions": [
+        {
+          "text": "BFRD가 육상·해안 순찰을 수행하고 홍수 취약 지역 주민에게 안전 유의를 안내했다.",
+          "page": 31,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        },
+        {
+          "text": "국내외 NGO가 Tutong과 Ulu Belait의 주민 지원에 참여했다.",
+          "page": 31,
+          "at": null,
+          "datePrecision": null,
+          "status": "reported",
+          "note": ""
+        }
+      ],
+      "locations": [
+        {
+          "name": "Jalan Keranching",
+          "district": "Tutong",
+          "locationKind": "road",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [],
+          "note": "",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201805-LOC-01"
+        },
+        {
+          "name": "Jalan Benutan",
+          "district": "Tutong",
+          "locationKind": "road",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [],
+          "note": "Kg Benutan 내 도로.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201805-LOC-02"
+        },
+        {
+          "name": "Jalan Kuala Ungar/Rambai",
+          "district": "Tutong",
+          "locationKind": "road",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [],
+          "note": "Mukim Rambai.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201805-LOC-03"
+        },
+        {
+          "name": "Jalan Bengkuru",
+          "district": "Tutong",
+          "locationKind": "road",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [],
+          "note": "Mukim Rambai.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201805-LOC-04"
+        },
+        {
+          "name": "Kg Sungai Mau",
+          "district": "Belait",
+          "locationKind": "village",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [],
+          "note": "Ulu Belait 주민 지원 지역으로 명시. 현장별 침수 깊이는 없음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201805-LOC-05"
+        },
+        {
+          "name": "Bukit Sawat",
+          "district": "Belait",
+          "locationKind": "village",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [],
+          "note": "Ulu Belait 주민 지원 지역으로 명시. 현장별 침수 깊이는 없음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201805-LOC-06"
+        },
+        {
+          "name": "Merangking",
+          "district": "Belait",
+          "locationKind": "village",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [],
+          "note": "Ulu Belait 주민 지원 지역으로 명시. 현장별 침수 깊이는 없음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-201805-LOC-07"
+        }
+      ]
+    },
+    {
+      "id": "CFE-HIST-FLOOD-20171219",
+      "title": "2017년 12월 Tutong·Temburong 홍수",
+      "type": "홍수",
+      "hazardCode": "flood",
+      "secondaryHazards": [
+        "landslide",
+        "strong_wind"
+      ],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2017-12-19",
+      "dateEnd": "2017-12-20",
+      "startPrecision": "range",
+      "endPrecision": "range",
+      "dateNote": "19~20일은 폭우·강풍 기간. 22일은 지원 개시일이며 발생 종료일로 바꾸지 않음.",
+      "summary": "열대폭풍 Kai-Tak의 간접 영향으로 12월 19~20일 폭우·강풍이 유입되어 돌발 홍수와 산사태가 발생했다. Tutong 교통·주거지가 침수되고 Temburong 피해자 지원이 이어졌다.",
+      "districts": [
+        "Tutong",
+        "Temburong"
+      ],
+      "status": "종결 미확인",
+      "sourceId": "CFE-2022",
+      "sourcePage": 31,
+      "sourcePages": [
+        31
+      ],
+      "sourceFootnotes": [
+        132
+      ],
+      "citationPages": [
+        109
+      ],
+      "parentId": null,
+      "occurrenceOrdinal": null,
+      "metrics": [
+        {
+          "label": "Tutong 침수 깊이",
+          "value": 0.5,
+          "unit": "m",
+          "page": 31,
+          "note": "보고된 수위. 관측 센서 시계열이 아님.",
+          "qualifier": "exact"
+        },
+        {
+          "label": "Temburong 지원 대상",
+          "value": 100,
+          "unit": "명",
+          "page": 31,
+          "note": "원문 nearly 100.",
+          "qualifier": "nearly"
+        }
+      ],
+      "actions": [
+        {
+          "text": "정부기관이 Temburong 홍수 피해자 약 100명에 대한 지원을 시작했다.",
+          "page": 31,
+          "at": "2017-12-22",
+          "datePrecision": "day",
+          "status": "reported",
+          "note": ""
+        }
+      ],
+      "locations": [
+        {
+          "name": "Tutong",
+          "district": "Tutong",
+          "locationKind": "district_display",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [
+            {
+              "label": "침수 깊이",
+              "value": 0.5,
+              "unit": "m",
+              "page": 31,
+              "note": "원문 Tutong 피해 설명의 수치. 개별 관측소 계측값이 아님.",
+              "qualifier": "exact"
+            }
+          ],
+          "note": "구 수준 서술. 구 전체 피해를 의미하지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-20171219-LOC-01"
+        },
+        {
+          "name": "Temburong",
+          "district": "Temburong",
+          "locationKind": "district_display",
+          "page": 31,
+          "sourcePages": [
+            31
+          ],
+          "impacts": [
+            {
+              "label": "지원 대상 피해자",
+              "value": 100,
+              "unit": "명",
+              "page": 31,
+              "note": "원문 nearly 100. 확정 100명이 아님.",
+              "qualifier": "nearly"
+            }
+          ],
+          "note": "12월 22일 지원 개시 지역. 구 전체 피해를 의미하지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "CFE-HIST-FLOOD-20171219-LOC-02"
+        }
+      ]
+    },
+    {
+      "id": "NDMC-HIST-LANDSLIDE-BELIMBING-202008",
+      "title": "2020년 8월 Belimbing 산사태 (1차)",
+      "type": "산사태",
+      "hazardCode": "landslide",
+      "secondaryHazards": [],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2020-08",
+      "dateEnd": "2020-08",
+      "startPrecision": "month",
+      "endPrecision": "month",
+      "dateNote": "첫 발생은 2020년 8월로만 명시. 후속 작업일은 발생일에 합치지 않음.",
+      "summary": "Belimbing 주거지 인근에서 첫 산사태가 보고됐다. 이후 잔해 제거와 옹벽 설치가 진행됐다.",
+      "districts": [
+        "Brunei-Muara"
+      ],
+      "status": "종결 미확인",
+      "sourceId": "NDMC-03",
+      "sourcePage": 4,
+      "sourcePages": [
+        4,
+        8,
+        9,
+        10,
+        11
+      ],
+      "sourceFootnotes": [],
+      "citationPages": [],
+      "parentId": "NDMC-HIST-LANDSLIDE-BELIMBING",
+      "occurrenceOrdinal": 1,
+      "metrics": [],
+      "actions": [
+        {
+          "text": "BKTKS가 산사태 잔해 제거·정리 작업을 수행했다.",
+          "page": 9,
+          "at": "2020-09",
+          "datePrecision": "month",
+          "status": "completed",
+          "note": "8쪽은 8~9월 작업으로, 연혁4쪽과사진9쪽은9월로 명시."
+        },
+        {
+          "text": "추가 정리 작업을 수행했다.",
+          "page": 10,
+          "at": "2020-10",
+          "datePrecision": "month",
+          "status": "completed",
+          "note": ""
+        },
+        {
+          "text": "주택 소유자가 높이 7피트의 옹벽을 설치했다.",
+          "page": 11,
+          "at": "2021-01",
+          "datePrecision": "month",
+          "status": "completed",
+          "note": ""
+        }
+      ],
+      "locations": [
+        {
+          "name": "Kg Belimbing",
+          "district": "Brunei-Muara",
+          "locationKind": "village",
+          "page": 8,
+          "sourcePages": [
+            8
+          ],
+          "impacts": [],
+          "note": "주택 상세주소·주민명은 공개 데이터에서 제외. 동일 장소에서 재발한 장기 사례의 1차 발생.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "NDMC-HIST-LANDSLIDE-BELIMBING-202008-LOC-01"
+        }
+      ]
+    },
+    {
+      "id": "NDMC-HIST-LANDSLIDE-BELIMBING-202108",
+      "title": "2021년 8월 Belimbing 산사태 (2차)",
+      "type": "산사태",
+      "hazardCode": "landslide",
+      "secondaryHazards": [],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2021-08",
+      "dateEnd": "2021-08",
+      "startPrecision": "month",
+      "endPrecision": "month",
+      "dateNote": "2021년 8월 중 발생. 구체적인 이틀의 날짜는 미기재.",
+      "summary": "폭우 기간 지반 이동이 이틀 동안 발생해 주택이 영향을 받았다. 원문은 주택 주변 산사태 높이를 9피트로 기록한다.",
+      "districts": [
+        "Brunei-Muara"
+      ],
+      "status": "종결 미확인",
+      "sourceId": "NDMC-03",
+      "sourcePage": 4,
+      "sourcePages": [
+        4,
+        12,
+        13,
+        14
+      ],
+      "sourceFootnotes": [],
+      "citationPages": [],
+      "parentId": "NDMC-HIST-LANDSLIDE-BELIMBING",
+      "occurrenceOrdinal": 2,
+      "metrics": [
+        {
+          "label": "기록된 산사태 높이",
+          "value": 9,
+          "unit": "ft",
+          "page": 12,
+          "note": "원문 높이 서술이며 계측 시계열·사면 전체 높이가 아님.",
+          "qualifier": "exact"
+        }
+      ],
+      "actions": [
+        {
+          "text": "BKTKS가 잔해를 제거하고 콘크리트 블록 옹벽을 설치했다.",
+          "page": 13,
+          "at": "2021-08",
+          "datePrecision": "month",
+          "status": "completed",
+          "note": ""
+        },
+        {
+          "text": "거주자가 임시 거처로 이동했다.",
+          "page": 13,
+          "at": "2021-09-16",
+          "datePrecision": "day",
+          "status": "completed",
+          "note": "임시 거처 상세주소는 공개 데이터에서 제외."
+        }
+      ],
+      "locations": [
+        {
+          "name": "Kg Belimbing",
+          "district": "Brunei-Muara",
+          "locationKind": "village",
+          "page": 12,
+          "sourcePages": [
+            12
+          ],
+          "impacts": [],
+          "note": "동일 장소 장기 사례의 2차 발생. 이전 발생·후속 재발과 연결.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "NDMC-HIST-LANDSLIDE-BELIMBING-202108-LOC-01"
+        }
+      ]
+    },
+    {
+      "id": "NDMC-HIST-LANDSLIDE-BELIMBING-20221227",
+      "title": "2022년 12월 Belimbing 산사태 (3차)",
+      "type": "산사태",
+      "hazardCode": "landslide",
+      "secondaryHazards": [],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2022-12-27",
+      "dateEnd": "2022-12-27",
+      "startPrecision": "day",
+      "endPrecision": "day",
+      "dateNote": "발생일 12월 27일 명시. 제한 명령의 날짜 충돌은 조치 주석에 보존.",
+      "summary": "세 번째 산사태가 발생하여 주택에 영향을 미쳤다. 이후 출입·사용 제한 명령과 사면 정리·재성형 작업이 기록됐다.",
+      "districts": [
+        "Brunei-Muara"
+      ],
+      "status": "종결 미확인",
+      "sourceId": "NDMC-03",
+      "sourcePage": 4,
+      "sourcePages": [
+        4,
+        6,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "sourceFootnotes": [],
+      "citationPages": [],
+      "parentId": "NDMC-HIST-LANDSLIDE-BELIMBING",
+      "occurrenceOrdinal": 3,
+      "metrics": [],
+      "actions": [
+        {
+          "text": "ABCi 폐쇄·사용 제한 명령이 기록됐다. 원문 간 효력 날짜는 확인이 필요하다.",
+          "page": 15,
+          "at": "2022-12-27",
+          "datePrecision": "day",
+          "status": "reported",
+          "note": "4·15쪽 발행 기록은 27일, 6쪽 효력 시작은 21일로 서로 다름. 발생일27일은 명확하며 임의 수정하지 않음."
+        },
+        {
+          "text": "JKR가 잔해 제거와 사면 재성형 작업을 완료했다.",
+          "page": 16,
+          "at": "2023-04-26",
+          "datePrecision": "day",
+          "status": "completed",
+          "note": "18쪽은 급경사·장비 접근 제약으로 정상부 일부 토사를 제거하지 못했다고 설명."
+        }
+      ],
+      "locations": [
+        {
+          "name": "Kg Belimbing",
+          "district": "Brunei-Muara",
+          "locationKind": "village",
+          "page": 15,
+          "sourcePages": [
+            15
+          ],
+          "impacts": [],
+          "note": "동일 장소 장기 사례의 3차 발생. 개별 주택 위치를 지도에 생성하지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "NDMC-HIST-LANDSLIDE-BELIMBING-20221227-LOC-01"
+        }
+      ]
+    },
+    {
+      "id": "NDMC-HIST-LANDSLIDE-BELIMBING-202407",
+      "title": "2024년 7월 Belimbing 산사태 (4차)",
+      "type": "산사태",
+      "hazardCode": "landslide",
+      "secondaryHazards": [],
+      "recordKind": "historical_event",
+      "historical": true,
+      "dateStart": "2024-07",
+      "dateEnd": "2024-07",
+      "startPrecision": "month",
+      "endPrecision": "month",
+      "dateNote": "4차 발생은 2024년 7월. 2025년 6월 24일은 후속 회의일이며 사건 종료일이 아님. 원문의 XXX 2025 종결 예상은 확정 이력에서 제외.",
+      "summary": "네 번째 산사태로 토사와 콘크리트 블록 옹벽이 영향을 받았고 주거지 인근으로 토사가 접근했다. 2025년 6월까지 후속 점검·해결방안 논의가 이어졌다.",
+      "districts": [
+        "Brunei-Muara"
+      ],
+      "status": "종결 미확인",
+      "sourceId": "NDMC-03",
+      "sourcePage": 4,
+      "sourcePages": [
+        4,
+        5,
+        6,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29
+      ],
+      "sourceFootnotes": [],
+      "citationPages": [],
+      "parentId": "NDMC-HIST-LANDSLIDE-BELIMBING",
+      "occurrenceOrdinal": 4,
+      "metrics": [],
+      "actions": [
+        {
+          "text": "Talian 123에 산사태 관련 신고가 접수됐다.",
+          "page": 20,
+          "at": "2024-07",
+          "datePrecision": "month",
+          "status": "reported",
+          "note": ""
+        },
+        {
+          "text": "TD123을 통해 산사태 신고가 접수됐다.",
+          "page": 4,
+          "at": "2024-08-15",
+          "datePrecision": "day",
+          "status": "reported",
+          "note": ""
+        },
+        {
+          "text": "현장 점검에서 산사태가 여전히 진행 중이며 블록 옹벽이 매몰된 상태를 확인했다.",
+          "page": 4,
+          "at": "2024-08-20",
+          "datePrecision": "day",
+          "status": "reported",
+          "note": ""
+        },
+        {
+          "text": "JKR가 피해 지역의 토사·잔해를 제거했다.",
+          "page": 21,
+          "at": "2024-10-15",
+          "datePrecision": "day",
+          "status": "completed",
+          "note": ""
+        },
+        {
+          "text": "마을 책임자가 거주자의 서면 민원을 접수했다.",
+          "page": 20,
+          "at": "2024-10-22",
+          "datePrecision": "day",
+          "status": "reported",
+          "note": ""
+        },
+        {
+          "text": "관계기관 합동 점검에서 안정 상태를 확인하고 JKR가 정기 모니터링을 수행했다.",
+          "page": 22,
+          "at": "2024-12-05",
+          "datePrecision": "day",
+          "status": "completed",
+          "note": ""
+        },
+        {
+          "text": "관계기관이 자연 기반 대안을 논의했다.",
+          "page": 4,
+          "at": "2025-01-20",
+          "datePrecision": "day",
+          "status": "reported",
+          "note": ""
+        },
+        {
+          "text": "관계기관이 적절한 해결방안에 대해 회의했다.",
+          "page": 26,
+          "at": "2025-05-17",
+          "datePrecision": "day",
+          "status": "reported",
+          "note": ""
+        },
+        {
+          "text": "관계기관 브리핑·회의에서 산사태 사례를 검토했다.",
+          "page": 5,
+          "at": "2025-06-24",
+          "datePrecision": "day",
+          "status": "reported",
+          "note": ""
+        }
+      ],
+      "locations": [
+        {
+          "name": "Kg Belimbing",
+          "district": "Brunei-Muara",
+          "locationKind": "village",
+          "page": 20,
+          "sourcePages": [
+            20
+          ],
+          "impacts": [],
+          "note": "동일 장소 장기 사례의 4차 발생. 2025년 회의를 새로운 산사태 발생으로 세지 않음.",
+          "lat": null,
+          "lng": null,
+          "precision": "unlocated",
+          "locationBasis": "원문 지명. 실제 발생 지점 좌표는 제공되지 않음.",
+          "id": "NDMC-HIST-LANDSLIDE-BELIMBING-202407-LOC-01"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "NDMC-HIST-LANDSLIDE-BELIMBING",
+      "recordKind": "case_group",
+      "title": "Belimbing 산사태 장기 사례",
+      "sourceId": "NDMC-03",
+      "sourcePage": 4,
+      "sourcePages": [
+        4,
+        5,
+        6,
+        27,
+        29
+      ],
+      "eventIds": [
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202008",
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202108",
+        "NDMC-HIST-LANDSLIDE-BELIMBING-20221227",
+        "NDMC-HIST-LANDSLIDE-BELIMBING-202407"
+      ],
+      "status": "종결 미확인",
+      "lastReviewedAt": "2025-06-24",
+      "note": "4회 발생을 묶는 관리 단위. 별도 발생으로 가산하지 않음. 5쪽의 XXX 2025는 종결 예상으로 확정 종결 기록이 아님.",
+      "followUps": [
+        {
+          "text": "정리·토사 제거 공사는 견적·평가와 JKR 승인 대기 상태이며 착수 예정만 제시됨.",
+          "page": 27,
+          "status": "pending",
+          "at": null
+        },
+        {
+          "text": "인접 주택의 안전 확인 및 폐쇄명령 해제 사실이 보고됨. 정확한 날짜는 없어 발생4회 중 하나에 임의 배정하지 않음.",
+          "page": 27,
+          "status": "reported",
+          "at": null
+        },
+        {
+          "text": "식재·계단식 사면 등 완화 대안은 기술 검토가 필요한 제안으로 제시됨.",
+          "page": 29,
+          "status": "proposed",
+          "at": null
+        }
+      ]
+    }
+  ]
+}

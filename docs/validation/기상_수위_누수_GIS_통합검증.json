@@ -1,0 +1,106 @@
+{
+  "date": "2026-10-02",
+  "scope": "기상·수위·누수분석·GIS·재난 이벤트 통합 반영",
+  "weather": {
+    "provider": "Open-Meteo",
+    "regions": 4,
+    "http": 200,
+    "browser_cors": "passed",
+    "source_hours_per_region": 168,
+    "display_hourly_rows": 24,
+    "daily_rows": 7,
+    "timezone": "Asia/Brunei",
+    "refresh_minutes": 10,
+    "checks": [
+      "지역 선택과 현재값·예보 일치",
+      "실패 시 이전값과 실패 상태 표시",
+      "결측값 —",
+      "API 재시도 복구",
+      "오래된 날짜는 오늘로 표시하지 않음",
+      "390px 5탭 페이지 가로 넘침 없음"
+    ],
+    "limitations": [
+      "모델 기반 기상",
+      "BruneiWX 공식 경보·레이더 미연동"
+    ]
+  },
+  "river": {
+    "rivers": 4,
+    "sensors": 8,
+    "source": "공통 river-sensor-layer.js",
+    "checks": [
+      "재난 GIS와 수위 페이지 ID·좌표·값·시각 일치",
+      "기존 ST-01~03 CCTV 그룹 유지",
+      "키보드 팝업·지도·상세 선택 동기화",
+      "390px 가로 넘침 없음"
+    ],
+    "data": "예시 데이터 · 실측 미연동",
+    "layout": {
+      "cctv_removed": true,
+      "desktop_map": "716×786px",
+      "mobile_map": "360×480px",
+      "checks": [
+        "좌·우 패널과 GIS 상하단 일치",
+        "센서 선택 후 지도·수위 동기화",
+        "CCTV 영역 및 설정 버튼 0개",
+        "가로 넘침·실행 오류 없음"
+      ]
+    }
+  },
+  "water": {
+    "actual_leaks": 11,
+    "network_records": 3032,
+    "date_status_conflicts": 1,
+    "checks": [
+      "구역·시각·등급 필터 후 게이지·차트·순위 일치",
+      "실제 자료 모드에 예시 확률·시계열 미표시",
+      "원천 UID와 제원 페이지 이동",
+      "CP 미확보 유지",
+      "저수시설 12/소화전 14/밸브·연결관 18 줌 기준",
+      "시설 아이콘 선택 후 상세 연결",
+      "1600px·390px 가로 넘침 없음"
+    ]
+  },
+  "gis": {
+    "windy_max_zoom": 11,
+    "detail_max_zoom": 19,
+    "checks": [
+      "선택 무킴만 라벨 표시",
+      "상세 지도 센서 레이어 on/off",
+      "모드 전환 후 레이어 숨김 유지",
+      "상세 모드 기상 제어 비활성화·복귀 복원",
+      "브라우저 실행 오류 없음"
+    ]
+  },
+  "events": {
+    "unit": "재난 발생 = 부모 이벤트, 신고 = eventId로 연결한 하위 데이터",
+    "canonical_events": 17,
+    "wind_events": 1,
+    "child_reports": 82,
+    "parent_actions": 45,
+    "report_outcomes": 82,
+    "parent_linked_locations": 145,
+    "no_trace_records": 2,
+    "checks": [
+      "원천 JSON 불변 및 부모 eventId 관계 유지",
+      "지역별 신고 68·11·2·1건, 동일 부모는 이벤트 1건으로 집계",
+      "모든 신고 ID 검색에서 부모 이벤트 반환",
+      "신규 신고·처리 기록 저장 및 복원, 부모 건수·종결 상태 불변",
+      "기존 신고 상세 주소 82개를 부모 case + report로 변환",
+      "잘못된 부모·날짜·신고 이전 처리시각 거부",
+      "연결 위치 없는 신고의 GIS 이동 차단",
+      "공통 목록의 기존 이력 17건, 신고 R063 검색 결과 강풍 이벤트 1건",
+      "브라우저 신고 목록 82건·개별 상세·등록/처리 폼·GIS 이동 확인",
+      "브라우저 실행 오류 없음"
+    ],
+    "automated_checks": {
+      "passed": 24,
+      "total": 24,
+      "command": "node tools/verify_event_reports.cjs"
+    },
+    "limits": [
+      "신규 신고 및 처리 입력은 현재 브라우저 localStorage 저장",
+      "서버 DB·API 저장은 종합설계서의 연동 설계 대상"
+    ]
+  }
+}

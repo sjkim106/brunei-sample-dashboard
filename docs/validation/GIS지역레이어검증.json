@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-01",
+  "route": "overview/disaster",
+  "verification": "isolated local browser session; seed demonstration data",
+  "checks": [
+    {
+      "name": "4개 실제 행정구 경계",
+      "passed": true
+    },
+    {
+      "name": "투통 지역 선택: 활성 1건/목록 1건/경계 확대",
+      "passed": true
+    },
+    {
+      "name": "경계·위치·히트맵 독립 전환 및 지도 뷰 보존",
+      "passed": true
+    },
+    {
+      "name": "벨라잇 경계 클릭: 활성 0건/빈 상태/4개 경계 유지",
+      "passed": true
+    },
+    {
+      "name": "수도 KPI에서 브루네이-무아라 수도 3건 조회",
+      "passed": true
+    },
+    {
+      "name": "발생 추이 날짜 클릭: 해당 발생일 운영 이벤트 5건 조회",
+      "passed": true
+    },
+    {
+      "name": "재난 관제 SOP 유지 및 재난 2건만 표시",
+      "passed": true
+    },
+    {
+      "name": "수도 화면 렌더",
+      "passed": true
+    },
+    {
+      "name": "데스크톱 1600px 가로 넘침 없음",
+      "passed": true
+    },
+    {
+      "name": "모바일 390px 지역 선택·패널 상태 유지·가로 넘침 없음",
+      "passed": true
+    }
+  ],
+  "mobileAfterLayoutFix": {
+    "overlayAndLegendDoNotOverlap": true,
+    "viewport": 390,
+    "width": 390
+  },
+  "browserErrors": {
+    "success": true,
+    "data": {
+      "errors": []
+    },
+    "error": null
+  }
+}

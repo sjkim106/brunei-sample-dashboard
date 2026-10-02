@@ -1,0 +1,136 @@
+/* Scope every rule to the map so Windy's later global typography cannot
+   enlarge these controls or affect the surrounding application. */
+:is(#windy, #detail-map, #river-map) .river-sensor-icon {
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-symbol {
+  display: grid !important;
+  place-items: center;
+  box-sizing: border-box;
+  width: 24px !important;
+  height: 24px !important;
+  border: 1px solid #74e4f4;
+  border-radius: 7px;
+  background: #103440;
+  color: #92ecf6;
+  box-shadow: 0 1px 5px #05111ecc;
+  pointer-events: none;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-symbol svg {
+  display: block;
+  width: 19px !important;
+  height: 19px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-icon:hover .river-sensor-symbol,
+:is(#windy, #detail-map, #river-map) .river-sensor-icon:focus-visible .river-sensor-symbol {
+  background: #1e5060;
+  box-shadow: 0 0 0 2px #83e3f366, 0 2px 6px #05111ecc;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-icon.is-selected .river-sensor-symbol {
+  border: 2px solid #fff0a5;
+  background: #1c4653;
+  box-shadow: 0 0 0 2px #ffe28d66, 0 2px 6px #05111ecc;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-icon:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+:is(#windy, #detail-map, #river-map) .leaflet-tooltip.river-sensor-tooltip {
+  padding: 7px 10px !important;
+  border: 1px solid #5794a3 !important;
+  border-radius: 5px !important;
+  background: #10232ff5 !important;
+  color: #e6f5fa !important;
+  font: 11px/1.5 system-ui, sans-serif !important;
+  box-shadow: 0 3px 12px #0007 !important;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-tooltip strong,
+:is(#windy, #detail-map, #river-map) .river-sensor-tooltip span,
+:is(#windy, #detail-map, #river-map) .river-sensor-tooltip small {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font: inherit !important;
+  color: inherit !important;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-tooltip strong { font-weight: 650 !important; }
+:is(#windy, #detail-map, #river-map) .river-sensor-tooltip small { color: #95b9c7 !important; font-size: 10px !important; }
+:is(#windy, #detail-map, #river-map) .leaflet-tooltip-top.river-sensor-tooltip::before { border-top-color: #5794a3 !important; }
+:is(#windy, #detail-map, #river-map) .river-sensor-popup .leaflet-popup-content-wrapper,
+:is(#windy, #detail-map, #river-map) .river-sensor-popup .leaflet-popup-tip {
+  border-radius: 8px !important;
+  background: #10232f !important;
+  color: #e7f4fa !important;
+  box-shadow: 0 4px 18px #0008 !important;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-popup .leaflet-popup-content-wrapper { border: 1px solid #4b7285 !important; }
+:is(#windy, #detail-map, #river-map) .river-sensor-popup .leaflet-popup-content {
+  margin: 14px !important;
+  font: 12px/1.5 system-ui, sans-serif !important;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-popup .leaflet-popup-close-button {
+  top: 5px !important;
+  right: 5px !important;
+  color: #c3e2ec !important;
+  font: 20px/20px Arial, sans-serif !important;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-popup .leaflet-popup-close-button:focus-visible { outline: 2px solid #fff; }
+:is(#windy, #detail-map, #river-map) .river-sensor-card { margin: 0 !important; padding: 0 !important; font: inherit !important; }
+:is(#windy, #detail-map, #river-map) .river-sensor-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 8px;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-example-badge {
+  display: inline-block;
+  padding: 2px 6px !important;
+  border: 1px solid #366a77;
+  border-radius: 4px;
+  background: #173b47;
+  color: #9be5ef !important;
+  font: 10px/1.4 system-ui, sans-serif !important;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-id { color: #8eacbb !important; font: 10px/1.4 system-ui, sans-serif !important; }
+:is(#windy, #detail-map, #river-map) .river-sensor-card h3 {
+  margin: 10px 0 9px !important;
+  padding: 0 !important;
+  color: #f1faff !important;
+  font: 650 14px/1.4 system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-facts { display: block !important; margin: 0 !important; padding: 0 !important; }
+:is(#windy, #detail-map, #river-map) .river-sensor-facts > div {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 29px;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-facts dt,
+:is(#windy, #detail-map, #river-map) .river-sensor-facts dd {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font: 11px/1.5 system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+}
+:is(#windy, #detail-map, #river-map) .river-sensor-facts dt { flex: none; color: #a4bfce !important; }
+:is(#windy, #detail-map, #river-map) .river-sensor-facts dd { color: #ecf6fb !important; text-align: right; }
+:is(#windy, #detail-map, #river-map) .river-sensor-facts .river-sensor-level { color: #8ae7f3 !important; font-size: 19px !important; font-weight: 700 !important; }
+:is(#windy, #detail-map, #river-map) .river-sensor-level span { font: 11px/1.5 system-ui, sans-serif !important; }
+:is(#windy, #detail-map, #river-map) .river-sensor-timezone { color: #9ab9c8 !important; font: 10px/1.5 system-ui, sans-serif !important; }
+:is(#windy, #detail-map, #river-map) .river-sensor-note {
+  margin: 9px 0 0 !important;
+  padding: 9px 0 0 !important;
+  border-top: 1px solid #294755;
+  color: #93adbc !important;
+  font: 10px/1.5 system-ui, sans-serif !important;
+}

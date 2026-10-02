@@ -1,0 +1,48 @@
+#disaster-history-map { min-height: 480px; height: 100%; background: #101b2b; }
+.dh-map-district, .dh-map-mukim { filter: drop-shadow(0 0 1px #06101ddd); }
+.dh-map-reference { filter: drop-shadow(0 1px 3px #02080eee); cursor: pointer; }
+.dh-map-reference.is-selected { filter: drop-shadow(0 0 3px #ffffff66); }
+.leaflet-tooltip.dh-district-label,
+.leaflet-tooltip.dh-mukim-label,
+.leaflet-tooltip.dh-reference-label { background: #111e30ee; color: #e6edf8; border: 1px solid #556781; box-shadow: 0 2px 8px #02081255; padding: 5px 8px; font-size: 11px; line-height: 1.5; }
+.leaflet-tooltip.dh-district-label { font-weight: 700; font-size: 12px; }
+.leaflet-tooltip.dh-mukim-label { border-color: #9b8ac688; color: #d9cef9; }
+.leaflet-tooltip.dh-district-label::before,
+.leaflet-tooltip.dh-mukim-label::before { display: none; }
+.leaflet-tooltip.dh-district-label.is-selected,
+.leaflet-tooltip.dh-mukim-label.is-selected { color: #ffda75; border-color: #ffda75aa; }
+.leaflet-tooltip.dh-reference-label small,
+.leaflet-tooltip.dh-district-label small,
+.leaflet-tooltip.dh-mukim-label small { display: block; color: #aebdd1; font-size: 10px; font-weight: 400; }
+.dh-map-popup .leaflet-popup-content-wrapper { background: #132238; color: #e6edf8; border: 1px solid #576b83; border-radius: 8px; }
+.dh-map-popup .leaflet-popup-tip { background: #132238; }
+.dh-reference-popup { display: grid; gap: 5px; }
+.dh-reference-popup span { color: #bdc9d9; font-size: 11px; line-height: 1.5; }
+
+/* The icon denotes a disaster record; each tooltip retains the location evidence. */
+.disaster-event-marker { display: grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
+.disaster-event-symbol {
+  position: relative; display: grid; place-items: center; box-sizing: border-box;
+  width: 25px; height: 25px; border: 2px solid #ffd2d5; border-radius: 50%;
+  background: #dc3848; color: #fff; font: 800 18px/1 system-ui, sans-serif;
+  box-shadow: 0 0 0 2px #17202bd9, 0 3px 8px #020811aa;
+}
+.disaster-event-marker.is-review .disaster-event-symbol { border-style: dashed; background: #9e2439; border-color: #ffc7cd; }
+.disaster-event-marker.is-selected .disaster-event-symbol { width: 27px; height: 27px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #17202bd9, 0 3px 10px #020811bb; }
+.disaster-event-marker:focus-visible { outline: 2px solid #fff; outline-offset: 5px; border-radius: 50%; }
+.disaster-event-marker.is-active .disaster-event-symbol::after {
+  content: ''; position: absolute; inset: -5px; border: 2px solid #ff6c79; border-radius: 50%;
+  animation: disaster-event-pulse 2.6s ease-out infinite; pointer-events: none;
+}
+@keyframes disaster-event-pulse { 0%, 18% { transform: scale(.9); opacity: .65; } 80%, 100% { transform: scale(1.55); opacity: 0; } }
+.dh-map-legend .dh-key,
+.ops-map-caption .ops-map-key.disaster {
+  position: relative; display: inline-grid; place-items: center; box-sizing: border-box;
+  width: 15px; height: 15px; border: 1.5px solid #ffd2d5; border-radius: 50%; background: #dc3848;
+  color: #fff; font: 800 11px/1 system-ui, sans-serif;
+}
+.dh-map-legend .dh-key::after,
+.ops-map-caption .ops-map-key.disaster::after { content: '!'; }
+.dh-map-legend .dh-key.review { border-style: dashed; background: #9e2439; border-color: #ffc7cd; }
+@media (prefers-reduced-motion: reduce) { .disaster-event-marker.is-active .disaster-event-symbol::after { animation: none; display: none; } }
+@media (max-width: 700px) { #disaster-history-map { min-height: 440px; } }

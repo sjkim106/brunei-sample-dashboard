@@ -1,0 +1,6 @@
+.report-summary{display:flex;gap:clamp(24px,5vw,80px);flex-wrap:wrap}
+.report-summary>strong{font-size:28px;font-weight:650;color:#62d4e3}
+.report-summary small{display:block;font-size:12px;font-weight:400;color:var(--muted,#a8b5cd);margin-top:6px}
+.report-breadcrumb,.report-detail-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.report-breadcrumb>span{font-size:12px;color:var(--muted,#a8b5cd);overflow-wrap:anywhere}
+.dh-report-detail p{overflow-wrap:anywhere}
