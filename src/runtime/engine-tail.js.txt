@@ -1,0 +1,93 @@
+
+  function removeMaps() {
+    cancelAnimationFrame(mapFrame);
+    maps.forEach(map => {
+      map.stop();
+      map.eachLayer(layer => {
+        if (layer._redrawRequest) { L.Util.cancelAnimFrame(layer._redrawRequest); layer._redrawRequest = null; }
+      });
+      map.remove();
+    });
+    maps = [];
+  }
+  const pages = {
+    overview: operationsOverview, water: waterPageV2, 'water-analysis': waterPageV2,
+    'water-assets': waterPageV2, disaster: () => operationsOverview('재난'),
+    'disaster-history': () => operationsRegister('재난'), river: () => opsWithTabs(baseRiverV2(), 'observations'),
+    history: () => opsWithTabs(history(), 'observations'), weather: () => opsWithTabs(weather(), 'observations'),
+    events: operationsRegister, incident: operationsIncident, tasks: operationsTasks,
+    insights: operationsInsights, plans: operationsPlans, sop: baseSopV2, data: dataMonitoringPage,
+  };
+  // React commits the view synchronously before existing commands restore focus or mount GIS.
+  appShell = () => {};
+  render = function () {
+    if (disposed) return;
+    removeMaps();
+    document.body.dataset.route = state.route;
+    const html = (pages[state.route] || pages.disaster)();
+    const pageTitle = routes.find(route => route[0] === state.route)?.[1] || '재난상황관제';
+    environment.commit({ route: state.route, html, title: pageTitle, revision: ++revision });
+    mapFrame = requestAnimationFrame(() => {
+      mountOperations();
+      if ($('#overview-map')) initMap('overview-map');
+      if ($('#water-map')) initMap('water-map', { water: true });
+      if ($('#river-map')) initMap('river-map', { river: true });
+      if (state.route === 'water') mountWaterV2();
+      if (state.route === 'water-analysis') mountAnalysisV2();
+      if ($('#disaster-map-v2')) mountDisasterV2();
+      if ($('#history-map-v2')) mountHistoryV2();
+    });
+  };
+  const enrich = row => {
+    const mukim = adminEventMukim(row);
+    return { ...row, mukimId: mukim?.properties.mukim_id || null, mukimName: mukim?.properties.name_en || '',
+      completedSteps: opsRun(row)?.stepStates?.filter(step => step === 'completed').length || 0, lastAction: opsLast(row) };
+  };
+  const api = {
+    async initialize() {
+      await Promise.all([loadDocumentAvailability(), loadAdminMukims(), loadWaterAnalysisSource()]);
+      if (disposed) return;
+      await loadHistoryV2();
+      if (disposed) return;
+      await Promise.all([loadPlaceCandidatesV2(), loadDisasterHistoryData(), loadDisasterPhotos()]);
+      if (disposed) return;
+      sources[2] = ['NDMC · CFE 재난 이력', '재난 근거 문서 4개 · 예방계획 별도', `이벤트 ${disasterHistoryData.events.length}건 · 하위 신고 ${disasterHistoryData.reports.length}건`, '문서', '원문 근거 연결', 'teal'];
+      await boot();
+      ready = !disposed;
+    },
+    navigate: navigateApp,
+    syncRoute() { if (ready && !disposed) renderAppRoute(); },
+    patchState(patch) { Object.assign(state, patch); render(); },
+    command(action, dataset = {}) {
+      const element = document.createElement('button'); Object.assign(element.dataset, dataset, { action });
+      if (!(handleOperations(action, element) || handleHistoryGisV2(action, element) || handleRootV2(action, element) || handleDisasterV2(action, element) || handleWaterV2(action, element) || handleAnalysisV2(action, element))) handle(action);
+    },
+    openEvent: opsOpen,
+    getEventRegisterHtml: () => operationsRegister(state.route === 'disaster-history' ? '재난' : null),
+    getEventRegisterModel() {
+      const domain = state.route === 'disaster-history' ? '재난' : null;
+      return { state: { ...state }, rows: opsFilterRows(domain).map(enrich), allRows: opsRecords().map(enrich),
+        scopeRows: opsScopeRows(domain).map(enrich), districts: OPS_DISTRICTS, view: state.opsView,
+        headerHtml: title('이벤트 관리', '하나의 이벤트 번호에 접수부터 대응·종결 이력을 계속 기록합니다.', button('목록 내보내기', 'ops-export', '', 'download') + button('신규 이벤트 접수', 'new-event', 'primary', 'plus')),
+        scopeHtml: opsScope(domain) };
+    },
+    get mukims() { return adminMukims.features; },
+    getTypeOptions(domain = '전체') { return [...new Set([...opsTypeCatalog(domain).map(type => type.label), ...opsRecords().filter(row => domain === '전체' || row.domain === domain).map(row => row.type)])].map(value => ({ value, label: value })); },
+    readModel() { return { events: opsRecords(), reports: opsAllReports(), reportUpdates: saved.operations?.reportUpdates || [],
+      assets: gis.features, sources: disasterHistoryData.sources || [], workspace: saved }; },
+    getReportRows(eventId) { return dhReportsForEvent(eventId).map(report => {
+      return { ...report, ...environment.reportState(report, opsReportUpdates(report.id)), hasLocation: !!dhReportLocation(report) };
+    }); },
+    openReport: opsOpenReport,
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      removeMaps();
+      cleanupCallbacks.splice(0).forEach(cleanup => cleanup());
+      timeouts.forEach(window.clearTimeout); intervals.forEach(window.clearInterval); frames.forEach(window.cancelAnimationFrame);
+      window.WindyGIS?.dispose?.();
+      delete window.WindyGIS;
+    },
+  };
+  return api;
+}

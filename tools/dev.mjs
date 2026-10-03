@@ -1,0 +1,20 @@
+import { watch } from 'node:fs';
+import { spawn } from 'node:child_process';
+import path from 'node:path';
+import { prepareProject } from './prepare.mjs';
+import { root, writeRuntime } from './build-runtime.mjs';
+import { domainSources, frameSources } from './runtime-manifest.mjs';
+import { cp } from 'node:fs/promises';
+await prepareProject();
+let timer;
+let queue = Promise.resolve();
+const rebuild = () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => { queue = queue.then(writeRuntime).catch(error => console.error(error)); }, 100);
+};
+const watchers = [...domainSources, 'src/runtime/engine-head.js.txt', 'src/runtime/engine-tail.js.txt'].map(file => watch(path.join(root,file), rebuild));
+watchers.push(...frameSources.map(file => watch(path.join(root,file), () => cp(path.join(root,file),path.join(root,'public',file)).catch(console.error))));
+const child = spawn(process.execPath, [path.join(root,'node_modules/next/dist/bin/next'), 'dev', '--hostname', '127.0.0.1', '--port', '3210', ...process.argv.slice(2)], { stdio: 'inherit', cwd: root });
+const close = signal => { clearTimeout(timer); watchers.forEach(watcher=>watcher.close()); child.kill(signal); };
+process.on('SIGINT',()=>close('SIGINT')); process.on('SIGTERM',()=>close('SIGTERM'));
+child.on('exit',code=>{watchers.forEach(watcher=>watcher.close());process.exitCode=code||0;});

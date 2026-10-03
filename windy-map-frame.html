@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Windy · 브루나이 GIS</title>
+  <script src="display-preferences.js"></script>
   <style>html,body,#windy{width:100%;height:100%;margin:0;padding:0;background:#132436}body{font-family:system-ui,sans-serif}#mobile-ovr-select{display:none!important}#embed-zoom{top:60px!important;bottom:auto!important;right:12px!important}#windy .leaflet-control-zoom a{background:#132536;color:white}.windy-load-message{position:absolute;top:45%;width:100%;text-align:center;color:#dbe9ee;font-size:13px}</style>
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="dashboard-overview.css">
@@ -18,11 +19,15 @@
     #gis-detail-note{margin-right:44px;padding:3px 6px;border-radius:4px;background:#132536ee;color:#b9cad8;font:10px/1.4 system-ui,sans-serif}
     #detail-map .leaflet-top.leaflet-right{top:50px;right:2px}#detail-map .leaflet-control-zoom a{background:#132536;color:#fff}
   </style>
+  <link rel="stylesheet" href="appearance.css">
   <script defer src="assets/vendor/windy-leaflet/leaflet.js"></script>
   <script defer src="river-sensor-layer.js"></script>
   <script defer src="dashboard-map.js"></script>
   <script defer src="disaster-history-map.js"></script>
   <script defer src="windy-map-frame.js"></script>
+  <script defer src="ui-translations.js"></script>
+  <script defer src="ui-translations-extra.js"></script>
+  <script defer src="ui-localization.js"></script>
 </head>
 <body><div id="windy"><div class="windy-load-message">Windy 기상 지도를 연결하고 있습니다.</div></div><div id="detail-map" hidden aria-label="브루나이 상세 GIS 지도"></div><div class="gis-map-mode-control"><button id="gis-map-mode" type="button" aria-label="19단계까지 확대하는 상세 지도로 전환">상세 지도</button><span id="gis-detail-note" hidden>기상 배경 없음</span></div></body>
 </html>

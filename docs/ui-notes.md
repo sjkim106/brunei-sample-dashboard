@@ -10,10 +10,10 @@
 
 ```sh
 cd brunei-sample-dashboard
-node server.mjs
+npm run dev
 ```
 
-[화면 시안 열기](http://127.0.0.1:3210/disaster). 서버는 `127.0.0.1`에서 실행합니다. 포트를 바꿀 때는 `PORT=3211 node server.mjs`로 실행하고 해당 포트에 접속합니다.
+[화면 시안 열기](http://127.0.0.1:3210/disaster). 서버는 `127.0.0.1`에서 실행합니다. 포트를 바꿀 때는 `npm run dev -- --port 3211`로 실행하고 해당 포트에 접속합니다.
 
 주소는 `/water`, `/river`, `/incident?case=이벤트ID` 형태입니다. 내부 이동은 History API를 사용하고 서버는 등록된 화면 경로에 앱을 반환하므로 직접 접속·새로고침·뒤로가기를 지원합니다. 기존 해시 주소도 같은 경로로 자동 전환하며 이벤트 ID를 유지합니다. 누락된 자산 파일은 404로 반환합니다.
 
@@ -136,7 +136,7 @@ python3 dev/brunei-ui-prototype/tools/build_disaster_history.py --check
 - 기본 텍스트 `#e4edf3`, 보조 텍스트 `#9aabb9`
 - 주의 `#f0bd55`, 위험 `#f17e84`
 
-`index.html`에서 기존 스타일 뒤에 `sample-theme.css`, `sample-theme-domains.css`, `dashboard-overview.css`를 순서대로 불러옵니다. 상태·위험도는 색상과 문구를 함께 사용합니다.
+`src/app/layout.jsx`에서 기존 스타일 뒤에 `sample-theme.css`, `sample-theme-domains.css`, `dashboard-overview.css`를 순서대로 불러옵니다. 상태·위험도는 색상과 문구를 함께 사용합니다.
 
 ## 실제 자료와 예시 범위
 

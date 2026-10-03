@@ -235,6 +235,7 @@ function mountWaterV2() {
     const previousAsset = state.waterSelectedAsset;
     state.waterSelectedAsset = issue.feature.properties.uid;
     state.waterIncident = eventId;
+    if (document.documentElement.dataset.appFramework === 'react') { render(); return; }
     // Preserve the map and popup while synchronizing the surrounding selection.
     document.querySelectorAll('.w2-case-detail').forEach(el => el.remove());
     document.querySelectorAll('.w2-case').forEach(el => {

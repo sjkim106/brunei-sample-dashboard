@@ -1,0 +1,1 @@
+export const appRouteNames = ['overview','water','water-analysis','water-assets','disaster','disaster-history','river','history','weather','events','incident','tasks','insights','plans','sop','data'];

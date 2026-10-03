@@ -1,0 +1,331 @@
+/* Load after the screen styles in both the application and the GIS iframe.
+   Dark remains the original palette; only the preference controls are shared. */
+.display-preferences {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 7px;
+}
+.preference-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--line-strong, #39505a);
+  border-radius: 7px;
+  background: var(--surface, #0c1821);
+}
+.preference-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 6px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 6px 9px;
+  border: 1px solid var(--line-strong, #39505a);
+  border-radius: 6px;
+  background: var(--surface, #0c1821);
+  color: var(--muted, #9aabb9);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.preference-language .preference-button {
+  min-height: 28px;
+  padding: 5px 7px;
+  border-color: transparent;
+  background: transparent;
+}
+.preference-button:hover {
+  background: var(--surface-raised, #12222d);
+  color: var(--ink, #e4edf3);
+}
+.preference-language .preference-button[aria-pressed="true"] {
+  background: var(--accent-soft, #102a28);
+  color: var(--accent, #16c79a);
+  border-color: var(--accent, #16c79a);
+}
+.preference-button:focus-visible {
+  outline: 2px solid var(--accent, #16c79a);
+  outline-offset: 3px;
+}
+.preference-button .icon { width: 15px; height: 15px; }
+.topbar .top-left { flex: 1 1 auto; min-width: 0; }
+.topbar .topbar-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar .top-right { flex: 0 1 auto; min-width: 0; }
+.topbar .global-search { flex-shrink: 1; min-width: 120px; }
+.topbar .global-search input { min-width: 0; }
+.topbar :is(.avatar, .menu-toggle) { flex: none; }
+
+/* Light surfaces and accessible foregrounds. The same variables support
+   the independent iframe, which does not load sample-theme.css. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6f8;
+  --surface: #ffffff;
+  --surface-raised: #edf3f6;
+  --surface-soft: #f7f9fb;
+  --nav: #ffffff;
+  --nav-deep: #f0f5f7;
+  --ink: #203544;
+  --muted: #566c7b;
+  --faint: #596f7d;
+  --line: #dbe4e9;
+  --line-strong: #afc1cd;
+  --accent: #08785f;
+  --accent-soft: #e8f5ef;
+  --teal: #08785f;
+  --blue: #176991;
+  --amber: #946000;
+  --red: #bc354d;
+  --warning-soft: #fff6e4;
+  --danger-soft: #fff0f2;
+  --shadow: 0 2px 10px #29455708;
+  --overlay-surface: #fffffff5;
+  --overlay-shadow: 0 3px 14px #29455726;
+  background: var(--bg);
+  color: var(--ink);
+}
+html[data-theme="light"] body { background: var(--bg); color: var(--ink); }
+html[data-theme="light"] ::selection { background: #bce7d7; color: #164639; }
+html[data-theme="light"] * { scrollbar-color: #9eafba var(--surface-soft); }
+html[data-theme="light"] :focus-visible { outline-color: var(--accent) !important; }
+
+/* Navigation and common controls. */
+html[data-theme="light"] .sidebar { box-shadow: 1px 0 0 var(--line); }
+html[data-theme="light"] .nav-link.active { color: #145d4c; }
+html[data-theme="light"] .nav-link .count { background: var(--warning-soft); color: var(--amber); }
+html[data-theme="light"] .preview-badge { border-color: #e3c993; }
+html[data-theme="light"] .btn:hover:not(:disabled) { background: #e5eef3; color: var(--ink); border-color: #8ca8b9; }
+html[data-theme="light"] .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+html[data-theme="light"] .btn.primary:hover:not(:disabled) { background: #07644f; border-color: #07644f; color: #fff; }
+html[data-theme="light"] .btn.teal { border-color: #a6d5c1; color: #096c54; }
+html[data-theme="light"] .btn.danger { border-color: #e7afba; color: var(--red); }
+html[data-theme="light"] .btn.danger:hover:not(:disabled) { background: #fde2e8; color: #a72942; border-color: #d18596; }
+html[data-theme="light"] .btn.ghost:hover:not(:disabled) { background: var(--surface-raised); color: var(--ink); }
+html[data-theme="light"] .badge.blue { background: #e8f2fb; color: #215f8a; }
+html[data-theme="light"] .badge.teal { background: #e2f4e9; color: #166947; }
+html[data-theme="light"] :is(.badge.gray, .badge.navy) { background: #edf1f5; color: #526675; }
+html[data-theme="light"] .metric-symbol,
+html[data-theme="light"] .data-summary .data-symbol { background: #e8f2fa; }
+html[data-theme="light"] .metric-symbol.teal { background: var(--accent-soft); }
+html[data-theme="light"] .metric-symbol.amber { background: var(--warning-soft); }
+html[data-theme="light"] .metric-symbol.purple { background: #f0ebfa; color: #7552a5; }
+html[data-theme="light"] :is(.note-strip, .ops-inline-note, .modal-meta) { background: #edf5fa; border-color: #bdd5e4; color: #365e76; }
+html[data-theme="light"] :is(.note-strip.amber, .ops-inline-note.warning) { background: var(--warning-soft); border-color: #e4cb99; color: #845c15; }
+html[data-theme="light"] :is(th, td, .ops-table td) { color: var(--ink); }
+html[data-theme="light"] :is(table th, .ops-table th) { color: var(--muted); }
+html[data-theme="light"] :is(input, select, textarea) { color-scheme: light; }
+html[data-theme="light"] :is(input, textarea)::placeholder { color: var(--faint); opacity: 1; }
+html[data-theme="light"] :is(input, select, textarea):disabled { background: #edf1f4; color: var(--muted); }
+html[data-theme="light"] dialog { box-shadow: 0 20px 70px #19344733; }
+html[data-theme="light"] dialog::backdrop { background: #20354480; }
+html[data-theme="light"] #toast { background: #e5f4eb; border-color: #8cbea5; color: #1b5742; box-shadow: var(--overlay-shadow); }
+
+/* Events, incident details, lifecycle and source evidence. */
+html[data-theme="light"] :is(.ops-case-link, .ops-breadcrumb a, .ops-breadcrumb button) { color: var(--accent); }
+html[data-theme="light"] .ops-case-link:hover { color: #054c3c; }
+html[data-theme="light"] .ops-kpi:first-child { border-color: #a6cbbc; }
+html[data-theme="light"] .ops-kpi:first-child > strong { color: var(--accent); }
+html[data-theme="light"] .ops-kpi:hover { border-color: #72a691; }
+html[data-theme="light"] .ops-segments button.active { color: #096c54; border-color: #8dc8b0; }
+html[data-theme="light"] .ops-lifecycle li.active { color: #11644f; }
+html[data-theme="light"] .ops-lifecycle li.done { color: #1d7153; }
+html[data-theme="light"] .ops-lifecycle li.done::before { color: #1d7153; border-color: #92c3ab; }
+html[data-theme="light"] .sop-step.done .step-number { color: #1d7153; border-color: #92c3ab; }
+html[data-theme="light"] .sop-step.active { border-color: #8dc8b0; }
+html[data-theme="light"] .ops-timeline-dot { outline-color: #a6cbbc; }
+html[data-theme="light"] .ops-hazard-cell.has-events { background: #eef5f8; border-color: #bed1dc; }
+html[data-theme="light"] .ops-hazard-modes > button[aria-pressed="true"] { color: var(--accent); border-color: #72a691; }
+html[data-theme="light"] .ops-region-option.selected { border-color: #92c3ab; }
+html[data-theme="light"] :is(.ops-region-option.selected strong, .ops-region-option.selected > b) { color: #096c54; }
+html[data-theme="light"] :is(.v2-history-intro, .v2-history-data-banner) { border-color: #a6d5c1; }
+html[data-theme="light"] .v2-history-data-banner > span { color: #28664f; }
+html[data-theme="light"] :is(.v2-quality-box, .v2-gis-conflicts) { border-color: #e4cb99; }
+html[data-theme="light"] .v2-quality-box p { color: #7e6331; }
+html[data-theme="light"] .report-summary > strong { color: var(--blue); }
+
+/* Water control and leak analysis. */
+html[data-theme="light"] .w2-situation-strip { border-color: #e4cb99; border-left-color: var(--amber); }
+html[data-theme="light"] .w2-strip-symbol { background: #ffebc3; border-color: #e4cb99; color: var(--amber); }
+html[data-theme="light"] :is(.w2-strip-copy .w2-inline > span:last-child, .w2-strip-copy > p) { color: #7e6331; }
+html[data-theme="light"] .w2-map-header { background: #eef5f6; }
+html[data-theme="light"] .w2-map-header .badge.teal { background: var(--accent-soft); color: #176a51; }
+html[data-theme="light"] .w2-layer.is-on { border-color: #9bcab7; color: #176a51; }
+html[data-theme="light"] .w2-demo-layer.is-on { background: #e7f5fb; border-color: #96c9db; color: #236b86; }
+html[data-theme="light"] .w2-demo-layer > i { border-color: #2882a1; }
+html[data-theme="light"] :is(.w2-demo-layer input, .w2-demo-switch input) { accent-color: var(--accent); }
+html[data-theme="light"] :is(.w2-steps .is-completed strong, .w2-steps .is-current small) { color: #26714f; }
+html[data-theme="light"] :is(.w2-text-link:hover, .va-table-link:hover, .va-top-row:hover .va-top-name strong) { color: #054c3c; }
+html[data-theme="light"] .w2-flow-status { color: #336d7f; }
+html[data-theme="light"] .va-mode button.active { box-shadow: 0 0 0 1px #99c8b5; }
+html[data-theme="light"] .va-gauge-card.is-selected { border-color: #99c8b5; }
+html[data-theme="light"] .va-key-zone { background: #deeff8; }
+html[data-theme="light"] .va-demo-marker b { color: #102d3d; }
+html[data-theme="light"] :is(.va-gauge-unit, .va-gauge-end) { fill: var(--muted); }
+html[data-theme="light"] .w2-region-marker { background: var(--overlay-surface); border-color: #418c98; color: var(--ink); box-shadow: var(--overlay-shadow); }
+html[data-theme="light"] .w2-region-marker > strong,
+html[data-theme="light"] .w2-region-popover dd { color: #176b6a; }
+html[data-theme="light"] :is(.w2-region-popover > small, .w2-region-popover p, .w2-pipe-issue-popup > p, .w2-pipe-issue-event > small) { color: var(--muted); }
+html[data-theme="light"] :is(.w2-region-popover dl > div, .w2-pipe-issue-event) { border-color: var(--line); }
+html[data-theme="light"] .w2-pipe-issue-popup > strong { color: var(--red); }
+html[data-theme="light"] .w2-facility-icon { --facility-color: #3b718e; }
+html[data-theme="light"] .w2-facility-icon--valve { --facility-color: #8653a8; }
+html[data-theme="light"] .w2-facility-icon--hydrant { --facility-color: #b34631; }
+html[data-theme="light"] .w2-facility-icon--reservoir { --facility-color: #4f67ab; }
+html[data-theme="light"] .w2-facility-symbol { background: #fff; box-shadow: 0 1px 5px #29455733; }
+html[data-theme="light"] :is(.w2-facility-icon:hover, .w2-facility-icon:focus-visible) .w2-facility-symbol { background: #eaf2f7; box-shadow: 0 0 0 2px #95b6cb66; }
+html[data-theme="light"] .w2-facility-icon.is-selected .w2-facility-symbol { background: #fff6df; border-color: #a97812; box-shadow: 0 0 0 2px #bd913c44; }
+html[data-theme="light"] .w2-alert-core { box-shadow: 0 0 0 3px #ffffffed, 0 2px 8px #29455740; }
+html[data-theme="light"] .w2-alert-marker.is-selected .w2-alert-core { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--alert-core); }
+
+/* Weather and river observation have independent fixed-color styles. */
+html[data-theme="light"] :is(.weather-api-status, .weather-api-regions small, .weather-api-current p, .weather-api-current-time, .weather-api-metrics span, .weather-api-metrics small, .weather-api-hours small, .weather-api-week small, .weather-api-week p, .weather-api-week dt, .weather-api-empty, .weather-api-source) { color: var(--muted); }
+html[data-theme="light"] :is(.weather-api-status strong, .weather-api-week dd, .weather-api-empty h2) { color: var(--ink); }
+html[data-theme="light"] .weather-api-error { color: var(--amber); }
+html[data-theme="light"] .weather-api-regions button { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+html[data-theme="light"] .weather-api-regions button.active { background: var(--accent-soft); border-color: #7cbaa4; box-shadow: inset 3px 0 var(--accent); }
+html[data-theme="light"] .weather-api-current { background: linear-gradient(135deg, #e5f4ee, #f5fafb 70%); }
+html[data-theme="light"] :is(.weather-api-eyebrow, .weather-api-source a, .weather-api-empty > .icon) { color: var(--accent); }
+html[data-theme="light"] .weather-api-current .between > .icon { stroke: #278772; }
+html[data-theme="light"] :is(.weather-api-metrics, .weather-api-hours, .weather-api-week article) { border-color: var(--line); }
+html[data-theme="light"] .weather-api-chart line { stroke: var(--line); }
+html[data-theme="light"] .weather-api-chart text { fill: var(--muted); }
+html[data-theme="light"] .weather-api-chart polyline { stroke: #16826b; }
+html[data-theme="light"] :is(.weather-api-hours .icon, .weather-api-week .icon) { color: #5a813f; }
+html[data-theme="light"] .weather-api-hours span { color: var(--blue); }
+html[data-theme="light"] .weather-api-week b { color: #a15021; }
+html[data-theme="light"] .camera-empty { background: linear-gradient(125deg, #ecf2f5, #e0ebf0); }
+html[data-theme="light"] :is(.station.active, .period-presets .preset.active) { border-color: #99c8b5; }
+html[data-theme="light"] :is(.river-sensor-list .river-list-head p, .river-sensor-list .river-list-head > span, .river-route-heading > span, .river-route-direction, .river-route-station-id, .river-route-legend, .river-route-legend > small, .river-route-note, .river-selected-name > span, .river-route-level small) { color: var(--muted); }
+html[data-theme="light"] :is(.river-route-sensor, .river-route-sensor > strong, .river-selected-name) { color: var(--ink); }
+html[data-theme="light"] .river-route-group { background: var(--surface-soft); }
+html[data-theme="light"] .river-route-group.is-active { background: #edf6fa; border-color: #8ab7c9; }
+html[data-theme="light"] .river-route-heading h3 { background: #e2eef3; border-color: #acc9d5; color: #2c5e76; }
+html[data-theme="light"] .river-route-group.is-active .river-route-heading h3 { background: #d3eaf2; border-color: #76a7bb; color: #214f63; }
+html[data-theme="light"] .river-route-sensor:hover { background: #ceeaf366; }
+html[data-theme="light"] :is(.river-route-node, .river-route-legend i) { background: #e6f6fc; border-color: #3287a0; color: #126783; box-shadow: 0 1px 4px #29455726; }
+html[data-theme="light"] :is(.river-route-sensor.is-selected .river-route-node, .river-route-legend i.is-selected) { background: #fff1cb; border-color: #a1740b; box-shadow: 0 0 0 2px #c9952633; }
+html[data-theme="light"] .river-route-sensor.is-selected > strong { color: #805b03; }
+html[data-theme="light"] .river-route-level { color: #176b86; }
+html[data-theme="light"] .river-route-sensors::before { background: #75bbcd; border-color: #3b8fa7; box-shadow: 0 2px 0 #cce2eb; }
+
+/* Photos retain their source pixels. Only the surrounding viewer is themed. */
+html[data-theme="light"] .dp-photo-image { background: #e9eef2; }
+html[data-theme="light"] .dp-photo-tag { background: #edf9f3f2; color: #196849; border: 1px solid #a9cebc; }
+html[data-theme="light"] :is(.dp-photo-tag.reference, .dp-photo-tag.group) { background: #fff4dcf2; color: #805a13; border-color: #d6bd88; }
+html[data-theme="light"] .dp-photo-zoom { background: #fffffff0; color: #254a62; }
+html[data-theme="light"] .dp-photo-error { color: var(--red); }
+
+/* Maps: restore normal OSM tiles; do not recolor weather raster data, photos,
+   event markers or the semantic heatmap/flow gradients. */
+html[data-theme="light"] :is(.map, .map-wrap, .ops-detail-map, .ops-map-view, .leaflet-container, .windy-gis-host, .windy-map-surface, .windy-map-frame, #disaster-history-map, #detail-map) { background: #eaf0f3 !important; }
+html[data-theme="light"] :is(.leaflet-tile-pane, .v2-history-map .leaflet-tile-pane) { filter: none; }
+html[data-theme="light"] :is(.leaflet-control-zoom a, .leaflet-control-layers) { background: var(--surface) !important; color: var(--ink) !important; border-color: var(--line-strong) !important; }
+html[data-theme="light"] :is(#windy, #detail-map) .leaflet-control-zoom a { background: var(--surface) !important; color: var(--ink) !important; }
+html[data-theme="light"] .leaflet-bar { border-color: var(--line-strong) !important; box-shadow: var(--overlay-shadow) !important; }
+html[data-theme="light"] .leaflet-control-attribution { background: #ffffffe8 !important; color: var(--muted) !important; }
+html[data-theme="light"] .leaflet-control-attribution a { color: #246487 !important; }
+html[data-theme="light"] :is(.leaflet-tooltip, .leaflet-popup-content-wrapper, .leaflet-popup-tip) { background: var(--surface); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--overlay-shadow); }
+html[data-theme="light"] .leaflet-popup-close-button { color: var(--muted); }
+html[data-theme="light"] :is(.w2-region-popup, .w2-issue-popup, .dh-map-popup) :is(.leaflet-popup-content-wrapper, .leaflet-popup-tip) { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+html[data-theme="light"] .dh-reference-popup span { color: var(--muted); }
+html[data-theme="light"] :is(.map-tools .btn, .map-overlay-label, .zone-label, .v2-map-overlay, .ops-map-control, .ops-heat-legend, .dh-map-overlay, .w2-admin-control, .w2-map-caption, .va-map-stamp, .va-layer-legend, .w2-command .w2-layer-legend, .windy-layer-legend) { background: var(--overlay-surface); border-color: var(--line-strong); color: var(--ink); box-shadow: var(--overlay-shadow); }
+html[data-theme="light"] .windy-local-overlays > :is(.ops-map-control, .dh-map-overlay) { background: var(--overlay-surface); border-color: var(--line-strong); color: var(--ink); }
+html[data-theme="light"] :is(.va-zone-label, .va-leak-analysis .va-zone-label, .v2-place-tooltip) { background: var(--overlay-surface) !important; border-color: var(--line-strong) !important; color: var(--ink) !important; box-shadow: var(--overlay-shadow) !important; }
+html[data-theme="light"] :is(.leaflet-tooltip.ops-district-map-label, .leaflet-tooltip.dh-district-label, .leaflet-tooltip.dh-mukim-label, .leaflet-tooltip.dh-reference-label) { background: var(--overlay-surface); border-color: #8da5b5; color: var(--ink); box-shadow: var(--overlay-shadow); }
+html[data-theme="light"] .leaflet-tooltip.ops-mukim-map-label:not(.is-selected),
+html[data-theme="light"] .leaflet-tooltip.dh-mukim-label { color: #735697; border-color: #b8a3d0; }
+html[data-theme="light"] :is(.leaflet-tooltip.ops-district-map-label.is-selected, .leaflet-tooltip.dh-district-label.is-selected, .leaflet-tooltip.dh-mukim-label.is-selected) { background: #fff7e1; border-color: #ab7b16; color: #795609; }
+html[data-theme="light"] :is(.dh-reference-label, .dh-district-label, .dh-mukim-label) small { color: var(--muted); }
+html[data-theme="light"] #windy :is(.leaflet-tooltip.ops-district-map-label, .leaflet-tooltip.dh-district-label, .leaflet-tooltip.dh-mukim-label, .leaflet-tooltip.dh-reference-label) { background: var(--overlay-surface) !important; border-color: #8da5b5 !important; color: var(--ink) !important; box-shadow: var(--overlay-shadow) !important; }
+html[data-theme="light"] #windy :is(.leaflet-tooltip.ops-mukim-map-label:not(.is-selected), .leaflet-tooltip.dh-mukim-label) { color: #735697 !important; border-color: #b8a3d0 !important; }
+html[data-theme="light"] #windy :is(.leaflet-tooltip.ops-district-map-label.is-selected, .leaflet-tooltip.dh-district-label.is-selected, .leaflet-tooltip.dh-mukim-label.is-selected) { background: #fff7e1 !important; border-color: #ab7b16 !important; color: #795609 !important; }
+html[data-theme="light"] #windy :is(.dh-reference-label, .dh-district-label, .dh-mukim-label) small { color: var(--muted) !important; }
+html[data-theme="light"] #windy .leaflet-tooltip-top.dh-reference-label::before { border-top-color: var(--line-strong) !important; }
+html[data-theme="light"] :is(.ops-map-district, .dh-map-district)[stroke="#c1d0df"],
+html[data-theme="light"] .dh-map-district[stroke="#d1dcec"] { stroke: #6e899c; }
+html[data-theme="light"] :is(.ops-map-mukim, .dh-map-mukim)[stroke="#b5a2f3"] { stroke: #987ebc; }
+html[data-theme="light"] :is(.ops-map-district, .dh-map-district, .ops-map-mukim, .dh-map-mukim)[stroke="#ffda75"] { stroke: #a97910; }
+html[data-theme="light"] .disaster-event-symbol { box-shadow: 0 0 0 2px #ffffffe6, 0 2px 7px #29455740; }
+html[data-theme="light"] .disaster-event-marker.is-selected .disaster-event-symbol { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #a62c40, 0 2px 7px #29455740; }
+html[data-theme="light"] .gis-legend-key,
+html[data-theme="light"] .w2-layer-legend .w2-layer > .w2-key-district { background: #6e899c; }
+html[data-theme="light"] :is(.gis-legend-key.is-mukims, .w2-layer-legend .w2-layer > .w2-key-mukim) { background: transparent; border-top-color: #987ebc; }
+html[data-theme="light"] .gis-legend-key.is-points,
+html[data-theme="light"] .gis-legend-key.is-review { background: #c9364e; }
+html[data-theme="light"] .gis-legend-key.is-heat { background: linear-gradient(90deg, #6bcacb, #efd366, #ec616d); }
+html[data-theme="light"] .gis-legend-key.is-riverSensors { background: #168fbd; }
+html[data-theme="light"] .w2-layer-legend .w2-layer > :is(.w2-key-valve, .w2-key-connection, .w2-key-hydrant, .w2-key-reservoir) { background: #fff; }
+html[data-theme="light"] .w2-layer-legend .w2-layer > .w2-key-leak { background: #fff2da; border-color: #a76a11; color: #a76a11; }
+html[data-theme="light"] :is(.gis-legend-grid > label, .windy-weather-toolbar, .windy-weather-toolbar label) { color: var(--ink); }
+html[data-theme="light"] .gis-legend-grid > label:hover { color: var(--accent); }
+html[data-theme="light"] :is(.gis-legend-grid > label:has(input:not(:checked)), .gis-reference-note, .gis-density-scale span, .windy-weather-toolbar small, .windy-forecast-time) { color: var(--muted); }
+html[data-theme="light"] :is(.windy-layer-legend[open] > summary, .windy-weather-toolbar) { border-color: var(--line); }
+html[data-theme="light"] .windy-weather-toolbar strong { color: var(--ink); }
+html[data-theme="light"] .windy-weather-toolbar :is(select, option) { background: var(--surface); border-color: var(--line-strong); color: var(--ink); }
+html[data-theme="light"] .windy-weather-toolbar button { background: #eaf4f1; border-color: #a1c9bb; color: #246c55; }
+html[data-theme="light"] .windy-weather-toolbar button:hover { background: #dceee6; border-color: #70a28e; }
+html[data-theme="light"] .windy-history-note { border-color: #e4cb99; color: #805c1e; }
+html[data-theme="light"] .windy-connection-status { background: var(--overlay-surface); border-color: var(--line-strong); color: var(--muted); }
+html[data-theme="light"] .windy-connection-status.is-error { background: #fff5e8f5; border-color: #d7ae78; color: #85511c; }
+html[data-theme="light"] #gis-map-mode { background: var(--surface); border-color: var(--line-strong); color: var(--ink); box-shadow: var(--overlay-shadow); }
+html[data-theme="light"] #gis-map-mode:hover { background: var(--surface-raised); }
+html[data-theme="light"] #gis-detail-note { background: var(--overlay-surface); color: var(--muted); }
+html[data-theme="light"] .windy-load-message { color: var(--muted); }
+
+/* Sensor overlays use !important to match the Windy isolation stylesheet. */
+html[data-theme="light"] :is(#windy, #detail-map, #river-map) .river-sensor-symbol { background: #e7f6fc; border-color: #327f96; color: #126783; box-shadow: 0 1px 5px #29455733; }
+html[data-theme="light"] :is(#windy, #detail-map, #river-map) :is(.river-sensor-icon:hover, .river-sensor-icon:focus-visible) .river-sensor-symbol { background: #d0edf7; box-shadow: 0 0 0 2px #7fb4c766; }
+html[data-theme="light"] :is(#windy, #detail-map, #river-map) .river-sensor-icon.is-selected .river-sensor-symbol { background: #fff2d0; border-color: #a1740b; box-shadow: 0 0 0 2px #c9952644; }
+html[data-theme="light"] :is(#windy, #detail-map, #river-map) .leaflet-tooltip.river-sensor-tooltip,
+html[data-theme="light"] :is(#windy, #detail-map, #river-map) .river-sensor-popup :is(.leaflet-popup-content-wrapper, .leaflet-popup-tip) { background: var(--overlay-surface) !important; border-color: #86afbf !important; color: var(--ink) !important; box-shadow: var(--overlay-shadow) !important; }
+html[data-theme="light"] :is(#windy, #detail-map, #river-map) .leaflet-tooltip-top.river-sensor-tooltip::before { border-top-color: #86afbf !important; }
+html[data-theme="light"] :is(#windy, #detail-map, #river-map) :is(.river-sensor-tooltip small, .river-sensor-id, .river-sensor-facts dt, .river-sensor-timezone, .river-sensor-note, .river-sensor-popup .leaflet-popup-close-button) { color: var(--muted) !important; }
+html[data-theme="light"] :is(#windy, #detail-map, #river-map) :is(.river-sensor-card h3, .river-sensor-facts dd) { color: var(--ink) !important; }
+html[data-theme="light"] :is(#windy, #detail-map, #river-map) .river-sensor-facts .river-sensor-level { color: #176b86 !important; }
+html[data-theme="light"] :is(#windy, #detail-map, #river-map) .river-sensor-example-badge { background: #e6f4fa; border-color: #9dc7d7; color: #26647b !important; }
+html[data-theme="light"] :is(#windy, #detail-map, #river-map) .river-sensor-note { border-color: var(--line); }
+
+/* Chart annotations follow the palette; series/status colors remain distinct. */
+html[data-theme="light"] :is(.chart text, .lad-chart text) { fill: var(--muted); }
+html[data-theme="light"] :is(.chart-grid, .lad-chart-grid) { stroke: var(--line); }
+
+@media (max-width: 1200px) {
+  .topbar .top-left > :is(.preview-badge, .divider),
+  .topbar .v2-top-status,
+  .topbar .top-right > :is(.divider, [data-action="help"]) { display: none; }
+  .topbar .global-search { width: clamp(120px, 19vw, 200px); }
+  .topbar .top-right { gap: 7px; }
+}
+@media (max-width: 1100px) {
+  .display-preferences { gap: 5px; }
+  .preference-button { padding-inline: 7px; }
+  .ops-detail-top { flex-wrap: wrap; gap: 12px; }
+  .ops-detail-top > div:first-of-type { flex: 1 1 100%; width: 100%; }
+  .ops-detail-top h1 { overflow-wrap: anywhere; }
+  .ops-detail-top > div:first-of-type > .inline { flex-wrap: wrap; }
+  .ops-detail-top :is(.page-actions, .ops-detail-actions) { flex: 1 1 100%; width: 100%; padding-top: 0; justify-content: flex-start; }
+}
+@media (max-width: 760px) {
+  .topbar { gap: 8px; }
+  .topbar .top-left { flex: 1; }
+  .display-preferences { gap: 4px; }
+  .preference-language { padding: 2px; gap: 0; }
+  .preference-language .preference-button { min-width: 29px; padding-inline: 5px; }
+  .preference-button.theme-toggle { min-width: 32px; padding-inline: 7px; }
+  .preference-button.theme-toggle > span { display: none; }
+  html[data-theme="light"] .sidebar.open { box-shadow: 0 0 0 100vw #29455766; }
+}
+@media (max-width: 440px) {
+  .topbar .top-left > .preview-badge { display: none; }
+  .topbar .top-right { gap: 4px; }
+}
+@media print {
+  .display-preferences { display: none; }
+}

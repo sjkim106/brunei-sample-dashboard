@@ -1,15 +1,31 @@
 {
   "name": "brunei-sample-dashboard",
-  "version": "0.2.0",
+  "version": "0.4.0",
+  "type": "module",
   "private": true,
   "description": "브루나이 수도·재난 통합 관제 플랫폼 한글 화면 시안",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "node server.mjs",
-    "start": "node server.mjs",
-    "build": "node tools/verify_runtime.mjs --assets-only",
-    "test": "node tools/check_admin_regions.cjs && node tools/verify_event_reports.cjs && node tools/verify_runtime.mjs"
+    "dev": "node tools/dev.mjs",
+    "start": "next start --hostname 127.0.0.1 --port 3210",
+    "build": "node tools/prepare.mjs && next build",
+    "preview": "npm run start",
+    "test": "node tools/check_admin_regions.cjs && node tools/verify_event_reports.cjs && node tools/verify_display_preferences.cjs && node tools/verify_runtime.mjs && node --test tests/*.test.js",
+    "prepare:app": "node tools/prepare.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "leaflet": "1.9.4",
+    "html-react-parser": "6.1.8",
+    "dom-serializer": "2.0.0",
+    "next": "16.3.8"
+  },
+  "devDependencies": {
+    "tailwindcss": "4.3.3",
+    "@tailwindcss/postcss": "4.3.3",
+    "esbuild": "0.28.2"
   }
 }

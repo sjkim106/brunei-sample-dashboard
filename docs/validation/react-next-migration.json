@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-03",
+  "framework": "Next.js 16.3.8 App Router / React 19.3.0 / Tailwind CSS 4.3.3",
+  "build": {"command": "npm run build", "passed": true, "warnings": 0},
+  "tests": {
+    "command": "npm test",
+    "nodeTestsPassed": 32,
+    "eventReportChecksPassed": 24,
+    "administrativeGeometry": "passed; 4 districts and 39 mukims",
+    "preferences": "passed",
+    "staticSources": "49 scripts, 24 asset references, 15 datasets, 16 shared routes"
+  },
+  "http": {
+    "productionRoutes": "16 dashboard paths including incident query deep links returned 200",
+    "missingAndPrivatePaths": "404",
+    "legacyIndexRedirect": "308; query preserved",
+    "productionConfig": "no local documents or local key exposed",
+    "developmentConfig": "5 installed documents; Windy configured; PDF HEAD 200",
+    "deploymentTracing": "117 dependencies per handler; 0 project source/public assets; 0 local PDFs or local key files"
+  },
+  "browser": {
+    "production": "Direct incident deep link renders 82 child reports; no console errors",
+    "development": [
+      "Disaster Windy iframe with GIS layers and 17 historical events",
+      "Next router navigation to water dashboard with Leaflet map and asset layers",
+      "English and light theme survive reload; Korean and dark restored",
+      "Browser back returns to disaster dashboard",
+      "Disaster selection to linked reports; 82 report rows",
+      "Report R001 opens Kampong Tungku detail and updates parent/report URL",
+      "No browser console errors or warnings during the completed checks"
+    ]
+  },
+  "dataDesign": {
+    "files": ["docs/data-model.md", "docs/api-contract.yaml", "database/migrations/001_initial.sql"],
+    "validation": "SQL/OpenAPI static validation; no live database deployment",
+    "preservedCounts": {"historicalEvents": 17, "childReports": 82, "sourceEventActions": 45}
+  },
+  "scope": "React shell, native event and report components, existing domain templates rendered through a React adapter; operational data still uses localStorage. DB/API business operations remain an implementation design."
+}

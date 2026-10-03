@@ -1,0 +1,16 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@source './';
+
+@theme {
+  --color-canvas: var(--bg);
+  --color-panel: var(--surface);
+  --color-content: var(--ink);
+  --color-subtle: var(--muted);
+  --color-brand: var(--accent);
+}
+
+#root { min-height: 100vh; }
+.react-register input, .react-register select { color: var(--ink); background: var(--surface-soft); }
+.react-register .ops-case-link { text-align: left; }

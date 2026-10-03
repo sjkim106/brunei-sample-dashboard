@@ -1,0 +1,22 @@
+export function createDashboardEngine(environment) {
+  const L = environment.leaflet;
+  window.L = L;
+  const cleanupCallbacks = [];
+  const timeouts = new Set(), intervals = new Set(), frames = new Set();
+  let disposed = false, ready = false, revision = 0;
+  const setTimeout = (fn, delay, ...args) => {
+    const id = window.setTimeout(() => { timeouts.delete(id); if (!disposed) fn(...args); }, delay);
+    timeouts.add(id); return id;
+  };
+  const clearTimeout = id => { timeouts.delete(id); window.clearTimeout(id); };
+  const setInterval = (fn, delay) => { const id = window.setInterval(() => { if (!disposed) fn(); }, delay); intervals.add(id); return id; };
+  const clearInterval = id => { intervals.delete(id); window.clearInterval(id); };
+  const requestAnimationFrame = fn => {
+    const id = window.requestAnimationFrame(time => { frames.delete(id); if (!disposed) fn(time); });
+    frames.add(id); return id;
+  };
+  const cancelAnimationFrame = id => { frames.delete(id); window.cancelAnimationFrame(id); };
+  function listen(target, type, callback, options) {
+    target.addEventListener(type, callback, options);
+    cleanupCallbacks.push(() => target.removeEventListener(type, callback, options));
+  }

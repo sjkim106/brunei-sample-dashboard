@@ -1,0 +1,5269 @@
+# 구현 계약이며 현재 정적/React 앱에 API가 구현되었다는 의미는 아니다.
+openapi: 3.1.0
+info:
+  title: BRUNEI 운영 데이터 API 구현 계약
+  version: 0.1.0
+  description: 2026-10-03 설계. 구현된 서버를 뜻하지 않는다. docs/data-model.md 및 database/migrations/001_initial.sql과 함께 적용한다.
+    모든 쓰기는 인증 actor, 명령 중복 방지, 감사와 outbox를 사용한다. 역사/예시/실측/예측을 분리한다.
+servers:
+- url: /api/v1
+  description: 동일 origin의 향후 인증 API
+security:
+- bearerAuth: []
+tags:
+- name: events
+- name: sop
+- name: geography
+- name: measurements
+- name: analysis
+- name: sources
+- name: governance
+paths:
+  /events:
+    get:
+      operationId: listEvents
+      tags:
+      - events
+      summary: 이벤트 목록
+      description: 기본 operational. historical_import와 example 분리. publicId로 기존 업무 번호 조회. 정렬 createdAt DESC,id DESC.
+        cursor/snapshot에 필터와 기관 범위 고정.
+      parameters:
+      - &id012
+        $ref: '#/components/parameters/Cursor'
+      - &id013
+        $ref: '#/components/parameters/Limit'
+      - &id014
+        $ref: '#/components/parameters/SnapshotId'
+      - &id002
+        $ref: '#/components/parameters/DataMode'
+      - &id003
+        $ref: '#/components/parameters/Origin'
+      - &id004
+        name: domain
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - disaster
+          - water
+      - &id005
+        name: status
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/EventStatus'
+      - &id006
+        name: typeCode
+        in: query
+        required: false
+        schema:
+          type: string
+      - &id007
+        name: publicId
+        in: query
+        required: false
+        schema:
+          type: string
+      - &id008
+        name: districtId
+        in: query
+        required: false
+        schema: &id001
+          type: string
+          format: uuid
+      - &id009
+        name: mukimId
+        in: query
+        required: false
+        schema: *id001
+      - &id010
+        name: boundarySetId
+        in: query
+        required: false
+        schema: *id001
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+    post:
+      operationId: createEvent
+      tags:
+      - events
+      summary: 수동 이벤트 생성
+      description: 수동 이벤트 생성
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+          headers:
+            ETag:
+              description: '응답 entity version, 예: "7"'
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventCreate'
+  /events/statistics:
+    get:
+      operationId: getEventStatistics
+      tags:
+      - events
+      summary: 같은 조회 조건의 독립 집계
+      description: 같은 조회 조건의 독립 집계
+      parameters:
+      - $ref: '#/components/parameters/SnapshotId'
+      - *id002
+      - *id003
+      - *id004
+      - *id005
+      - *id006
+      - *id007
+      - *id008
+      - *id009
+      - *id010
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventStatistics'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /events/{eventId}:
+    get:
+      operationId: getEvent
+      tags:
+      - events
+      summary: 이벤트 현재 상세
+      description: 이벤트 현재 상세
+      parameters:
+      - &id011
+        $ref: '#/components/parameters/EventId'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+          headers:
+            ETag:
+              description: '응답 entity version, 예: "7"'
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /events/{eventId}/revisions:
+    get:
+      operationId: listEventRevisions
+      tags:
+      - events
+      summary: 이벤트의 모든 불변 버전
+      description: 이벤트의 모든 불변 버전
+      parameters:
+      - *id011
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventVersionPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+    post:
+      operationId: appendEventRevision
+      tags:
+      - events
+      summary: 이벤트 정정·배정·상태 전이
+      description: 이전 버전 불변. If-Match는 event.version. 승인 없는 종결/역사 unknown의 임의 종결은 불가.
+      parameters:
+      - *id011
+      - &id015
+        $ref: '#/components/parameters/IdempotencyKey'
+      - &id016
+        $ref: '#/components/parameters/IfMatch'
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+          headers:
+            ETag:
+              description: '응답 entity version, 예: "7"'
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventRevision'
+  /events/{eventId}/reports:
+    get:
+      operationId: listReports
+      tags:
+      - events
+      summary: 이벤트 제보 목록
+      description: 이벤트 제보 목록
+      parameters:
+      - *id011
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+    post:
+      operationId: createReport
+      tags:
+      - events
+      summary: 재난 이벤트에 제보 추가
+      description: If-Match는 부모 이벤트 버전. disaster만 허용. 새 제보는 version=1,processingStatus=received. 응답 ETag는 새 제보 버전.
+        부모 상태/버전은 변경하지 않는다.
+      parameters:
+      - *id011
+      - *id015
+      - *id016
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+          headers:
+            ETag:
+              description: '응답 entity version, 예: "7"'
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportCreate'
+  /events/{eventId}/reports/{reportId}:
+    get:
+      operationId: getReport
+      tags:
+      - events
+      summary: 제보 상세
+      description: 제보 상세
+      parameters:
+      - *id011
+      - &id017
+        $ref: '#/components/parameters/ReportId'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+          headers:
+            ETag:
+              description: '응답 entity version, 예: "7"'
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /events/{eventId}/reports/{reportId}/updates:
+    get:
+      operationId: listReportUpdates
+      tags:
+      - events
+      summary: 원문 결과와 후속 제보 처리 이력
+      description: 원문 결과와 후속 제보 처리 이력
+      parameters:
+      - *id011
+      - *id017
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportRevisionPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+    post:
+      operationId: appendReportUpdate
+      tags:
+      - events
+      summary: 제보 처리·정정 이력 추가
+      description: If-Match는 report.version. 같은 eventId 검증. 완료해도 부모를 종결하지 않는다. 원문 결과는 별도 source_outcome으로 유지한다.
+      parameters:
+      - *id011
+      - *id017
+      - *id015
+      - *id016
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+          headers:
+            ETag:
+              description: '응답 entity version, 예: "7"'
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportUpdate'
+  /events/{eventId}/actions:
+    get:
+      operationId: listActions
+      tags:
+      - events
+      summary: 이벤트 actions 목록
+      description: 이벤트 actions 목록
+      parameters:
+      - *id011
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventActionPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+    post:
+      operationId: createEventAction
+      tags:
+      - events
+      summary: 이벤트 actions 추가
+      description: If-Match는 부모 event.version. 서버는 부모를 먼저 잠그고 참조하는 제보·작업도 같은 이벤트인지 확인한다. 부모 상태는 자동 변경하지 않는다.
+      parameters:
+      - *id011
+      - *id015
+      - *id016
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventAction'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActionCreate'
+  /events/{eventId}/tasks:
+    get:
+      operationId: listTasks
+      tags:
+      - events
+      summary: 이벤트 tasks 목록
+      description: 이벤트 tasks 목록
+      parameters:
+      - *id011
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+    post:
+      operationId: createTask
+      tags:
+      - events
+      summary: 이벤트 tasks 추가
+      description: If-Match는 부모 event.version. 서버는 부모를 먼저 잠그고 참조하는 제보·작업도 같은 이벤트인지 확인한다. 부모 상태는 자동 변경하지 않는다.
+      parameters:
+      - *id011
+      - *id015
+      - *id016
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+          headers:
+            ETag:
+              description: '응답 entity version, 예: "7"'
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskCreate'
+  /events/{eventId}/impacts:
+    get:
+      operationId: listImpacts
+      tags:
+      - events
+      summary: 이벤트 impacts 목록
+      description: 이벤트 impacts 목록
+      parameters:
+      - *id011
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImpactSnapshotPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+    post:
+      operationId: createImpactSnapshot
+      tags:
+      - events
+      summary: 이벤트 impacts 추가
+      description: If-Match는 부모 event.version. 서버는 부모를 먼저 잠그고 참조하는 제보·작업도 같은 이벤트인지 확인한다. 부모 상태는 자동 변경하지 않는다.
+      parameters:
+      - *id011
+      - *id015
+      - *id016
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImpactSnapshot'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImpactCreate'
+  /events/{eventId}/tasks/{taskId}/updates:
+    post:
+      operationId: appendTaskUpdate
+      tags:
+      - events
+      summary: 작업 상태·검토 추가
+      description: If-Match는 task.version. 종결 이벤트 신규 작업/작업 갱신 차단.
+      parameters:
+      - *id011
+      - $ref: '#/components/parameters/TaskId'
+      - *id015
+      - *id016
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+          headers:
+            ETag:
+              description: '응답 entity version, 예: "7"'
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskUpdate'
+  /events/{eventId}/locations:
+    post:
+      operationId: appendEventLocation
+      tags:
+      - geography
+      summary: 근거가 있는 위치 추가·정정
+      description: 근거가 있는 위치 추가·정정
+      parameters:
+      - *id011
+      - *id015
+      - *id016
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Location'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocationCreate'
+  /sop-versions:
+    get:
+      operationId: listSopVersions
+      tags:
+      - sop
+      summary: SOP 정의 버전 조회
+      description: SOP 정의 버전 조회
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - draft
+          - approved
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SopVersionPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /events/{eventId}/sop-runs:
+    post:
+      operationId: startSopRun
+      tags:
+      - sop
+      summary: 승인 SOP 버전 실행
+      description: If-Match는 이벤트 버전. 전체 단계가 DB에서 생성된다. 실행 버전은 이후 변경하지 않는다.
+      parameters:
+      - *id011
+      - *id015
+      - *id016
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SopRun'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SopRunCreate'
+  /events/{eventId}/sop-runs/{runId}:
+    get:
+      operationId: getSopRun
+      tags:
+      - sop
+      summary: SOP 실행과 단계 현황
+      description: SOP 실행과 단계 현황
+      parameters:
+      - *id011
+      - $ref: '#/components/parameters/RunId'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SopRun'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /events/{eventId}/sop-runs/{runId}/steps/{stepId}/updates:
+    get:
+      operationId: listSopStepUpdates
+      tags:
+      - sop
+      summary: 단계 제출·증거·검토 이력
+      description: 단계 제출·증거·검토 이력
+      parameters:
+      - *id011
+      - $ref: '#/components/parameters/RunId'
+      - $ref: '#/components/parameters/StepId'
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SopStepUpdatePage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+    post:
+      operationId: appendSopStepUpdate
+      tags:
+      - sop
+      summary: 단계 수행·증거 제출·독립 검토
+      description: If-Match는 단계 버전. event/run/step 같은 부모 검증. 제출과 증거를 원자적으로 추가하고 defer된 제약 검사 뒤 응답한다.
+      parameters:
+      - *id011
+      - $ref: '#/components/parameters/RunId'
+      - $ref: '#/components/parameters/StepId'
+      - *id015
+      - *id016
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SopStep'
+          headers:
+            ETag:
+              description: '응답 entity version, 예: "7"'
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SopStepCommand'
+  /events/{eventId}/closure-reviews:
+    get:
+      operationId: listClosureReviews
+      tags:
+      - sop
+      summary: 종결 검토 이력
+      description: 종결 검토 이력
+      parameters:
+      - *id011
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClosureReviewPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+    post:
+      operationId: reviewClosure
+      tags:
+      - sop
+      summary: 종결 승인 또는 보완 검토
+      description: If-Match는 이벤트 버전. closure_pending에서만 호출. approve는 필수 작업/SOP blockers를 검사하고 closure review와 closed
+        revision을 원자적으로 추가. 미완료 제보는 후속 처리 설명 필수. reject는 review_pending으로 전이. 역할 부족 403, 조건 부족 422.
+      parameters:
+      - *id011
+      - *id015
+      - *id016
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+          headers:
+            ETag:
+              description: '응답 entity version, 예: "7"'
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClosureCommand'
+  /events/{eventId}/audit:
+    get:
+      operationId: getEventAudit
+      tags:
+      - governance
+      summary: 이벤트 변경 감사 기록
+      description: 권한 있는 감사 조회. 원문 PII·토큰·object key 없이 변경 필드/버전/actor/사유 반환.
+      parameters:
+      - *id011
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditEventPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /references:
+    get:
+      operationId: listReferences
+      tags:
+      - sources
+      summary: 예방 계획·장기 사례·정책 참조
+      description: 예방 계획·장기 사례·정책 참조
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      - name: kind
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - prevention_plan
+          - long_term_case_group
+          - policy
+          - procedure
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReferenceRecordPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /boundary-sets:
+    get:
+      operationId: listBoundarySets
+      tags:
+      - geography
+      summary: 공급자·버전별 행정 경계
+      description: 공급자·버전별 행정 경계
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BoundarySetPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /boundary-sets/{boundarySetId}/areas:
+    get:
+      operationId: listAdministrativeAreas
+      tags:
+      - geography
+      summary: 같은 버전의 District/Mukim
+      description: 같은 버전의 District/Mukim
+      parameters:
+      - $ref: '#/components/parameters/BoundarySetId'
+      - *id012
+      - *id013
+      - *id014
+      - name: level
+        in: query
+        required: false
+        schema:
+          type: integer
+          enum:
+          - 1
+          - 2
+      - name: parentId
+        in: query
+        required: false
+        schema: *id001
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdministrativeAreaPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /assets:
+    get:
+      operationId: listAssets
+      tags:
+      - geography
+      summary: 수도 시설 검색
+      description: 수도 시설 검색
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      - $ref: '#/components/parameters/Bbox'
+      - name: kind
+        in: query
+        required: false
+        schema: &id030
+          type: string
+          enum:
+          - pipe
+          - connection
+          - valve
+          - hydrant
+          - reservoir
+          - flow_meter
+          - pressure_station
+          - building
+      - name: zoneId
+        in: query
+        required: false
+        schema: *id001
+      - name: sourceVersionId
+        in: query
+        required: false
+        schema: *id001
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssetPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /assets/{assetId}:
+    get:
+      operationId: getAsset
+      tags:
+      - geography
+      summary: 수도 시설과 원천 식별자
+      description: 수도 시설과 원천 식별자
+      parameters:
+      - $ref: '#/components/parameters/AssetId'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Asset'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /water-zones:
+    get:
+      operationId: listWaterZones
+      tags:
+      - geography
+      summary: 원천 급수구역·검증 DMA
+      description: 원천 급수구역·검증 DMA
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WaterZonePage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /network-versions/{networkVersionId}/topology:
+    get:
+      operationId: getTopology
+      tags:
+      - geography
+      summary: 명시적으로 검토된 연결 관계
+      description: 상태 unverified는 실제 연결로 해석하지 않는다. 응답 크기 제한은 bbox로 적용하며 크면 422. 임의 좌표 근접성으로 verified 관계를 만들지 않는다.
+      parameters:
+      - $ref: '#/components/parameters/NetworkVersionId'
+      - $ref: '#/components/parameters/Bbox'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Topology'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /map/features:
+    get:
+      operationId: listMapFeatures
+      tags:
+      - geography
+      summary: snapshot에 고정한 지도 요소
+      description: 목록/통계와 동일 snapshot 적용. bbox·layer·권한 및 최대 영역 검증. 대표점/단순화/예시 표시를 geometry 정밀도와 함께 반환.
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      - $ref: '#/components/parameters/Bbox'
+      - $ref: '#/components/parameters/DataMode'
+      - name: layers
+        in: query
+        required: true
+        schema:
+          type: string
+        description: 'comma-separated layer allowlist: events,reports,assets,leaks,zones,administrative,sensors'
+      - name: zoom
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 22
+      - name: boundarySetId
+        in: query
+        required: false
+        schema: *id001
+      - name: eventId
+        in: query
+        required: false
+        schema: *id001
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MapFeaturePage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /sensors:
+    get:
+      operationId: listSensors
+      tags:
+      - measurements
+      summary: 설치·채널·단위·모드가 있는 센서
+      description: 설치·채널·단위·모드가 있는 센서
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      - $ref: '#/components/parameters/DataMode'
+      - name: stationId
+        in: query
+        required: false
+        schema: *id001
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SensorPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /sensors/{sensorId}:
+    get:
+      operationId: getSensor
+      tags:
+      - measurements
+      summary: 센서 설치와 계측 채널
+      description: 센서 설치와 계측 채널
+      parameters:
+      - $ref: '#/components/parameters/SensorId'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sensor'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /observations:
+    get:
+      operationId: listObservations
+      tags:
+      - measurements
+      summary: 실측 채널 시계열과 품질
+      description: from 포함/until 미포함 UTC. 정렬 observedAt,id. 미상/거부는 null. 예보 모델 값은 제외.
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      - name: channelId
+        in: query
+        required: true
+        schema: *id001
+      - name: from
+        in: query
+        required: true
+        schema: &id018
+          type: string
+          format: date-time
+      - name: until
+        in: query
+        required: true
+        schema: *id018
+      - name: quality
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - valid
+          - suspect
+          - missing
+          - rejected
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ObservationPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /observation-revisions:
+    post:
+      operationId: appendObservationRevision
+      tags:
+      - measurements
+      summary: 수집기 관측 추가·정정
+      description: 인증된 수집기 전용. body expectedVersion=0은 새 채널·시점, 이후 현재 버전 필요. 재전송은 중복키로 처리. 설치/단위/모드/품질 검사.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Observation'
+          headers:
+            ETag:
+              description: '응답 entity version, 예: "7"'
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ObservationIngest'
+  /forecasts:
+    get:
+      operationId: listForecasts
+      tags:
+      - measurements
+      summary: 발표 시각별 기상 모델 값·예보
+      description: 발표 시각별 기상 모델 값·예보
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      - name: stationId
+        in: query
+        required: true
+        schema: *id001
+      - name: issuedAt
+        in: query
+        required: false
+        schema: *id018
+      - name: from
+        in: query
+        required: true
+        schema: *id018
+      - name: until
+        in: query
+        required: true
+        schema: *id018
+      - name: product
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - model_current
+          - hourly
+          - daily
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ForecastPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /leak-history:
+    get:
+      operationId: listLeakHistory
+      tags:
+      - analysis
+      summary: 원천 누수 이력
+      description: 11건 과거 이력은 현재 경보가 아니다. 원문 상태/날짜 충돌/실제 onset 미상을 보존한다.
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      - name: zoneId
+        in: query
+        required: false
+        schema: *id001
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeakHistoryPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /leak-labels:
+    get:
+      operationId: listLeakLabels
+      tags:
+      - analysis
+      summary: 검토된 학습 라벨
+      description: 검토된 학습 라벨
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      - name: channelId
+        in: query
+        required: false
+        schema: *id001
+      - name: zoneId
+        in: query
+        required: false
+        schema: *id001
+      - name: from
+        in: query
+        required: false
+        schema: *id018
+      - name: until
+        in: query
+        required: false
+        schema: *id018
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeakLabelPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+    post:
+      operationId: createLeakLabel
+      tags:
+      - analysis
+      summary: 근거 기반 15분 라벨 추가
+      description: reviewer 전용. 무기록을 normal로 해석하지 않는다. 정정은 supersedesId를 연결하고 기존 라벨은 불변.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeakLabel'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeakLabelCreate'
+  /analysis-results:
+    get:
+      operationId: listAnalysisResults
+      tags:
+      - analysis
+      summary: 모델/입력/가용성이 있는 분석 결과
+      description: 모델/입력/가용성이 있는 분석 결과
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      - name: zoneId
+        in: query
+        required: false
+        schema: *id001
+      - name: channelId
+        in: query
+        required: false
+        schema: *id001
+      - name: metric
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - anomaly_score
+          - leak_probability
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalysisResultPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /agencies:
+    get:
+      operationId: listAgencies
+      tags:
+      - governance
+      summary: agencies 조회
+      description: 인증 actor의 기관 범위만 반환. 사용자 identity subject와 피해자 개인정보는 반환하지 않는다.
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgencyPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /users:
+    get:
+      operationId: listUsers
+      tags:
+      - governance
+      summary: users 조회
+      description: 인증 actor의 기관 범위만 반환. 사용자 identity subject와 피해자 개인정보는 반환하지 않는다.
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /roles:
+    get:
+      operationId: listRoles
+      tags:
+      - governance
+      summary: roles 조회
+      description: 인증 actor의 기관 범위만 반환. 사용자 identity subject와 피해자 개인정보는 반환하지 않는다.
+      parameters:
+      - *id012
+      - *id013
+      - *id014
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolePage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /uploads:
+    post:
+      operationId: requestUpload
+      tags:
+      - sources
+      summary: 비공개 업로드 URL 요청
+      description: 객체 경로는 응답 DTO에 노출하지 않는다. 제한된 signed URL과 필수 header만 반환. 이 응답은 source/media 게시 완료가 아니다.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UploadGrant'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UploadRequest'
+  /source-versions:
+    post:
+      operationId: registerSourceVersion
+      tags:
+      - sources
+      summary: 해시 검증 후 불변 원천 버전 등록
+      description: importer 전용. 업로드 완료/해시/MIME/악성 파일 검사 후 등록. dataset+sha256 중복은 기존 버전 반환. source dataset 공급자·사용
+        조건 등록은 관리자 운영 절차로 먼저 수행한다.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceVersion'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SourceVersionCreate'
+  /imports:
+    post:
+      operationId: importSource
+      tags:
+      - sources
+      summary: 원천 변환 검증 또는 수입
+      description: importer 전용 동기 bounded batch. 규모 상한 초과 422; 작업 큐는 추후 계약. validate_only는 원천 변경 없이 결과 기록, commit은
+        검증된 레코드만 원자적 반영. 동일 원본 IDs와 해시의 재실행은 중복 발생을 만들지 않는다.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportResult'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImportCommand'
+  /imports/{importId}:
+    get:
+      operationId: getImportResult
+      tags:
+      - sources
+      summary: 수입 결과와 격리 원인
+      description: 수입 결과와 격리 원인
+      parameters:
+      - $ref: '#/components/parameters/ImportId'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImportResult'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '410':
+          $ref: '#/components/responses/410'
+  /media:
+    post:
+      operationId: finalizeMedia
+      tags:
+      - sources
+      summary: 검사한 업로드를 이벤트 media로 등록
+      description: 같은 이벤트/제보 연결 검사. privacyReview=pending으로 시작하고 공개 전 별도 검토. 소스 사진 그룹의 자동 제보 귀속 금지.
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Media'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MediaFinalize'
+  /media/{mediaId}/reviews:
+    post:
+      operationId: reviewMedia
+      tags:
+      - sources
+      summary: 미디어 개인정보 검토 이력 추가
+      description: privacy reviewer 전용. If-Match는 media review version, 최초 0. public은 approved만 허용. 저장 메타데이터/원문은
+        불변이고 새 검토 버전을 추가한다.
+      parameters:
+      - $ref: '#/components/parameters/MediaId'
+      - *id015
+      - *id016
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Media'
+          headers:
+            ETag:
+              description: '응답 entity version, 예: "7"'
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MediaReviewCommand'
+  /media/{mediaId}/access:
+    post:
+      operationId: getMediaAccess
+      tags:
+      - sources
+      summary: 권한과 privacy 검토 후 짧은 서명 URL
+      description: classification·원천 배포 조건·열람 목적 검사와 접근 감사. signed URL 유효기간을 초과한 재시도는 새 Idempotency-Key 사용. 객체 경로를
+        별도 필드로 반환하지 않는다.
+      parameters:
+      - $ref: '#/components/parameters/MediaId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MediaAccess'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '429':
+          $ref: '#/components/responses/429'
+        '409':
+          $ref: '#/components/responses/409'
+        '428':
+          $ref: '#/components/responses/428'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MediaAccessRequest'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 기관·역할 범위를 서버가 검증한다. 클라이언트 actorId를 신뢰하지 않는다.
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 128
+      description: 인증 actor+정규화 route 범위. 같은 키와 다른 요청 hash는 409. 성공 재전송은 같은 응답.
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      schema:
+        type: string
+        pattern: ^"(0|[1-9][0-9]*)"$
+      description: 수정 대상의 현재 version ETag. 생성 하위 리소스 명령은 부모 event, update는 report/task/step 버전. 최초 SOP step/미디어 검토만 "0".
+        불일치 409, 누락 428.
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema:
+        type: string
+        maxLength: 4096
+      description: 서명된 불투명 cursor. 다음 페이지에는 최초 필터 유지. 임의 UUID/offset이 아님.
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+        default: 50
+    SnapshotId:
+      name: snapshotId
+      in: query
+      required: false
+      schema: *id001
+      description: 같은 목록/지도/통계 조회의 snapshot. 만료 410, 권한 범위 재검사.
+    DataMode:
+      name: dataMode
+      in: query
+      required: false
+      schema:
+        type: string
+        enum:
+        - operational
+        - example
+        default: operational
+    Origin:
+      name: origin
+      in: query
+      required: false
+      schema:
+        type: string
+        enum:
+        - manual
+        - external_ingestion
+        - historical_import
+    EventId:
+      name: eventId
+      in: path
+      required: true
+      schema: *id001
+    ReportId:
+      name: reportId
+      in: path
+      required: true
+      schema: *id001
+    TaskId:
+      name: taskId
+      in: path
+      required: true
+      schema: *id001
+    RunId:
+      name: runId
+      in: path
+      required: true
+      schema: *id001
+    StepId:
+      name: stepId
+      in: path
+      required: true
+      schema: *id001
+    AssetId:
+      name: assetId
+      in: path
+      required: true
+      schema: *id001
+    NetworkVersionId:
+      name: networkVersionId
+      in: path
+      required: true
+      schema: *id001
+    BoundarySetId:
+      name: boundarySetId
+      in: path
+      required: true
+      schema: *id001
+    SensorId:
+      name: sensorId
+      in: path
+      required: true
+      schema: *id001
+    MediaId:
+      name: mediaId
+      in: path
+      required: true
+      schema: *id001
+    ImportId:
+      name: importId
+      in: path
+      required: true
+      schema: *id001
+    Bbox:
+      name: bbox
+      in: query
+      required: false
+      schema:
+        type: string
+        pattern: ^-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?$
+      description: west,south,east,north, EPSG:4326. 범위/면적 상한은 서버 검증.
+  responses:
+    '401':
+      description: 인증 필요
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    '403':
+      description: 기관/역할 범위 부족
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    '404':
+      description: 없거나 권한상 노출하지 않는 리소스
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    '409':
+      description: version_conflict 또는 idempotency_conflict
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    '410':
+      description: snapshot_expired
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    '422':
+      description: 입력 의미·동일 부모·상태 전이·종결 조건 오류
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    '428':
+      description: If-Match 필수
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    '429':
+      description: 요청 제한
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    Problem:
+      type: object
+      additionalProperties: false
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        code:
+          type: string
+        message: &id019
+          type: string
+          maxLength: 10000
+        requestId:
+          type: string
+        currentVersion: &id022
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        fieldErrors:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              path:
+                type: string
+              message: *id019
+            required:
+            - path
+            - message
+        blockers:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              kind:
+                type: string
+                enum:
+                - task
+                - sop_step
+                - report_disposition
+                - permission
+                - state
+              id:
+                anyOf:
+                - *id001
+                - type: 'null'
+              message: *id019
+            required:
+            - kind
+            - id
+            - message
+      required:
+      - code
+      - message
+      - requestId
+    TimeAssertion:
+      type: object
+      additionalProperties: false
+      properties:
+        precision:
+          type: string
+          enum:
+          - unknown
+          - year
+          - month
+          - day
+          - minute
+          - second
+          - range
+        dateStart:
+          anyOf:
+          - &id020
+            type: string
+            format: date
+          - type: 'null'
+        dateEndExclusive:
+          anyOf:
+          - *id020
+          - type: 'null'
+        instant:
+          anyOf:
+          - *id018
+          - type: 'null'
+        endInstantExclusive:
+          anyOf:
+          - *id018
+          - type: 'null'
+        timeZone:
+          type: string
+          enum:
+          - Asia/Brunei
+          - UTC
+        rawText:
+          anyOf:
+          - *id019
+          - type: 'null'
+        sourceRecordId:
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - precision
+      - dateStart
+      - dateEndExclusive
+      - instant
+      - endInstantExclusive
+      - timeZone
+      - rawText
+      - sourceRecordId
+      description: 원문 정밀도 유지. 날짜/시점 구간 끝은 미포함. unknown은 모든 정규화 값 null. year/month/day는 date 구간만, minute/second는
+        instant만, range는 date 또는 instant 구간 하나. 의미 제약은 서버와 DB가 검사한다. 정확하지 않은 자정 시각을 생성하지 않는다.
+      oneOf:
+      - properties:
+          precision:
+            const: unknown
+          dateStart: &id021
+            type: 'null'
+          dateEndExclusive: *id021
+          instant: *id021
+          endInstantExclusive: *id021
+      - properties:
+          precision:
+            enum:
+            - year
+            - month
+            - day
+          dateStart: *id020
+          dateEndExclusive: *id020
+          instant: *id021
+          endInstantExclusive: *id021
+      - properties:
+          precision:
+            enum:
+            - minute
+            - second
+          dateStart: *id021
+          dateEndExclusive: *id021
+          instant: *id018
+          endInstantExclusive: *id021
+      - properties:
+          precision:
+            const: range
+          dateStart: *id020
+          dateEndExclusive: *id020
+          instant: *id021
+          endInstantExclusive: *id021
+      - properties:
+          precision:
+            const: range
+          dateStart: *id021
+          dateEndExclusive: *id021
+          instant: *id018
+          endInstantExclusive: *id018
+    SourceReference:
+      type: object
+      additionalProperties: false
+      properties:
+        sourceRecordId: *id001
+        sourceVersionId: *id001
+        datasetCode:
+          type: string
+        versionLabel:
+          type: string
+        originalId:
+          type: string
+        page:
+          anyOf:
+          - type: integer
+            minimum: 1
+          - type: 'null'
+        row:
+          anyOf:
+          - type: string
+          - type: 'null'
+        layer:
+          anyOf:
+          - type: string
+          - type: 'null'
+        fid:
+          anyOf:
+          - type: string
+          - type: 'null'
+        classification:
+          type: string
+          enum:
+          - public
+          - internal
+          - restricted
+      required:
+      - sourceRecordId
+      - sourceVersionId
+      - datasetCode
+      - versionLabel
+      - originalId
+      - page
+      - row
+      - layer
+      - fid
+      - classification
+    Geometry:
+      type: object
+      additionalProperties: false
+      properties:
+        type:
+          type: string
+          enum:
+          - Point
+          - MultiPoint
+          - LineString
+          - MultiLineString
+          - Polygon
+          - MultiPolygon
+        coordinates:
+          type: array
+          items: {}
+      required:
+      - type
+      - coordinates
+      description: RFC 7946 형태의 EPSG:4326 geometry. 좌표 순서는 longitude,latitude. type별 배열 깊이·유효 범위·자기 교차는 서버/PostGIS에서
+        검증한다.
+    Location:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        eventId: *id001
+        reportId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        rawPlaceText: *id019
+        kind:
+          type: string
+          enum:
+          - verified_incident
+          - administrative_representative
+          - place_reference
+          - review_candidate
+          - example
+          - unknown
+        geometry:
+          anyOf:
+          - $ref: '#/components/schemas/Geometry'
+          - type: 'null'
+        precisionM:
+          anyOf:
+          - type: number
+            minimum: 0
+          - type: 'null'
+        evidence: *id019
+        source:
+          anyOf:
+          - $ref: '#/components/schemas/SourceReference'
+          - type: 'null'
+        boundarySetId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        districtId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        mukimId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        areaBasis:
+          anyOf:
+          - type: string
+            enum:
+            - source_text
+            - spatial_match
+            - reviewed
+            - ambiguous
+            - unmatched
+          - type: 'null'
+      required:
+      - id
+      - eventId
+      - reportId
+      - rawPlaceText
+      - kind
+      - geometry
+      - precisionM
+      - evidence
+      - source
+      - boundarySetId
+      - districtId
+      - mukimId
+      - areaBasis
+    LocationCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        reportId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        rawPlaceText: *id019
+        kind:
+          type: string
+          enum:
+          - verified_incident
+          - administrative_representative
+          - place_reference
+          - review_candidate
+          - example
+          - unknown
+        geometry:
+          anyOf:
+          - $ref: '#/components/schemas/Geometry'
+          - type: 'null'
+        precisionM:
+          anyOf:
+          - type: number
+            minimum: 0
+          - type: 'null'
+        evidence: &id023
+          type: string
+          minLength: 1
+          maxLength: 4000
+        sourceRecordId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        supersedesId:
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - rawPlaceText
+      - kind
+      - geometry
+      - evidence
+    EventStatus:
+      type: string
+      enum:
+      - unknown
+      - received
+      - responding
+      - review_pending
+      - closure_pending
+      - closed
+    Event:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        publicId: &id039
+          type: string
+        domain: &id040
+          type: string
+          enum:
+          - disaster
+          - water
+        origin: &id041
+          type: string
+          enum:
+          - manual
+          - external_ingestion
+          - historical_import
+        dataMode: &id042
+          type: string
+          enum:
+          - operational
+          - example
+        version: *id022
+        typeCode: &id043
+          type: string
+        title: &id044
+          type: string
+          maxLength: 200
+        description: *id019
+        status: &id045
+          $ref: '#/components/schemas/EventStatus'
+        occurrenceTime: &id046
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        receivedAt: &id047
+          anyOf:
+          - *id018
+          - type: 'null'
+        closedAt: &id048
+          anyOf:
+          - *id018
+          - type: 'null'
+        leadAgencyId: &id049
+          anyOf:
+          - *id001
+          - type: 'null'
+        assigneeId: &id050
+          anyOf:
+          - *id001
+          - type: 'null'
+        createdAt: *id018
+        updatedAt: *id018
+        source: &id051
+          anyOf:
+          - $ref: '#/components/schemas/SourceReference'
+          - type: 'null'
+      required:
+      - id
+      - publicId
+      - domain
+      - origin
+      - dataMode
+      - version
+      - typeCode
+      - title
+      - description
+      - status
+      - occurrenceTime
+      - receivedAt
+      - closedAt
+      - leadAgencyId
+      - assigneeId
+      - createdAt
+      - updatedAt
+      - source
+      description: 현재 버전 조회. historical_import 최초 상태 unknown, 신규 manual/external_ingestion은 received. 보고서 완료는 이
+        상태에 영향을 주지 않는다.
+    EventCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        domain:
+          type: string
+          enum:
+          - disaster
+          - water
+        typeCode:
+          type: string
+        dataMode:
+          type: string
+          enum:
+          - operational
+          - example
+          default: operational
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description: *id019
+        occurrenceTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        receivedAt:
+          anyOf:
+          - *id018
+          - type: 'null'
+        leadAgencyId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        assigneeId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        reason: *id023
+      required:
+      - domain
+      - typeCode
+      - title
+      - reason
+      description: 수동 생성 전용. origin=manual, publicId, actor, version=1, status=received는 서버가 설정. 역사/외부 수입은 imports
+        경로 사용.
+    EventRevision:
+      type: object
+      additionalProperties: false
+      properties:
+        changeKind:
+          type: string
+          enum:
+          - metadata
+          - assignment
+          - transition
+          - correction
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description: *id019
+        typeCode:
+          type: string
+        status:
+          type: string
+          enum:
+          - received
+          - responding
+          - review_pending
+          - closure_pending
+        occurrenceTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        receivedAt:
+          anyOf:
+          - *id018
+          - type: 'null'
+        leadAgencyId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        assigneeId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        reason: *id023
+      required:
+      - changeKind
+      - reason
+      description: 생략 필드는 유지, 명시 null은 삭제. 기존 snapshot에 patch를 적용하여 완전한 다음 버전을 INSERT한다. closed는 closure 명령으로만 설정.
+      minProperties: 3
+    Report:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        eventId: *id001
+        publicId: &id052
+          type: string
+        version: *id022
+        reportType: &id053
+          type: string
+        reportedTime: &id054
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        occurrenceTime: &id055
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        processedTime: &id056
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        placeText: *id019
+        damageSummary: *id019
+        processingStatus: &id057
+          type: string
+          enum:
+          - unknown
+          - received
+          - responding
+          - completed
+        outcome: &id058
+          anyOf:
+          - *id019
+          - type: 'null'
+        dispatchAgencyId: &id059
+          anyOf:
+          - *id001
+          - type: 'null'
+        dispatchTeamText: &id060
+          anyOf:
+          - type: string
+          - type: 'null'
+        source: &id061
+          anyOf:
+          - $ref: '#/components/schemas/SourceReference'
+          - type: 'null'
+      required:
+      - id
+      - eventId
+      - publicId
+      - version
+      - reportType
+      - reportedTime
+      - occurrenceTime
+      - processedTime
+      - placeText
+      - damageSummary
+      - processingStatus
+      - outcome
+      - dispatchAgencyId
+      - dispatchTeamText
+      - source
+    ReportCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        reportType:
+          type: string
+          minLength: 1
+        reportedTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        occurrenceTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        placeText: *id019
+        damageSummary: *id019
+        reason: *id023
+      required:
+      - reportType
+      - placeText
+      - damageSummary
+      - reason
+    ReportUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        reportType:
+          type: string
+          minLength: 1
+        reportedTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        occurrenceTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        processedTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        placeText: *id019
+        damageSummary: *id019
+        processingStatus:
+          type: string
+          enum:
+          - unknown
+          - received
+          - responding
+          - completed
+        outcome:
+          anyOf:
+          - *id019
+          - type: 'null'
+        dispatchAgencyId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        dispatchTeamText:
+          anyOf:
+          - type: string
+          - type: 'null'
+        kind:
+          type: string
+          enum:
+          - processing
+          - correction
+        reason: *id023
+      required:
+      - kind
+      - reason
+      description: completed에는 비어 있지 않은 outcome 필요. 부모 이벤트 상태는 변경하지 않는다. 원문 source_outcome 입력은 importer만 가능.
+      minProperties: 3
+    EventAction:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        eventId: *id001
+        reportId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        taskId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        recordKind:
+          type: string
+          enum:
+          - documented_history
+          - operational_action
+        title:
+          type: string
+        narrative: *id019
+        actionTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        agencyId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        sourceAgencyText:
+          anyOf:
+          - type: string
+          - type: 'null'
+        sourceStatus:
+          type: string
+          enum:
+          - unknown
+          - reported
+          - pending
+          - proposed
+          - completed
+        supersedesId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        source:
+          anyOf:
+          - $ref: '#/components/schemas/SourceReference'
+          - type: 'null'
+        recordedAt: *id018
+      required:
+      - id
+      - eventId
+      - reportId
+      - taskId
+      - recordKind
+      - title
+      - narrative
+      - actionTime
+      - agencyId
+      - sourceAgencyText
+      - sourceStatus
+      - supersedesId
+      - source
+      - recordedAt
+    ActionCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        reportId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        taskId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        narrative: *id023
+        actionTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        agencyId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        sourceStatus:
+          type: string
+          enum:
+          - unknown
+          - reported
+          - pending
+          - proposed
+          - completed
+        supersedesId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        reason: *id023
+      required:
+      - title
+      - narrative
+      - reason
+      description: 이 endpoint는 operational_action만 추가. documented_history 45건은 importer 출처 기록. taskId/reportId는
+        URL의 eventId와 같은 부모여야 한다.
+    Task:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        eventId: *id001
+        reportId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        title:
+          type: string
+        requiredForClosure:
+          type: boolean
+        version: *id022
+        status:
+          type: string
+          enum:
+          - pending
+          - in_progress
+          - submitted
+          - completed
+          - waived
+        agencyId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        assigneeId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        dueAt:
+          anyOf:
+          - *id018
+          - type: 'null'
+        result:
+          anyOf:
+          - *id019
+          - type: 'null'
+      required:
+      - id
+      - eventId
+      - reportId
+      - title
+      - requiredForClosure
+      - version
+      - status
+      - agencyId
+      - assigneeId
+      - dueAt
+      - result
+    TaskCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        reportId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        requiredForClosure:
+          type: boolean
+          default: true
+        agencyId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        assigneeId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        dueAt:
+          anyOf:
+          - *id018
+          - type: 'null'
+        reason: *id023
+      required:
+      - title
+      - reason
+    TaskUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        status:
+          type: string
+          enum:
+          - pending
+          - in_progress
+          - submitted
+          - completed
+          - waived
+        agencyId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        assigneeId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        dueAt:
+          anyOf:
+          - *id018
+          - type: 'null'
+        result:
+          anyOf:
+          - *id019
+          - type: 'null'
+        reason: *id023
+      required:
+      - status
+      - reason
+      description: 완료는 최신 submitted 이후 다른 검토자가 수행. 면제에는 supervisor와 사유/결과 필요. actor/reviewedBy는 인증 정보로 서버가 설정.
+    SopVersion:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        templateCode:
+          type: string
+        version: *id022
+        status:
+          type: string
+          enum:
+          - draft
+          - approved
+        definitionSha256:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        steps:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              id: *id001
+              key:
+                type: string
+              position: *id022
+              title:
+                type: string
+              instructions: *id019
+              requiredForClosure:
+                type: boolean
+              requiredChecks:
+                type: array
+                items:
+                  type: string
+              minimumEvidence: &id029
+                type: integer
+                minimum: 0
+              predecessorIds:
+                type: array
+                items: *id001
+            required:
+            - id
+            - key
+            - position
+            - title
+            - instructions
+            - requiredForClosure
+            - requiredChecks
+            - minimumEvidence
+            - predecessorIds
+      required:
+      - id
+      - templateCode
+      - version
+      - status
+      - definitionSha256
+      - steps
+    SopStep:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        runId: *id001
+        eventId: *id001
+        definitionId: *id001
+        version:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        status:
+          type: string
+          enum:
+          - not_started
+          - in_progress
+          - submitted
+          - revision_requested
+          - completed
+          - waived
+        latestUpdateId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        requiredForClosure:
+          type: boolean
+      required:
+      - id
+      - runId
+      - eventId
+      - definitionId
+      - version
+      - status
+      - latestUpdateId
+      - requiredForClosure
+      description: 미시작은 DB update 행 없음. API projection은 version=0,status=not_started를 반환하며 최초 갱신 If-Match는 "0"이다.
+    SopRun:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        eventId: *id001
+        sopVersionId: *id001
+        startedAt: *id018
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/SopStep'
+      required:
+      - id
+      - eventId
+      - sopVersionId
+      - startedAt
+      - steps
+    SopRunCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        sopVersionId: *id001
+        reason: *id023
+      required:
+      - sopVersionId
+      - reason
+    SopStepCommand:
+      type: object
+      additionalProperties: false
+      properties:
+        status:
+          type: string
+          enum:
+          - in_progress
+          - submitted
+          - revision_requested
+          - completed
+          - waived
+        result:
+          anyOf:
+          - *id019
+          - type: 'null'
+        checks:
+          type: object
+          additionalProperties:
+            type: boolean
+        mediaIds:
+          type: array
+          items: *id001
+        reviewedSubmissionId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        reason: *id023
+      required:
+      - status
+      - reason
+      description: submitted는 필수 check, 최소 증거, 결과를 같은 트랜잭션에 추가. completed/revision_requested는 latest submitted ID와
+        다른 검토자 필수. media는 같은 이벤트의 검토 가능한 증거만 사용.
+    ClosureCommand:
+      type: object
+      additionalProperties: false
+      properties:
+        decision:
+          type: string
+          enum:
+          - approved
+          - rejected
+        rationale: *id023
+        remainingReportDisposition: *id019
+      required:
+      - decision
+      - rationale
+      - remainingReportDisposition
+      description: 승인이면 현재 버전을 기준으로 closure_review와 closed 다음 버전을 원자적으로 추가. 거절이면 검토 기록과 보완을 위한 review_pending 다음
+        버전을 추가. closedAt은 서버의 현재 UTC. 기관 reviewer 권한 및 모든 blocker를 검사한다.
+    ImpactItem:
+      type: object
+      additionalProperties: false
+      properties:
+        metricCode:
+          type: string
+        unitCode:
+          type: string
+        value:
+          anyOf:
+          - type: number
+            minimum: 0
+          - type: 'null'
+        valueKnown:
+          type: boolean
+        qualifier:
+          type: string
+          enum:
+          - exact
+          - approximate
+          - more_than
+          - less_than
+          - unknown
+        scopeDescription: *id019
+        claimGroup:
+          anyOf:
+          - type: string
+          - type: 'null'
+        sourceRecordId:
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - metricCode
+      - unitCode
+      - value
+      - valueKnown
+      - qualifier
+      - scopeDescription
+      - claimGroup
+      - sourceRecordId
+    ImpactCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        referenceTime: &id024
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        regionText: *id019
+        sourceRecordId: &id025
+          anyOf:
+          - *id001
+          - type: 'null'
+        reviewState: &id026
+          type: string
+          enum:
+          - unconfirmed
+          - provisional
+          - verified
+          - conflicting
+        supersedesId: &id027
+          anyOf:
+          - *id001
+          - type: 'null'
+        reason: *id023
+        items: &id028
+          type: array
+          items:
+            $ref: '#/components/schemas/ImpactItem'
+      required:
+      - regionText
+      - reviewState
+      - reason
+      - items
+    ImpactSnapshot:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        eventId: *id001
+        referenceTime: *id024
+        regionText: *id019
+        sourceRecordId: *id025
+        reviewState: *id026
+        supersedesId: *id027
+        reason: *id023
+        items: *id028
+        recordedAt: *id018
+      required:
+      - id
+      - eventId
+      - referenceTime
+      - regionText
+      - sourceRecordId
+      - reviewState
+      - supersedesId
+      - reason
+      - items
+      - recordedAt
+    EventStatistics:
+      type: object
+      additionalProperties: false
+      properties:
+        snapshotId: *id001
+        dataMode:
+          type: string
+          enum:
+          - operational
+          - example
+        eventCount: *id029
+        reportCount: *id029
+        sourceEventActionCount: *id029
+        sourceReportOutcomeCount: *id029
+        operationalActionCount: *id029
+        openRequiredTaskCount: *id029
+        byType:
+          type: object
+          additionalProperties: *id029
+      required:
+      - snapshotId
+      - dataMode
+      - eventCount
+      - reportCount
+      - sourceEventActionCount
+      - sourceReportOutcomeCount
+      - operationalActionCount
+      - openRequiredTaskCount
+      - byType
+      description: 초기 historical_import 운영 필터 기준 event=17/report=82/sourceEventAction=45/sourceReportOutcome=82.
+        reference 그룹/예방계획, 예시, 운영 조치는 이 원문 기준 수에 섞지 않는다.
+    ReferenceRecord:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        publicId:
+          type: string
+        kind:
+          type: string
+          enum:
+          - prevention_plan
+          - long_term_case_group
+          - policy
+          - procedure
+        title:
+          type: string
+        description: *id019
+        source:
+          $ref: '#/components/schemas/SourceReference'
+        linkedEventIds:
+          type: array
+          items: *id001
+      required:
+      - id
+      - publicId
+      - kind
+      - title
+      - description
+      - source
+      - linkedEventIds
+    BoundarySet:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        provider:
+          type: string
+        releaseVersion:
+          type: string
+        referenceYear:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        authorityStatus:
+          type: string
+          enum:
+          - reference
+          - official_verified
+        districtCount: *id029
+        mukimCount: *id029
+        sourceVersionId: *id001
+      required:
+      - id
+      - provider
+      - releaseVersion
+      - referenceYear
+      - authorityStatus
+      - districtCount
+      - mukimCount
+      - sourceVersionId
+    AdministrativeArea:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        boundarySetId: *id001
+        sourceCode:
+          type: string
+        name:
+          type: string
+        level:
+          type: integer
+          enum:
+          - 1
+          - 2
+        parentId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        geometry:
+          $ref: '#/components/schemas/Geometry'
+      required:
+      - id
+      - boundarySetId
+      - sourceCode
+      - name
+      - level
+      - parentId
+      - geometry
+    Asset:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        kind: *id030
+        sourceLayer:
+          type: string
+        sourceFid:
+          type: string
+        sourceAssetId:
+          anyOf:
+          - type: string
+          - type: 'null'
+        sourceZoneText:
+          anyOf:
+          - type: string
+          - type: 'null'
+        geometry:
+          $ref: '#/components/schemas/Geometry'
+        diameter:
+          anyOf:
+          - &id031
+            type: number
+          - type: 'null'
+        diameterUnit:
+          anyOf:
+          - type: string
+          - type: 'null'
+        material:
+          anyOf:
+          - type: string
+          - type: 'null'
+        lengthM:
+          anyOf:
+          - type: number
+            minimum: 0
+          - type: 'null'
+        lengthMethod:
+          anyOf:
+          - type: string
+          - type: 'null'
+        source:
+          $ref: '#/components/schemas/SourceReference'
+      required:
+      - id
+      - kind
+      - sourceLayer
+      - sourceFid
+      - sourceAssetId
+      - sourceZoneText
+      - geometry
+      - diameter
+      - diameterUnit
+      - material
+      - lengthM
+      - lengthMethod
+      - source
+    WaterZone:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        name:
+          type: string
+        sourceCode:
+          type: string
+        geometry:
+          anyOf:
+          - $ref: '#/components/schemas/Geometry'
+          - type: 'null'
+        dmaVerified:
+          type: boolean
+        verificationEvidence:
+          anyOf:
+          - *id019
+          - type: 'null'
+        source:
+          $ref: '#/components/schemas/SourceReference'
+      required:
+      - id
+      - name
+      - sourceCode
+      - geometry
+      - dmaVerified
+      - verificationEvidence
+      - source
+    Topology:
+      type: object
+      additionalProperties: false
+      properties:
+        networkVersionId: *id001
+        versionLabel:
+          type: string
+        status:
+          type: string
+          enum:
+          - unverified
+          - reviewed
+        nodes:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              id: *id001
+              externalId:
+                type: string
+              geometry:
+                $ref: '#/components/schemas/Geometry'
+            required:
+            - id
+            - externalId
+            - geometry
+        edges:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              assetId: *id001
+              fromNodeId: *id001
+              toNodeId: *id001
+              evidence: *id019
+            required:
+            - assetId
+            - fromNodeId
+            - toNodeId
+            - evidence
+        assetLinks:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              assetId: *id001
+              nodeId: *id001
+              role:
+                type: string
+              evidence: *id019
+            required:
+            - assetId
+            - nodeId
+            - role
+            - evidence
+      required:
+      - networkVersionId
+      - versionLabel
+      - status
+      - nodes
+      - edges
+      - assetLinks
+    MapFeature:
+      type: object
+      additionalProperties: false
+      properties:
+        type:
+          const: Feature
+        id: *id001
+        geometry:
+          anyOf:
+          - $ref: '#/components/schemas/Geometry'
+          - type: 'null'
+        properties:
+          type: object
+          additionalProperties: false
+          properties:
+            layer:
+              type: string
+            kind:
+              type: string
+            representation:
+              type: string
+              enum:
+              - source_geometry
+              - simplified
+              - administrative_representative
+              - place_reference
+              - example
+            precisionM:
+              anyOf:
+              - type: number
+                minimum: 0
+              - type: 'null'
+            sourceVersionId:
+              anyOf:
+              - *id001
+              - type: 'null'
+            eventId:
+              anyOf:
+              - *id001
+              - type: 'null'
+            dataMode:
+              type: string
+              enum:
+              - operational
+              - example
+          required:
+          - layer
+          - kind
+          - representation
+          - precisionM
+          - sourceVersionId
+          - eventId
+          - dataMode
+      required:
+      - type
+      - id
+      - geometry
+      - properties
+    Sensor:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        externalId:
+          type: string
+        sensorType:
+          type: string
+        dataMode:
+          type: string
+          enum:
+          - operational
+          - example
+        installations:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              id: *id001
+              stationId:
+                anyOf:
+                - *id001
+                - type: 'null'
+              assetId:
+                anyOf:
+                - *id001
+                - type: 'null'
+              networkVersionId:
+                anyOf:
+                - *id001
+                - type: 'null'
+              nodeId:
+                anyOf:
+                - *id001
+                - type: 'null'
+              geometry:
+                anyOf:
+                - $ref: '#/components/schemas/Geometry'
+                - type: 'null'
+              validFrom:
+                anyOf:
+                - *id018
+                - type: 'null'
+              validUntil:
+                anyOf:
+                - *id018
+                - type: 'null'
+              verification:
+                type: string
+                enum:
+                - unverified
+                - verified
+                - example
+            required:
+            - id
+            - stationId
+            - assetId
+            - networkVersionId
+            - nodeId
+            - geometry
+            - validFrom
+            - validUntil
+            - verification
+        channels:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              id: *id001
+              installationId: *id001
+              parameterCode:
+                type: string
+              dimension:
+                type: string
+              unitCode:
+                type: string
+              datumReference:
+                anyOf:
+                - type: string
+                - type: 'null'
+              expectedIntervalSeconds:
+                anyOf:
+                - type: integer
+                  minimum: 1
+                - type: 'null'
+            required:
+            - id
+            - installationId
+            - parameterCode
+            - dimension
+            - unitCode
+            - datumReference
+            - expectedIntervalSeconds
+      required:
+      - id
+      - externalId
+      - sensorType
+      - dataMode
+      - installations
+      - channels
+    Observation:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        channelId: *id001
+        version: *id022
+        observedAt: *id018
+        receivedAt: *id018
+        unitCode:
+          type: string
+        value:
+          anyOf:
+          - *id031
+          - type: 'null'
+        quality:
+          type: string
+          enum:
+          - valid
+          - suspect
+          - missing
+          - rejected
+        sourceRecordId: *id001
+      required:
+      - id
+      - channelId
+      - version
+      - observedAt
+      - receivedAt
+      - unitCode
+      - value
+      - quality
+      - sourceRecordId
+      description: 실측/예시 모드는 센서로부터 명시. missing/rejected는 value=null. Open-Meteo current는 observation이 아니다.
+    ObservationIngest:
+      type: object
+      additionalProperties: false
+      properties:
+        channelId: *id001
+        observedAt: *id018
+        receivedAt: *id018
+        unitCode:
+          type: string
+        value:
+          anyOf:
+          - *id031
+          - type: 'null'
+        quality:
+          type: string
+          enum:
+          - valid
+          - suspect
+          - missing
+          - rejected
+        rawValue:
+          anyOf:
+          - type: string
+          - type: 'null'
+        rawUnit:
+          anyOf:
+          - type: string
+          - type: 'null'
+        sourceRecordId: *id001
+        expectedVersion:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        reason: *id023
+      required:
+      - channelId
+      - observedAt
+      - receivedAt
+      - unitCode
+      - value
+      - quality
+      - rawValue
+      - rawUnit
+      - sourceRecordId
+      - expectedVersion
+      - reason
+    Forecast:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        runId: *id001
+        provider:
+          type: string
+        model:
+          type: string
+        issuedAt: *id018
+        receivedAt: *id018
+        sourceVersionId: *id001
+        stationId: *id001
+        parameterCode:
+          type: string
+        unitCode:
+          type: string
+        product:
+          type: string
+          enum:
+          - model_current
+          - hourly
+          - daily
+        validFrom: *id018
+        validUntil: *id018
+        statistic:
+          type: string
+          enum:
+          - instant
+          - mean
+          - minimum
+          - maximum
+          - sum
+          - probability
+        value:
+          anyOf:
+          - *id031
+          - type: 'null'
+      required:
+      - id
+      - runId
+      - provider
+      - model
+      - issuedAt
+      - receivedAt
+      - sourceVersionId
+      - stationId
+      - parameterCode
+      - unitCode
+      - product
+      - validFrom
+      - validUntil
+      - statistic
+      - value
+    LeakHistory:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        originalId:
+          type: string
+        zoneText:
+          anyOf:
+          - type: string
+          - type: 'null'
+        assetId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        geometry:
+          anyOf:
+          - $ref: '#/components/schemas/Geometry'
+          - type: 'null'
+        detectedTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        repairedTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        actualStartTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        actualEndTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        rawRepairStatus:
+          anyOf:
+          - type: string
+          - type: 'null'
+        interpretedStatus:
+          type: string
+          enum:
+          - pending
+          - repaired
+          - unknown
+        dateStatusConflict:
+          type: boolean
+        source:
+          $ref: '#/components/schemas/SourceReference'
+      required:
+      - id
+      - originalId
+      - zoneText
+      - assetId
+      - geometry
+      - detectedTime
+      - repairedTime
+      - actualStartTime
+      - actualEndTime
+      - rawRepairStatus
+      - interpretedStatus
+      - dateStatusConflict
+      - source
+    LeakLabelCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        zoneId: &id032
+          anyOf:
+          - *id001
+          - type: 'null'
+        channelId: &id033
+          anyOf:
+          - *id001
+          - type: 'null'
+        intervalStart: *id018
+        intervalEnd: *id018
+        label: &id034
+          type: string
+          enum:
+          - confirmed_leak
+          - confirmed_normal
+          - unknown
+        evidenceRecordId: &id035
+          anyOf:
+          - *id001
+          - type: 'null'
+        mappingVerified: &id036
+          type: boolean
+        sourceObservationsOperational: &id037
+          type: boolean
+        explanation: *id023
+        supersedesId: &id038
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - zoneId
+      - channelId
+      - intervalStart
+      - intervalEnd
+      - label
+      - explanation
+      description: zoneId/channelId 중 하나. UTC 15분 경계·15분 구간. confirmed는 근거/실제 관측/매핑 검토 필수이며 value는 서버가 1/0으로 결정.
+        unknown은 null. 누수 이력이 없다는 이유로 정상 라벨을 만들지 않는다.
+    LeakLabel:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        zoneId: *id032
+        channelId: *id033
+        intervalStart: *id018
+        intervalEnd: *id018
+        label: *id034
+        evidenceRecordId: *id035
+        mappingVerified: *id036
+        sourceObservationsOperational: *id037
+        explanation: *id023
+        supersedesId: *id038
+        value:
+          anyOf:
+          - type: integer
+            enum:
+            - 0
+            - 1
+          - type: 'null'
+        reviewedBy:
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - id
+      - zoneId
+      - channelId
+      - intervalStart
+      - intervalEnd
+      - label
+      - evidenceRecordId
+      - mappingVerified
+      - sourceObservationsOperational
+      - explanation
+      - supersedesId
+      - value
+      - reviewedBy
+    AnalysisResult:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        modelId: *id001
+        modelVersion:
+          type: string
+        zoneId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        channelId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        referenceAt: *id018
+        targetFrom: *id018
+        targetUntil: *id018
+        metric:
+          type: string
+          enum:
+          - anomaly_score
+          - leak_probability
+        value:
+          anyOf:
+          - *id031
+          - type: 'null'
+        availability:
+          type: string
+          enum:
+          - available
+          - insufficient_data
+          - failed
+        inputSnapshotId:
+          type: string
+        validationSourceRecordId:
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - id
+      - modelId
+      - modelVersion
+      - zoneId
+      - channelId
+      - referenceAt
+      - targetFrom
+      - targetUntil
+      - metric
+      - value
+      - availability
+      - inputSnapshotId
+      - validationSourceRecordId
+      description: 검증 근거 없는 leak_probability는 반환하지 않는다. 부족한 자료는 availability=insufficient_data,value=null. source
+        예시를 실운영 성능으로 표시하지 않는다.
+    Agency:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        code:
+          type: string
+        name:
+          type: string
+        parentId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        active:
+          type: boolean
+      required:
+      - id
+      - code
+      - name
+      - parentId
+      - active
+    User:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        displayName:
+          type: string
+        agencyId: *id001
+        active:
+          type: boolean
+      required:
+      - id
+      - displayName
+      - agencyId
+      - active
+    Role:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+        description:
+          type: string
+      required:
+      - code
+      - description
+    AuditEvent:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+        commandId: *id001
+        actorId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        eventId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        entityType:
+          type: string
+        entityId:
+          type: string
+        operation:
+          type: string
+        reason: *id019
+        previousVersion:
+          anyOf:
+          - *id022
+          - type: 'null'
+        newVersion:
+          anyOf:
+          - *id022
+          - type: 'null'
+        recordedAt: *id018
+        changedFields:
+          type: array
+          items:
+            type: string
+      required:
+      - id
+      - commandId
+      - actorId
+      - eventId
+      - entityType
+      - entityId
+      - operation
+      - reason
+      - previousVersion
+      - newVersion
+      - recordedAt
+      - changedFields
+    ImportCommand:
+      type: object
+      additionalProperties: false
+      properties:
+        sourceVersionId: *id001
+        importerVersion:
+          type: string
+          minLength: 1
+        mode:
+          type: string
+          enum:
+          - validate_only
+          - commit
+        origin:
+          type: string
+          enum:
+          - historical_import
+          - external_ingestion
+        dataMode:
+          type: string
+          enum:
+          - operational
+          - example
+        reason: *id023
+      required:
+      - sourceVersionId
+      - importerVersion
+      - mode
+      - origin
+      - dataMode
+      - reason
+    ImportResult:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        mode:
+          type: string
+          enum:
+          - validate_only
+          - commit
+        sourceVersionId: *id001
+        state:
+          type: string
+          enum:
+          - accepted
+          - quarantined
+          - failed
+        sourceCount: *id029
+        acceptedCount: *id029
+        quarantinedCount: *id029
+        qualityIssues:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              sourceRecordId:
+                anyOf:
+                - *id001
+                - type: 'null'
+              code:
+                type: string
+              fieldPath:
+                anyOf:
+                - type: string
+                - type: 'null'
+              severity:
+                type: string
+                enum:
+                - info
+                - warning
+                - error
+              description: *id019
+            required:
+            - sourceRecordId
+            - code
+            - fieldPath
+            - severity
+            - description
+      required:
+      - id
+      - mode
+      - sourceVersionId
+      - state
+      - sourceCount
+      - acceptedCount
+      - quarantinedCount
+      - qualityIssues
+    SourceVersionCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        datasetId: *id001
+        uploadId: *id001
+        versionLabel:
+          type: string
+          minLength: 1
+        sha256:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        acquiredAt: *id018
+        publishedAt:
+          anyOf:
+          - *id018
+          - type: 'null'
+        mimeType:
+          type: string
+        pageCount:
+          anyOf:
+          - type: integer
+            minimum: 1
+          - type: 'null'
+        originalCrs:
+          anyOf:
+          - type: string
+          - type: 'null'
+        licenseNote:
+          anyOf:
+          - *id019
+          - type: 'null'
+        redistributionApproved:
+          type: boolean
+          default: false
+      required:
+      - datasetId
+      - uploadId
+      - versionLabel
+      - sha256
+      - acquiredAt
+      - mimeType
+    SourceVersion:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        datasetId: *id001
+        versionLabel:
+          type: string
+        sha256:
+          type: string
+        classification:
+          type: string
+          enum:
+          - public
+          - internal
+          - restricted
+        pageCount:
+          anyOf:
+          - type: integer
+            minimum: 1
+          - type: 'null'
+        redistributionApproved:
+          type: boolean
+      required:
+      - id
+      - datasetId
+      - versionLabel
+      - sha256
+      - classification
+      - pageCount
+      - redistributionApproved
+    Media:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        version:
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        mimeType:
+          type: string
+        sizeBytes: *id029
+        classification:
+          type: string
+          enum:
+          - public
+          - internal
+          - restricted
+        privacyReview:
+          type: string
+          enum:
+          - pending
+          - approved
+          - rejected
+        sourceRecordId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        sourcePage:
+          anyOf:
+          - type: integer
+            minimum: 1
+          - type: 'null'
+      required:
+      - id
+      - version
+      - mimeType
+      - sizeBytes
+      - classification
+      - privacyReview
+      - sourceRecordId
+      - sourcePage
+    UploadRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        purpose:
+          type: string
+          enum:
+          - source_original
+          - event_evidence
+        mimeType:
+          type: string
+        sizeBytes:
+          type: integer
+          minimum: 1
+          maximum: 104857600
+        sha256:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        classification:
+          type: string
+          enum:
+          - internal
+          - restricted
+        eventId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        sourceRecordId:
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - purpose
+      - mimeType
+      - sizeBytes
+      - sha256
+      - classification
+    UploadGrant:
+      type: object
+      additionalProperties: false
+      properties:
+        uploadId: *id001
+        uploadUrl:
+          type: string
+          format: uri
+        expiresAt: *id018
+        requiredHeaders:
+          type: object
+          additionalProperties:
+            type: string
+      required:
+      - uploadId
+      - uploadUrl
+      - expiresAt
+      - requiredHeaders
+    MediaFinalize:
+      type: object
+      additionalProperties: false
+      properties:
+        uploadId: *id001
+        sourceRecordId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        sourcePage:
+          anyOf:
+          - type: integer
+            minimum: 1
+          - type: 'null'
+        capturedTime:
+          anyOf:
+          - $ref: '#/components/schemas/TimeAssertion'
+          - type: 'null'
+        eventId: *id001
+        reportId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        relationship:
+          type: string
+          enum:
+          - direct
+          - group_reference
+          - historical_reference
+          - evidence
+        rationale: *id023
+      required:
+      - uploadId
+      - eventId
+      - relationship
+      - rationale
+    MediaAccess:
+      type: object
+      additionalProperties: false
+      properties:
+        url:
+          type: string
+          format: uri
+        expiresAt: *id018
+      required:
+      - url
+      - expiresAt
+    Snapshot:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        asOf: *id018
+        expiresAt: *id018
+        sourceVersionIds:
+          type: array
+          items: *id001
+      required:
+      - id
+      - asOf
+      - expiresAt
+      - sourceVersionIds
+    EventPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Event'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    ReportPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Report'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    EventActionPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventAction'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    TaskPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Task'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    ImpactSnapshotPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ImpactSnapshot'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    ReferenceRecordPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReferenceRecord'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    BoundarySetPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BoundarySet'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    AdministrativeAreaPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdministrativeArea'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    AssetPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Asset'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    WaterZonePage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/WaterZone'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    MapFeaturePage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MapFeature'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    SensorPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sensor'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    ObservationPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Observation'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    ForecastPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Forecast'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    LeakHistoryPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeakHistory'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    LeakLabelPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeakLabel'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    AnalysisResultPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AnalysisResult'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    AgencyPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Agency'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    UserPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    RolePage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Role'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    SopVersionPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SopVersion'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    AuditEventPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditEvent'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    EventVersion:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        publicId: *id039
+        domain: *id040
+        origin: *id041
+        dataMode: *id042
+        version: *id022
+        typeCode: *id043
+        title: *id044
+        description: *id019
+        status: *id045
+        occurrenceTime: *id046
+        receivedAt: *id047
+        closedAt: *id048
+        leadAgencyId: *id049
+        assigneeId: *id050
+        createdAt: *id018
+        updatedAt: *id018
+        source: *id051
+        changeKind:
+          type: string
+          enum:
+          - created
+          - metadata
+          - assignment
+          - transition
+          - correction
+          - closure
+        reason: *id023
+        actorId: *id001
+        recordedAt: *id018
+      required:
+      - id
+      - publicId
+      - domain
+      - origin
+      - dataMode
+      - version
+      - typeCode
+      - title
+      - description
+      - status
+      - occurrenceTime
+      - receivedAt
+      - closedAt
+      - leadAgencyId
+      - assigneeId
+      - createdAt
+      - updatedAt
+      - source
+      - changeKind
+      - reason
+      - actorId
+      - recordedAt
+    ReportRevision:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        eventId: *id001
+        publicId: *id052
+        version: *id022
+        reportType: *id053
+        reportedTime: *id054
+        occurrenceTime: *id055
+        processedTime: *id056
+        placeText: *id019
+        damageSummary: *id019
+        processingStatus: *id057
+        outcome: *id058
+        dispatchAgencyId: *id059
+        dispatchTeamText: *id060
+        source: *id061
+        kind:
+          type: string
+          enum:
+          - created
+          - source_outcome
+          - processing
+          - correction
+        reason: *id023
+        actorId: *id001
+        recordedAt: *id018
+      required:
+      - id
+      - eventId
+      - publicId
+      - version
+      - reportType
+      - reportedTime
+      - occurrenceTime
+      - processedTime
+      - placeText
+      - damageSummary
+      - processingStatus
+      - outcome
+      - dispatchAgencyId
+      - dispatchTeamText
+      - source
+      - kind
+      - reason
+      - actorId
+      - recordedAt
+    SopStepUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        stepId: *id001
+        eventId: *id001
+        version: *id022
+        status:
+          type: string
+          enum:
+          - in_progress
+          - submitted
+          - revision_requested
+          - completed
+          - waived
+        result:
+          anyOf:
+          - *id019
+          - type: 'null'
+        checks:
+          type: object
+          additionalProperties:
+            type: boolean
+        mediaIds:
+          type: array
+          items: *id001
+        reviewedSubmissionId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        reason: *id023
+        actorId: *id001
+        recordedAt: *id018
+      required:
+      - id
+      - stepId
+      - eventId
+      - version
+      - status
+      - result
+      - checks
+      - mediaIds
+      - reviewedSubmissionId
+      - reason
+      - actorId
+      - recordedAt
+    ClosureReview:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        eventId: *id001
+        basedOnEventVersion: *id022
+        decision:
+          type: string
+          enum:
+          - approved
+          - rejected
+        rationale: *id023
+        remainingReportDisposition: *id019
+        reviewerId: *id001
+        reviewedAt: *id018
+      required:
+      - id
+      - eventId
+      - basedOnEventVersion
+      - decision
+      - rationale
+      - remainingReportDisposition
+      - reviewerId
+      - reviewedAt
+    EventVersionPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventVersion'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    ReportRevisionPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReportRevision'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    SopStepUpdatePage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SopStepUpdate'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    ClosureReviewPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClosureReview'
+        nextCursor:
+          anyOf:
+          - type: string
+          - type: 'null'
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - items
+      - nextCursor
+      - snapshot
+    MediaReviewCommand:
+      type: object
+      additionalProperties: false
+      properties:
+        decision:
+          type: string
+          enum:
+          - approved
+          - rejected
+        classification:
+          type: string
+          enum:
+          - public
+          - internal
+          - restricted
+        reason: *id023
+      required:
+      - decision
+      - classification
+      - reason
+    MediaAccessRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        purpose: *id023
+      required:
+      - purpose

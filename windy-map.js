@@ -110,5 +110,5 @@ window.WindyGIS = (() => {
     if(message.type==='layers'&&current?.revision===message.revision){proxy._dashboardStats=message.dashboardStats;proxy._historyStats=message.historyStats;}
     if(message.type==='select'&&current?.revision===message.revision){const callback={district:'onSelectDistrict',mukim:'onSelectMukim',event:'onSelectEvent',location:'onSelectLocation'}[message.kind];current.options[callback]?.(message.id);}
   });
-  return {mount,supported:()=>['overview','disaster','disaster-history'].includes(state.route),get status(){return {connected,initialised,weather:{...weather},revision:current?.revision,mode:current?.mode,mapMode};}};
+  return {mount,dispose(){observer.disconnect();cancelAnimationFrame(frameRequest);surface?.remove();surface=null;frame=null;},supported:()=>['overview','disaster','disaster-history'].includes(state.route),get status(){return {connected,initialised,weather:{...weather},revision:current?.revision,mode:current?.mode,mapMode};}};
 })();

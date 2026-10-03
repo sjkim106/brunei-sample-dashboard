@@ -25,7 +25,7 @@ function currentAppRoute() {
 
 function renderAppRoute(scroll = true) {
   normalizeAppLocation();
-  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar')?.classList.remove('open');
   state.route = currentAppRoute();
   if (typeof hydrateOperationsRoute === 'function') hydrateOperationsRoute();
   render();
@@ -37,6 +37,10 @@ function navigateApp(route) {
   if (!appRouteNames.has(routeNameFromPath(url.pathname))) return;
   const target = url.pathname+url.search;
   const changed = location.pathname+location.search !== target || !!location.hash;
+  if (changed && typeof environment !== 'undefined' && environment.navigate) {
+    environment.navigate(target);
+    return;
+  }
   if (changed) browserNavigationHistory.pushState(null, '', target);
   renderAppRoute(changed);
 }
@@ -55,7 +59,9 @@ document.addEventListener('click', event => {
   event.preventDefault();
   navigateApp(url.pathname+url.search);
 });
-addEventListener('popstate', () => renderAppRoute());
+addEventListener('popstate', () => {
+  if (typeof environment === 'undefined' || !environment.navigate) renderAppRoute();
+});
 addEventListener('hashchange', () => {
   if (appRouteNames.has(location.hash.slice(1).replace(/^\//,'').split('?')[0])) renderAppRoute();
 });
