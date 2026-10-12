@@ -110,12 +110,12 @@ SOP와 종결 검토는 부모 이벤트를 기준으로 수행합니다. 필요
 
 기본 화면은 **이벤트 17건의 단일 목록**이며 지역·연도·유형·검색 조건을 적용합니다. 강풍 집계를 누르면 같은 목록에 강풍 필터를 적용합니다. 선택 이벤트의 지도·피해·처리 요약을 확인하고 공통 상세에서 조치·원문을 엽니다. 자료가 없는 유형은 0건, 종결 근거가 없는 이벤트는 `종결 미확인`으로 표시합니다. 발생시각·신고 접수시각·신고 처리 완료시각·부모 이벤트 종결시각을 각각 보존합니다.
 
-다음 명령은 검토 전사와 최종 데이터의 재현성·집계·관계를 검사합니다. 재생성은 같은 순서로 `--check`를 빼고 실행합니다. PDF에서 새 사실을 임의로 추출하는 명령은 아닙니다.
+프로젝트 루트에서 다음 명령으로 검토 전사와 최종 데이터의 재현성·집계·관계를 검사합니다. 재생성은 같은 순서로 `--check`를 빼고 실행합니다. PDF에서 새 사실을 임의로 추출하는 명령은 아닙니다.
 
 ```sh
-python3 dev/brunei-ui-prototype/tools/extract_wind_reports.py --check
-python3 dev/brunei-ui-prototype/tools/extract_additional_history.py --check
-python3 dev/brunei-ui-prototype/tools/build_disaster_history.py --check
+python3 tools/extract_wind_reports.py --check
+python3 tools/extract_additional_history.py --check
+python3 tools/build_disaster_history.py --check
 ```
 
 ### 원문 PDF 사진

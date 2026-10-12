@@ -316,9 +316,9 @@ GIS로 연결한 지명 참조점과 원문 행정구를 보존한다. 현재 �
 검토 전사는 `extract_wind_reports.py`, `extract_additional_history.py`로 재생성하고 `build_disaster_history.py`로 결합한다. 프로젝트 루트에서 다음 검사를 실행한다. 재생성할 때는 같은 순서로 `--check`를 생략한다.
 
 ```sh
-python3 dev/brunei-ui-prototype/tools/extract_wind_reports.py --check
-python3 dev/brunei-ui-prototype/tools/extract_additional_history.py --check
-python3 dev/brunei-ui-prototype/tools/build_disaster_history.py --check
+python3 tools/extract_wind_reports.py --check
+python3 tools/extract_additional_history.py --check
+python3 tools/build_disaster_history.py --check
 ```
 
 ### 원문 사진과 이벤트 상세

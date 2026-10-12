@@ -7,13 +7,17 @@ import { appRouteNames } from '../src/routes.js';
 import { domainSources, frameSources } from './runtime-manifest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const retiredFiles = new Set(['index.html', 'server.mjs', 'vite.config.js', 'src/main.jsx']);
+const retiredFiles = new Set([
+  'index.html', 'server.mjs', 'vite.config.js', 'src/main.jsx',
+  'tools/capture_mockups.py', 'tools/verify_operations.py',
+]);
 const sourceFiles = [];
 const scriptFiles = [];
 async function collect(directory = '') {
   for (const entry of await readdir(path.join(root, directory), { withFileTypes: true })) {
     const filename = path.posix.join(directory, entry.name);
-    if (retiredFiles.has(filename) || filename === 'src/runtime/generated-engine.js') continue;
+    assert.ok(!retiredFiles.has(filename), `Retired pre-Next entry point or tool: ${filename}`);
+    if (filename === 'src/runtime/generated-engine.js') continue;
     if (entry.isDirectory()) {
       if (directory.startsWith('src') || filename === 'src' || filename === 'tools') await collect(filename);
       continue;

@@ -19,8 +19,7 @@
     insights: operationsInsights, plans: operationsPlans, sop: baseSopV2, data: dataMonitoringPage,
   };
   // React commits the view synchronously before existing commands restore focus or mount GIS.
-  appShell = () => {};
-  render = function () {
+  function render() {
     if (disposed) return;
     removeMaps();
     document.body.dataset.route = state.route;
@@ -37,7 +36,7 @@
       if ($('#disaster-map-v2')) mountDisasterV2();
       if ($('#history-map-v2')) mountHistoryV2();
     });
-  };
+  }
   const enrich = row => {
     const mukim = adminEventMukim(row);
     return { ...row, mukimId: mukim?.properties.mukim_id || null, mukimName: mukim?.properties.name_en || '',

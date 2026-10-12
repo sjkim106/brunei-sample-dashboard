@@ -78,15 +78,8 @@ function caseProgressV2(id){
   const r=caseRun(id),defs=caseStepsV2(caseById(id)),done=r.stepStates.filter(s=>s==='completed').length;
   return `<div class="v2-progress-head"><span>${r.closed?'종결된 이벤트':'선택 이벤트의 대응 절차'}</span><strong>${done}/5 완료</strong></div><div class="mini-progress"><span style="width:${done*20}%"></span></div><ol class="v2-workflow">${defs.map((d,i)=>`<li class="${r.stepStates[i]}"><span class="v2-step-dot">${r.stepStates[i]==='completed'?icon('check'):i+1}</span><span>${d[0]}</span><small>${stepLabels[r.stepStates[i]]}</small></li>`).join('')}</ol>`;
 }
-function caseCardV2(c,active,action){
-  const run=caseRun(c.id),status=run.closed?'종결':run.stepStates.includes('submitted')?'검토 대기':'대응 중';
-  return `<button class="v2-case-card ${active?'active':''}" data-action="${action}" data-case-id="${esc(c.id)}"><span class="between"><small>${esc(c.id)}</small>${badge(status,run.closed?'gray':'blue')}</span><strong>${esc(c.title)}</strong><span>${esc(c.area)} · ${esc(c.team)}</span></button>`;
-}
 function v2Panel(name,body,aside='',cls=''){
   return `<section class="panel v2-panel ${cls}">${panelHead(name,aside)}${body}</section>`;
-}
-function v2Metric(label,value,meta,ico='grid',tone='blue'){
-  return `<div class="v2-kpi"><span class="v2-kpi-label">${label}${icon(ico)}</span><strong class="${tone}">${value}</strong><small>${meta}</small></div>`;
 }
 function createMapV2(id,viewKey,center=[4.85,114.8],zoom=10){
   const m=L.map(id,{zoomControl:false,preferCanvas:false,scrollWheelZoom:true});maps.push(m);

@@ -87,39 +87,6 @@
       if (node.nodeType === Node.TEXT_NODE) translateText(node); else translateAttributes(node);
     }
   }
-  const sun = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>';
-  const moon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14.2A8.7 8.7 0 0 1 9.8 3.5 8.8 8.8 0 1 0 20.5 14.2Z"/></svg>';
-  function updateControls() {
-    if (document.documentElement.dataset.appFramework === 'react') return;
-    const { language, theme } = preferences.get();
-    document.querySelectorAll('[data-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
-    const toggle = document.getElementById('theme-toggle');
-    if (toggle) {
-      toggle.innerHTML = (theme === 'dark' ? moon : sun) + `<span>${language === 'en' ? (theme === 'dark' ? 'Dark' : 'Light') : (theme === 'dark' ? '다크' : '라이트')}</span>`;
-      toggle.setAttribute('aria-label', language === 'en' ? `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme` : `${theme === 'dark' ? '화이트' : '블랙'} 테마로 변경`);
-      toggle.title = toggle.getAttribute('aria-label');
-    }
-  }
-  function mountControls() {
-    if (document.documentElement.dataset.appFramework === 'react') return;
-    const top = document.querySelector('#topbar .top-right');
-    if (!top || top.querySelector('.display-preferences')) return;
-    const group = document.createElement('div');
-    group.className = 'display-preferences';
-    group.innerHTML = '<div class="preference-language" role="group" aria-label="Language / 언어" translate="no"><button type="button" class="preference-button" data-language="ko" lang="ko" aria-label="한국어">한</button><button type="button" class="preference-button" data-language="en" lang="en" aria-label="English">EN</button></div><button type="button" class="preference-button theme-toggle" id="theme-toggle" translate="no"></button>';
-    top.prepend(group);
-    updateControls();
-  }
-  if (typeof appShell === 'function') {
-    const original = appShell;
-    appShell = function () { original(); mountControls(); };
-  }
-  document.addEventListener('click', event => {
-    const button = event.target.closest('.display-preferences button');
-    if (!button || reactOwned(button)) return;
-    if (button.dataset.language) preferences.set({ language: button.dataset.language });
-    else if (button.id === 'theme-toggle') preferences.set({ theme: preferences.get().theme === 'dark' ? 'light' : 'dark' });
-  });
   const observer = new MutationObserver(records => {
     for (const record of records) {
       if (record.target === document.documentElement) {
@@ -135,7 +102,7 @@
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   const title = document.querySelector('title');
   if (title) observer.observe(title, { subtree: true, childList: true, characterData: true });
-  addEventListener('brunei-preferences-change', () => { updateControls(); apply(); apply(title); });
+  addEventListener('brunei-preferences-change', () => { apply(); apply(title); });
   window.BruneiUI = { translate, apply };
-  mountControls(); apply(); apply(title);
+  apply(); apply(title);
 })();

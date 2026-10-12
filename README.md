@@ -95,6 +95,7 @@ OpenStreetMap 타일·Open-Meteo·설정된 Windy 사용에는 인터넷 연결�
 - `src/data/`: 기존 기록을 보존하는 이벤트·신고 읽기 모델과 처리 상태 변환
 - `src/styles.css`: Tailwind 유틸리티와 기존 테마 토큰 연결
 - `src/runtime/`: 기존 업무·지도 기능을 React에 연결하는 엔진 원천과 생성 모듈
+- 루트의 JS·CSS: 현재 엔진, Next.js layout, Windy 프레임에서 사용하는 업무·지도·테마 원천
 - `tools/prepare.mjs`: 업무 모듈·정적 자산 생성
 - `tools/dev.mjs`: 준비·원천 감시·Next.js 개발 서버 실행
 - `assets/`: GIS·행정경계·재난 이력·사진·Windy 프레임 지도 라이브러리
@@ -110,6 +111,8 @@ OpenStreetMap 타일·Open-Meteo·설정된 Windy 사용에는 인터넷 연결�
 Next.js App Router가 경로와 루트 layout을 관리하며, dashboard 클라이언트 앱은 화면 전환 사이에 유지됩니다. 공통 메뉴, 언어·테마 상태, 이벤트 목록과 신고 테이블은 React 컴포넌트입니다. 기존 도메인 화면 템플릿은 `HtmlView`가 React 요소로 렌더링하고, 루트의 업무 JS는 생성된 ES 모듈 엔진으로 연결합니다. 모든 업무 화면의 상태와 로직을 React로 다시 작성한 단계는 아닙니다.
 
 GIS는 브라우저 전용 동적 로딩(`ssr: false`)으로 실행합니다. Leaflet 지도와 Windy 제어 영역은 SDK가 DOM을 관리하므로 React와 소유 영역을 분리합니다. 화면 전환·HMR 때 지도, 타이머, 이벤트 리스너를 정리합니다. 기존 화면 스타일은 유지하며 새 React 컴포넌트의 배치·반응형 처리는 Tailwind를 함께 사용합니다.
+
+공통 화면 틀은 `AppShell.jsx`, 도메인 화면의 렌더링과 초기화는 `src/runtime/`에서 관리합니다. React가 대체한 이전 화면 틀·렌더링 함수와 자동 부팅 코드는 제거했습니다. 이전 전역변수에 의존하던 `capture_mockups.py`, `verify_operations.py`도 제거했으며, 현재 검증은 `npm test`와 Next.js 실행 화면을 기준으로 합니다. `docs/validation/`과 스크린샷은 당시 검증·설계 기록으로 보존합니다.
 
 데이터 설계서와 SQL/API 명세는 서버 구현을 위한 계약입니다. 현재 화면 저장은 기존 `localStorage`를 유지하며 PostgreSQL 서버 연결과 인증 API는 아직 구현되지 않았습니다.
 

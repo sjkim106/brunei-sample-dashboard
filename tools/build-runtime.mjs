@@ -6,11 +6,6 @@ export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export async function generateRuntimeSource() {
   const pieces = await Promise.all(domainSources.map(async name => {
     let code = await readFile(path.join(root, name), 'utf8');
-    if (name === 'operations.js') {
-      const end = code.lastIndexOf('(async()=>{await loadDocumentAvailability();');
-      if (end < 0) throw new Error('Domain boot boundary not found');
-      code = code.slice(0, end);
-    }
     code = code.replaceAll('document.addEventListener(', 'listen(document, ')
       .replace(/(?<![.\w])addEventListener\(/g, 'listen(window, ');
     return `\n// Source: ${name}\n${code}`;

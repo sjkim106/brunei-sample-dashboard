@@ -5,12 +5,11 @@ const crypto = require('node:crypto');
 const base = require('node:path').resolve(__dirname, '..');
 const raw = JSON.parse(fs.readFileSync(base+'/assets/disaster-history.json','utf8'));
 const sourceBefore=JSON.stringify(raw);
-const ctx=vm.createContext({console,URL,URLSearchParams,crypto,innerWidth:1200,document:{addEventListener(){}},state:{route:'incident',eventId:null,mapViews:{}},saved:{events:[],caseRuns:{},stepStates:['ready','blocked','blocked','blocked','blocked'],closed:false},v2Cases:[],ndmcHistory:{events:[]},raw,localStorageData:null,routeReplacements:[],location:{pathname:'/incident',search:''},appShell(){},routes:[],adminEventInRegion(){return true;},adminEventMukim(){return null;},toast(){},$(){return {close(){}};}});
+const ctx=vm.createContext({console,URL,URLSearchParams,crypto,innerWidth:1200,document:{addEventListener(){}},state:{route:'incident',eventId:null,mapViews:{}},saved:{events:[],caseRuns:{},stepStates:['ready','blocked','blocked','blocked','blocked'],closed:false},v2Cases:[],ndmcHistory:{events:[]},raw,localStorageData:null,routeReplacements:[],location:{pathname:'/incident',search:''},routes:[],adminEventInRegion(){return true;},adminEventMukim(){return null;},toast(){},$(){return {close(){}};}});
 ctx.browserNavigationHistory={state:null,replaceState(_state,_title,url){ctx.routeReplacements.push(url);let parsed=new URL(url,'https://example.test');ctx.location.pathname=parsed.pathname;ctx.location.search=parsed.search;}};
 vm.runInContext('function save(){localStorageData=JSON.stringify(saved)}',ctx);
 for(const name of ['event-types.js','disaster-history.js','event-reports.js','operations.js']){
- let code=fs.readFileSync(base+'/'+name,'utf8');
- if(name==='operations.js')code=code.slice(0,code.indexOf('const originalShellOps=appShell;'));
+ const code=fs.readFileSync(base+'/'+name,'utf8');
  vm.runInContext(code,ctx,{filename:name});
 }
 vm.runInContext('disasterHistorySourceData=raw;disasterHistoryData=projectDisasterEvents(raw);ndmcHistory.events=[...disasterHistoryData.events,...disasterHistoryData.eventGroups,...disasterHistoryData.preventionPlans]',ctx);

@@ -158,13 +158,6 @@ function waterAssetSummaryV2() {
   return `<div class="w2-asset-compact"><div>${badge(label, 'blue')}<strong>${esc(p.name)}</strong><span>${esc(p.zone)}</span></div><button class="btn small" data-action="v2-water-history">자산 상세${icon('chevron')}</button></div>`;
 }
 
-function waterSopPanelV2(c) {
-  const info = waterRunInfoV2(c);
-  const defs = c && typeof caseStepsV2 === 'function' ? caseStepsV2(c) : [];
-  const names = defs.length ? defs.map(d => d[0]) : ['신고 접수 확인', '현장 확인', '복구 업무 배정', '복구 결과 검토', '종결 검토'];
-  const labels = {blocked: '선행 업무 대기', ready: '시작 가능', in_progress: '수행 중', submitted: '검토 대기', completed: '완료', waived: '면제', cancelled: '취소'};
-  return `<section class="panel w2-sop-panel">${waterPanelHeadV2('선택 이벤트 SOP', c ? badge(info.label, info.color) : '', 'list')}<div class="w2-sop-body"><div class="w2-sop-heading"><span>${c ? esc(c.area) + ' · 대응 절차' : '선택 이벤트 없음'}</span><b>${info.completed}<small> / ${info.steps.length} 완료</small></b></div><div class="w2-progress" role="progressbar" aria-label="검토가 완료된 조치" aria-valuemin="0" aria-valuemax="${info.steps.length || 1}" aria-valuenow="${info.completed}"><i style="width:${info.steps.length ? info.completed / info.steps.length * 100 : 0}%"></i></div><ol class="w2-steps">${info.steps.map((status, i) => `<li class="${status === 'completed' ? 'is-completed' : status === 'in_progress' || status === 'submitted' ? 'is-current' : ''}"><span class="w2-step-num">${status === 'completed' ? icon('check') : i + 1}</span><div><strong>${esc(Array.isArray(c?.steps?.[i]) ? c.steps[i][0] : c?.steps?.[i]?.title || c?.steps?.[i]?.label || names[i] || `조치 ${i + 1}`)}</strong><small>${esc(labels[status] || status)}</small></div></li>`).join('')}</ol>${c ? `<button class="btn primary w2-full" data-action="v2-water-sop" data-case-id="${esc(c.id)}">${icon('list')}${info.run?.closed ? '종결 이벤트 · 조치 이력' : info.allDone ? '종결 조건 확인' : 'SOP 수행·검토'}</button>` : ''}</div><div class="w2-panel-note">제출 후 검토자가 완료를 승인합니다. 조치 완료와 이벤트 종결은 별도입니다.</div></section>`;
-}
 
 function mountWaterV2() {
   const target = document.getElementById('v2-water-map');
